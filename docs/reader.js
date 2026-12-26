@@ -47,6 +47,7 @@
         if(!confirm('Gửi câu và bản dịch nếu có (kể cả khi đang ẩn) tới ChatGPT của OpenAI? Liên kết có thể lưu trong lịch sử. Các lần bấm Hỏi ChatGPT sau sẽ gửi ngay. Bạn có thể đặt lại trong Cách học & quyền riêng tư.'))return;
         state('chatNotice',true);
       }
+      if(!direct&&!chat.dispatchEvent(new CustomEvent('wxw-open-chat',{detail:text,cancelable:true})))return;
       if(!text&&popup&&!popup.closed){try{popup.close()}catch{}popup=null;return}
       const url=new URL('https://chatgpt.com/');if(text)url.searchParams.set('q',text);
       try{
@@ -59,12 +60,12 @@
     }
     function keys(e){
       if(!meta.chat||!e.altKey||e.ctrlKey||e.shiftKey||e.metaKey||e.repeat)return;
-      if(e.key==='1'){e.preventDefault();openChat()}
+      if(e.code==='Digit1'||e.code==='Numpad1'||e.key==='1'){e.preventDefault();openChat()}
     }
-    window.addEventListener('keydown',keys);
+    window.addEventListener('keydown',keys,true);
     function exit(){
       dead=true;playID++;player.pause();player.removeAttribute('src');player.load();
-      window.removeEventListener('keydown',keys);window.removeEventListener('scroll',scroll);
+      window.removeEventListener('keydown',keys,true);window.removeEventListener('scroll',scroll);
       window.removeEventListener('pagehide',savePosition);root.replaceChildren();root.hidden=true;leave();
     }
     if(leave)tools.append(button('← Thư viện',exit));
@@ -72,7 +73,10 @@
     if(download)tools.append(button('↓ Tải HTML',download));
     if(meta.chat){
       chat=button('ChatGPT',()=>openChat(),'primary');chat.id='wxw-chat-open';chat.dataset.wxwChat='1';chat.append(make('kbd','Alt + 1'));
-      chat.title='Alt + 1 khi đang ở trang học để mở hoặc đóng ChatGPT';
+      chat.title='Alt + 1 để mở hoặc ẩn ChatGPT. Khi đang ở ChatGPT, phím tắt cần tiện ích WXW Korean Learning 2.2.';
+      chat.addEventListener('wxw-chat-unavailable',e=>{
+        if(!dead&&typeof e.detail==='string'&&navigator.userActivation.isActive)openChat(e.detail,true);
+      });
       tools.append(chat);
     }
     const filters=make('div','','filterbar');filters.append(search,all,starred);
