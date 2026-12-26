@@ -32,3 +32,109 @@ footer{gap:14px;margin-top:34px}footer span{margin-right:auto}footer button{font
 }
 @media(max-width:375px){.bar strong span{display:none}.tabs button{padding:8px 9px}.cover svg{right:14px}}
 
+:root{--ink:#13313c;--muted:#566e75;--green:#086758;--border:#dce6e5}
+body{background:#f5f8f7}
+.bar .wrap{min-height:72px;gap:12px}
+.bar .wrap img{border-radius:11px}
+.bar strong{letter-spacing:-.55px;font-size:20px}
+.bar strong span{font-size:16px;font-weight:500;letter-spacing:-.3px}
+.bar #share{padding:10px;border:0;background:#f1f6f5;color:#225f60}
+#share span{display:none}
+.bar #account{font-size:14px;padding:10px 14px}
+#account-name{max-width:105px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:650}
+#pair{margin:24px auto;padding:24px 30px;background:white;border:1px solid #b8d5cd;border-top:4px solid #148875;border-radius:18px}
+#pair p{margin:8px 0;color:#49636a}
+#pair ul{max-height:160px;overflow:auto;line-height:1.85;margin:12px 0;padding-left:22px;font-weight:600}
+#pair-status{color:#0d6658!important;font-weight:600;font-size:14px}
+#merge-line{display:flex;align-items:center;gap:7px;cursor:pointer;margin:12px 0}
+#pair-merge{width:18px;height:18px;accent-color:var(--green)}
+.pair-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+#other-mode{width:100%;border:0;text-align:center;padding:14px 0 4px;color:#096555;background:none}
+.hero{background:#0e343f url("scene.svg") no-repeat right center;background-size:auto 100%;min-height:264px;margin:26px 0 18px;border-radius:23px;position:relative}
+.hero .welcome{padding:36px 42px;max-width:58%}
+.hero .label{letter-spacing:2.1px;color:#a4ddd5;font-weight:650;font-size:12px}
+.hero h1{font-size:clamp(28px,3.3vw,40px);letter-spacing:-1.3px;margin:10px 0}
+.hero p{font-size:15px;color:#e2ecea}
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;padding:12px 21px;margin-top:23px;color:#17383f;background:#ffdcad;border-radius:11px;font-size:15px;letter-spacing:-.1px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #dce6e4;background:white;border-radius:16px;padding:19px 0;box-shadow:0 3px 6px #19333a03}
+.summary div{display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;color:var(--muted);font-weight:500}
+.summary div+div{border-left:1px solid #deebe6}
+.summary b{color:#115d53;font-size:23px;font-variant-numeric:tabular-nums;line-height:1.2}
+.shelf-title{margin:32px 0 17px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.shelf-title h2{font-size:23px;letter-spacing:-.65px}
+.shelf-title a{font-size:14px;font-weight:600;color:#176d62}
+.controls{margin:0 0 17px;gap:10px}
+.tabs{border:1px solid #dce5e3;background:#eaf0ef;padding:4px;border-radius:12px}
+.tabs button,.tabs button[aria-pressed=true]{border:0;font-weight:600;padding:9px 16px}
+.tabs button[aria-pressed=true]{background:white;color:#126457;box-shadow:0 2px 4px #23504411}
+#search{border-radius:12px;padding:12px 15px}
+#shelf{grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr));gap:20px}
+.card{box-shadow:0 4px 14px #20324504;min-height:0;gap:8px;padding:0 23px 18px}
+.card h2{font-size:20px;letter-spacing:-.3px}
+.cover{height:113px;margin:0 -23px 8px;background:linear-gradient(110deg,#d8eee9,#c4e4de)}
+.cover.t1{background:linear-gradient(110deg,#faead7,#ffddbf)}
+.cover .type{top:22px;left:24px}
+.cover .ko{font-size:27px;bottom:22px;left:23px}
+.cover svg{right:57px;top:0}
+.cover .star{top:15px;right:15px}
+.card-footer{border-top:1px solid #ecf0f0;margin-top:auto;padding-top:13px}
+.card progress{margin:6px 0}
+.card p{margin-bottom:6px}
+#reader .readhead{box-shadow:0 2px 15px #0f363707}
+#reader .sentence{transition:background-color .12s}
+#reader .sentence:hover{background:#f8fbfa}
+#reader .sentence.playing,#reader .sentence.asked{background:#eaf8f3}
+@media(max-width:960px){
+ .hero{background-position:calc(100% + 80px) center;min-height:232px}
+ .hero .welcome{padding:30px;max-width:58%}
+ .summary div{flex-direction:column;gap:4px}
+ .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0e343f 18%,transparent 78%)}
+ .hero p{max-width:340px}
+}
+@media(max-width:740px){
+ .bar .wrap{flex-wrap:nowrap;gap:6px;min-height:61px}
+ .bar .wrap img{width:29px;height:29px;border-radius:8px}
+ .bar .wrap strong{font-size:16px}
+ .bar strong span,#account-name{display:none}
+ .bar #account,.bar #signup{font-size:12px;padding:9px}
+ .bar #account::before{display:none}
+ .bar #share{padding:7px}
+ .hero{margin:17px 0 13px;min-height:214px;background-size:auto 100%;background-position:calc(100% + 83px) center;border-radius:19px}
+ .hero .welcome{max-width:80%;padding:24px}
+ .hero h1{font-size:27px;letter-spacing:-.65px}
+ .hero p{font-size:14px;max-width:76%}
+ .hero .label{font-size:10px}
+ .hero::before{background:linear-gradient(90deg,#0e343f 4%,#0e343fb0 46%,transparent 90%)}
+ .hero-cta{margin-top:16px;padding:10px 16px;font-size:14px}
+ .summary{padding:14px 0;border-radius:14px}
+ .summary div{font-size:11px;line-height:1.2;text-align:center}
+ .summary div:last-child span{font-size:0}
+ .summary div:last-child span::after{content:"Có âm thanh";font-size:11px}
+ .summary b{font-size:18px}
+ .shelf-title{margin:24px 0 12px}
+ .shelf-title h2{font-size:20px}
+ .shelf-title a{font-size:13px}
+ .tabs{width:100%;gap:3px}
+ .tabs button,.tabs button[aria-pressed=true]{flex:1;white-space:nowrap;font-size:13px;padding:9px 3px}
+ .controls{flex-direction:column;gap:10px;margin-bottom:12px}
+ #shelf{gap:14px}
+ .cover{height:95px;margin-bottom:6px}
+ .cover svg{height:98px;right:44px}
+ .cover .ko{font-size:22px;bottom:16px}
+ .cover .type{top:15px}
+ .card h2{font-size:18px}
+ #pair{padding:17px;font-size:14px}
+ #pair h2{font-size:19px}
+}
+@media(max-width:440px){
+ .hero{background-position:calc(100% + 83px) center}
+ .hero .welcome{max-width:92%;padding:21px 19px}
+ .hero h1{font-size:24px}
+ .hero p{max-width:68%;font-size:13px}
+}
+@media(max-width:355px){.bar #share{display:none}.bar #account,.bar #signup{font-size:12px;padding:8px}.summary div{font-size:10px}.bar .wrap{gap:4px}}
+@media(max-width:560px){
+ .hero::before{background:linear-gradient(90deg,#0e343f 3%,#0e343fc9 41%,#0e343f80 66%,transparent 88%)}
+ .hero h1,.hero p{text-shadow:0 1px 4px #12344070}
+}
+

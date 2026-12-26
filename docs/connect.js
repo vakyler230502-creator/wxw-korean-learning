@@ -1,0 +1,115 @@
+'use strict';
+// Pair a single downloaded document, or the extension's default public catalogue.
+// Account credentials and identity never leave this page.
+(()=>{
+  const params=new URLSearchParams(location.search),mode=params.get('link'),nonce=params.get('channel');
+  if(!['file','addon'].includes(mode)||!/^[a-f0-9]{32}$/.test(nonce)||self!==top)return;
+  const $=id=>document.getElementById(id);
+  const box=$('pair'), description=$('pair-description'), status=$('pair-status');
+  const allow=$('pair-allow'),login=$('pair-login'),stop=$('pair-stop'),back=$('pair-back'),merge=$('pair-merge');
+  box.hidden=false;
+  const sync=window.study;
+  let send,approved=false,allowed=[],waiting=false,preview=[],previous='',ready=false,ended=false;
+  let last=0;
+  const byID=id=>allowed.find(i=>i.id===id);
+  const valid=(i,count)=>Number.isSafeInteger(i)&&i>=0&&i<count;
+  function transmit(msg){if(send&&!ended)send(msg)}
+  function end(){
+    if(ended)return;
+    sync.flush();
+    transmit({type:'end'});ended=true;
+    box.hidden=true;clearInterval(check);
+    history.replaceState(null,'',location.pathname);
+    if(!document.hidden)$('account').focus();
+  }
+  function report(){
+    if(!approved||ended)return;
+    const info=sync.info();
+    if(!info.signed){end();return}
+    const records=allowed.map(({id,count})=>({id,count,position:sync.position(id),stars:sync.starred(id),favorite:sync.favorite(id)}));
+    const message={type:'snapshot',records,status:info.status};
+    const body=JSON.stringify(message);
+    if(previous!==body){previous=body;transmit(message)}
+  }
+  function display(){
+    if(ended)return;
+    const info=sync.info();
+    const name=mode==='file'?'tệp HTML':'tiện ích WXW';
+    $('pair-title').textContent=approved?'Đang kết nối với '+name:'Đồng bộ với '+name;
+    description.textContent=approved?'Giữ tab này mở khi học. Bạn có thể thu nhỏ tab và trở lại bài.':
+      'Chỉ kết nối nếu bạn vừa mở '+name+' từ WXW. Phiên này có thể đọc và thay đổi vị trí học, dấu sao của '+(mode==='file'?'bài được chọn.':'các bài WXW trong danh sách bên dưới.');
+    login.hidden=info.signed;
+    allow.hidden=!info.signed||approved||!ready||!allowed.length;
+    allow.disabled=waiting||info.status!=='ok';
+    back.hidden=!approved;
+    $('merge-line').hidden=approved||!preview.length;
+    stop.textContent=approved?'Ngắt kết nối':'Hủy';
+    status.textContent=!ready?'Đang chờ kết nối…':!allowed.length?'Không tìm thấy bài khớp trong thư viện này.':
+      !info.signed?'Đăng nhập Google để tiếp tục.':info.status==='error'?'Lỗi đồng bộ. Kiểm tra tài khoản.':
+      info.status==='busy'?'Đang lưu…':info.status!=='ok'?'Đang chờ mạng…':approved?'Đã đồng bộ':'Đã đăng nhập. Xác nhận để kết nối.';
+    if(approved)report();
+  }
+  function receive(m){
+    if(ended||!m||typeof m!=='object')return;
+    if(m.type==='bye'){end();return}
+    if(m.type==='focus'){window.focus();return}
+    if(m.type==='hello'&&!ready&&sync.info().loaded&&Array.isArray(m.items)){
+      const selection=new Map();
+      for(const v of m.items.slice(0,mode==='file'?1:15000)){
+        if(!v||!/^[a-f0-9]{24}$/.test(v.id))continue;
+        const known=sync.lookup(v.id);
+        if(known&&known.count===v.count)selection.set(v.id,known);
+      }
+      allowed=[...selection.values()];ready=true;preview=m.hasLocal?[true]:[];
+      $('pair-list').replaceChildren(...allowed.map(i=>window.WXW.make('li',i.title+' · '+i.count.toLocaleString('vi')+' câu')));
+      transmit({type:'received'});display();return;
+    }
+    if(!ready||!approved||!sync.info().signed)return;
+    const item=byID(m.id);
+    if(m.type==='import'&&Array.isArray(m.items)){
+      if(!waiting)return;
+      waiting=false;
+      sync.combine(m.items.filter(a=>a&&byID(a.id)).slice(0,allowed.length));return;
+    }
+    if(!item)return;
+    if(m.type==='position'&&valid(m.i,item.count))sync.mark(item.id,m.i);
+    if(m.type==='flush')sync.flush();
+    if(m.type==='star'&&valid(m.i,item.count)&&typeof m.on==='boolean')sync.star(item.id,m.i,m.on);
+    if(m.type==='favorite'&&typeof m.on==='boolean')sync.setFavorite(item.id,m.on);
+  }
+  if(mode==='file'){
+    window.addEventListener('message',event=>{
+      if(send||ended||!window.opener||event.source!==window.opener||event.origin!=='null'||
+        event.data?.wxwConnect!==nonce||!event.ports[0])return;
+      const port=event.ports[0];send=m=>port.postMessage(m);port.onmessage=e=>receive(e.data);
+      transmit({type:'request'});
+    });
+  }else{
+    send=m=>document.dispatchEvent(new CustomEvent('wxw-addon-reply',{detail:JSON.stringify(m)}));
+    document.addEventListener('wxw-addon-event',event=>{
+      try{receive(JSON.parse(event.detail))}catch{}
+    });
+  }
+  const check=setInterval(()=>{
+    if(ended)return;
+    if(mode==='file'&&(!window.opener||window.opener.closed)){end();return}
+    if(!ready){
+      if(send)transmit({type:'request'});
+      else window.opener.postMessage({wxwReady:nonce},'*');
+    }else if(Date.now()-last>10000){last=Date.now();transmit({type:'ping'})}
+  },950);
+  login.onclick=()=>$('account').click();
+  stop.onclick=end;
+  back.onclick=()=>{if(mode==='file')window.opener?.focus();else transmit({type:'back'})};
+  allow.onclick=()=>{
+    if(!ready||!allowed.length||sync.info().status!=='ok'||!sync.info().signed)return;
+    approved=true;
+    if(merge.checked){waiting=true;transmit({type:'import-request'})}
+    display();
+  };
+  document.addEventListener('wxw-sync-status',display);
+  document.addEventListener('wxw-study-update',()=>{if(approved)report()});
+  window.addEventListener('pagehide',end);
+  display();
+})();
+

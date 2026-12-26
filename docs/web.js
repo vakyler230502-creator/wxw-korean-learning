@@ -25,12 +25,12 @@ function tile(i,n){
   const image=document.createElementNS('http://www.w3.org/2000/svg','svg');
   image.setAttribute('viewBox','0 0 138 114');image.setAttribute('aria-hidden','true');
   // All drawing paths are bundled constants, never lesson data.
-  image.innerHTML='<g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">'+icons[i.demo?idx:2]+'</g>';
+  image.innerHTML='<g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">'+icons[i.demo?idx:[2,1,0][idx]]+'</g>';
   const star=button(study.favorite(i.id)?'★':'☆',()=>{
     study.setFavorite(i.id,!study.favorite(i.id));render();
   },'star');
   star.setAttribute('aria-label','Yêu thích '+i.title);star.setAttribute('aria-pressed',String(study.favorite(i.id)));
-  cover.append(image,make('span',i.demo?'BÀI MẪU':'BÀI '+String(n+1).padStart(2,'0'),'type'),make('span',i.demo?['카페','지하철','하루'][idx]:'한국어','ko'),star);
+  cover.append(image,make('span',i.demo?'BÀI MẪU':'BÀI '+String(n+1).padStart(2,'0'),'type'),make('span',i.demo?['카페','지하철','하루'][idx] :['한국어','문법','어휘'][idx],'ko'),star);
   const h=make('h2');h.append(link(i.title,route(i)));
   const resume=seen(i);
   const sub=[i.count.toLocaleString('vi')+' câu',i.audio?i.audio.toLocaleString('vi')+' có âm thanh':'Hàn – Việt'];
@@ -46,6 +46,11 @@ function render(){
   const recent=lessons.filter(seen).sort((a,b)=>seen(b).at-seen(a).at);
   const items=(filter==='recent'?recent:lessons).filter(i=>(filter!=='favorites'||study.favorite(i.id))&&fold(i.title+' '+(i.topic||'')).includes(q));
   const first=recent[0]||lessons[0];
+  $('count-total').textContent=lessons.length;
+  $('count-active').textContent=recent.length;
+  $('count-audio').textContent=lessons.reduce((sum,i)=>sum+i.audio,0).toLocaleString('vi');
+  $('count-stars').textContent=lessons.reduce((sum,i)=>sum+study.starred(i.id).length,0).toLocaleString('vi');
+  $('subtitle').textContent=recent.length?'Đang học · '+first.title+' · Câu '+(seen(first).index+1):'Đọc song ngữ, luyện nghe và lưu lại những câu bạn thích.';
   $('resume').hidden=!first;
   if(first){$('resume').href=route(first);$('resume').textContent=recent.length?'Tiếp tục học →':'Bắt đầu học →'}
   $('shelf').replaceChildren(...items.map(i=>tile(i,lessons.indexOf(i))));
@@ -89,7 +94,7 @@ async function browse(){
    document.title=item.title+' · WXW';
    read(item,rows,{scope:'web/',download:()=>save(item),leave:()=>{
      view=null;$('library').hidden=false;document.title='Tiếng Hàn cùng WXW';
-     if(!active.closing){history.replaceState(null,'',location.pathname);render();window.scrollTo(0,lastY)}
+     if(!active.closing){history.replaceState(null,'',location.pathname+location.search);render();window.scrollTo(0,lastY)}
    }});
  }catch(err){view=null;$('reader').hidden=true;$('library').hidden=false;notice('Chưa mở được bài. Hãy thử cập nhật hoặc tải bản HTML bên dưới.')}
 }
@@ -124,6 +129,9 @@ for(const k of ['all','recent','favorites'])$(k).onclick=()=>{
 };
 document.addEventListener('wxw-study-update',()=>{if(!view&&lessons.length)render()});
 window.addEventListener('hashchange',browse);
+document.addEventListener('wxw-sync-status',()=>{
+  const info=study.info();$('account-name').hidden=!info.signed;
+});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 setInterval(()=>{if(!document.hidden&&!view&&!$('refresh').disabled&&!$('about').open)load()},120000);
 load();

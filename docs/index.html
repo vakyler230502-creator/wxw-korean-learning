@@ -7,40 +7,37 @@
 <meta name="theme-color" content="#123841">
 <meta name="description" content="Học tiếng Hàn qua câu song ngữ Hàn – Việt. Nghe từng câu, ẩn bản dịch, lưu vị trí học và tải bài để đọc ngoại tuyến.">
 <title>Tiếng Hàn cùng WXW</title>
-<link rel="icon" type="image/png" href="icon128.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css">
+<link rel="icon" type="image/png" href="icon128.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css?v=31">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon192.png">
-<link rel="stylesheet" href="account.css?v=3">
-<script defer src="reader.js?v=3"></script><script defer src="sync.js?v=3"></script><script defer src="web.js?v=3"></script></head>
+<link rel="stylesheet" href="account.css?v=31">
+<script defer src="reader.js?v=31"></script><script defer src="sync.js?v=31"></script><script defer src="connect.js?v=31"></script><script defer src="web.js?v=31"></script></head>
 <body>
 <main id="library">
 <nav class="bar" aria-label="Thư viện"><div class="wrap">
 <img src="icon128.png" width="36" height="36" alt=""><strong>WXW <span>Korean Learning</span></strong>
-<button id="account" class="account" type="button" aria-haspopup="dialog">Đăng nhập</button>
-<button id="share" aria-label="Chia sẻ thư viện"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6M12 5l2-2a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-6 1M12 19l-2 2a5 5 0 0 1-7-7l4-4a5 5 0 0 1 6-1"/></svg><span>Chia sẻ</span></button></div></nav>
+<span id="account-name" hidden></span><button id="account" class="account" type="button" aria-haspopup="dialog">Đăng nhập</button>
+<button id="signup" class="primary" aria-haspopup="dialog">Tạo tài khoản</button><button id="share" aria-label="Chia sẻ thư viện"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6M12 5l2-2a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-6 1M12 19l-2 2a5 5 0 0 1-7-7l4-4a5 5 0 0 1 6-1"/></svg><span>Chia sẻ</span></button></div></nav>
 <div class="wrap">
+<section id="pair" hidden aria-labelledby="pair-title">
+<h2 id="pair-title">Kết nối WXW</h2>
+<p id="pair-description"></p><ul id="pair-list"></ul>
+<label id="merge-line" hidden><input type="checkbox" id="pair-merge"> Gộp dấu sao trên máy và giữ vị trí học mới hơn</label>
+<p id="pair-status" role="status"></p><div class="pair-actions">
+<button id="pair-login" class="primary">Đăng nhập hoặc tạo tài khoản</button>
+<button id="pair-allow" class="primary" hidden>Cho phép đồng bộ</button>
+<button id="pair-back" class="primary" hidden>Trở về bài học</button>
+<button id="pair-stop">Hủy</button></div></section>
 <section class="hero">
-<svg viewBox="0 0 610 238" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<defs>
-<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#245366"/><stop offset=".67" stop-color="#cd9780"/><stop offset="1" stop-color="#eac098"/></linearGradient>
-<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe0a0"/><stop offset="1" stop-color="#ff9072"/></linearGradient>
-<g id="pine"><path d="M-9 1H9L2-9H7L1-17H5L0-28L-5-17H-1L-7-9H-2Z"/></g>
-<g id="roof"><path d="M-73 2Q-42 5 -8-12L-4-15 0-26 4-15 8-12Q45 5 73 2L62 9H-62Z"/><path d="M-54 12H54V16H-54Z"/><path fill="none" stroke="currentColor" stroke-width="6" d="M-46 15V48M-28 15V48M-10 15V48M10 15V48M28 15V48M46 15V48"/></g>
-</defs>
-<rect width="610" height="238" fill="url(#dusk)"/><circle cx="408" cy="98" r="64" fill="url(#sun)"/>
-<path fill="#617b83" d="M0 164L65 127L120 135L188 91L253 126L290 115L321 128L370 111L427 137L517 105L579 82L628 102V260H0Z"/>
-<g fill="#365b6a"><path d="M0 165L83 129L162 148Q222 109 273 139Q312 169 370 140L398 131L425 138L498 136Q538 109 610 118L610 250H0Z"/>
-<path d="M303 156L307 93H300V84H306L308 52H310L312 84H318V93H311L315 154Z"/><rect x="304" y="74" width="10" height="2"/></g>
-<path fill="#254e5a" d="M0 224Q98 118 226 170Q299 191 337 166L404 148Q468 167 503 137Q570 141 610 99V250H0Z"/>
-<g fill="none" stroke="#f4ddd3" stroke-width="1.5" stroke-linecap="round"><path d="M229 56q8-2 13 4q6-8 14-6M266 36q6-3 11 2q4-5 10-4M211 79q6-3 11 2q4-5 10-4"/></g>
-<g color="#123440" fill="#123440" transform="translate(475 116)">
-<use href="#roof" transform="translate(0 -22) scale(.69)"/><use href="#roof" y="11"/><path d="M-58 59H58V65H-58ZM-63 67H63V78H-63Z"/>
-<path fill="#ef9d72" d="M-40 35H-34V47H-40ZM-22 35H-16V47H-22ZM-3 35H3V47H-3ZM16 35H22V47H16Z"/></g>
-<path fill="#123440" d="M0 225L86 161L203 196L252 204L298 217L348 201L424 183L514 184L590 154L615 158V269H0Z"/>
-<g fill="#123440"><use href="#pine" x="389" y="197"/><use href="#pine" x="400" y="199"/><use href="#pine" x="551" y="175"/><use href="#pine" x="568" y="172"/><use href="#pine" transform="translate(583 179) scale(1.6)"/><use href="#pine" transform="translate(604 169) scale(2.2)"/></g>
-<path d="M0 250L0 192Q216 181 295 226Q368 217 488 211Q576 201 610 187V265Z" fill="#0c2732"/></svg>
-<div><b class="label" lang="ko">한국어 &nbsp; / &nbsp; HÀN – VIỆT</b><h1 id="collection">Tiếng Hàn cùng WXW</h1>
-<p id="subtitle">Đọc song ngữ, lưu câu yêu thích và tải bài về máy.</p>
+<div class="welcome"><b class="label" lang="ko">한국어 &nbsp; • &nbsp; HỌC TIẾNG HÀN</b><h1 id="collection">Tiếng Hàn cùng WXW</h1>
+<p id="subtitle">Đọc song ngữ, luyện nghe và lưu lại những câu bạn thích.</p>
 <a id="resume" class="hero-cta" hidden></a></div></section>
+<section class="summary" aria-label="Tiến độ học">
+<div><b id="count-total">–</b><span>Bài học</span></div>
+<div><b id="count-active">–</b><span>Đang học</span></div>
+<div><b id="count-stars">–</b><span>Câu đã lưu</span></div>
+<div><b id="count-audio">–</b><span>Câu có âm thanh</span></div>
+</section>
+<div class="shelf-title"><h2>Thư viện bài học</h2><a id="extension" href="https://github.com/vakyler230502-creator/wxw-korean-learning/releases/latest/download/WXW-Korean-Learning.zip">↓ Tải tiện ích</a></div>
 <div class="controls"><div class="tabs" aria-label="Lọc bài học">
 <button id="all" aria-pressed="true">Tất cả</button><button id="recent" aria-pressed="false">Đã học</button><button id="favorites" aria-pressed="false">Yêu thích</button></div>
 <input id="search" type="search" placeholder="Tìm tên bài học…" aria-label="Tìm tên bài học"></div>
@@ -50,9 +47,9 @@
 </div>
 <dialog id="about"><h2>Học cùng WXW</h2><p>Chọn bài để đọc, bấm ngôi sao để lưu và bấm Ẩn để tự kiểm tra bản dịch. Nút Nghe xuất hiện ở câu có bản ghi. Tải HTML để học ngoại tuyến bằng trình duyệt.</p>
 <p>Khi học với tư cách khách, tiến độ và câu đã lưu nằm trong trình duyệt này. Khi đăng nhập Google, WXW dùng Firebase Authentication và Cloud Firestore để đồng bộ số câu đang học, thời gian cập nhật và dấu sao theo tài khoản. Tốc độ nghe và lựa chọn ChatGPT vẫn ở từng máy. Chỉ đăng nhập trên thiết bị tin cậy. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Quyền riêng tư của Google</a>.</p>
-<p>GitHub phục vụ trang, bài học và bản tải. Tệp HTML tải về và thư viện ngoại tuyến của tiện ích lưu tiến độ riêng. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Quyền riêng tư của GitHub</a>.</p>
+<p>GitHub phục vụ trang, bài học và bản tải. Để đồng bộ bài tải về hoặc tiện ích, bấm “Đăng nhập &amp; đồng bộ” trong bài rồi xác nhận trên tab WXW. Chỉ cho phép tệp bạn tin cậy. Giữ tab này mở khi học. Khi ngắt kết nối, tiến độ trên máy được lưu riêng. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Quyền riêng tư của GitHub</a>.</p>
 <p>Bấm Hỏi ChatGPT sẽ chuyển câu, kèm bản dịch nếu có kể cả khi đang ẩn, tới OpenAI qua liên kết có thể lưu trong lịch sử. Hãy tránh gửi thông tin riêng. <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">Quyền riêng tư của OpenAI</a>.</p>
-<p>Alt + 1 bật hoặc tắt ChatGPT từ bài học. Nếu muốn dùng phím này cả khi đang ở cửa sổ ChatGPT, hãy dùng <a href="https://github.com/vakyler230502-creator/wxw-korean-learning/releases/latest/download/WXW-Korean-Learning.zip">tiện ích WXW Korean Learning 2.2 cho Edge</a>. Sau khi cập nhật tiện ích, tải lại bài học và mở ChatGPT từ bài.</p>
+<p>Alt + 1 bật hoặc tắt ChatGPT từ bài học. Nếu muốn dùng phím này cả khi đang ở cửa sổ ChatGPT, hãy dùng <a href="https://github.com/vakyler230502-creator/wxw-korean-learning/releases/latest/download/WXW-Korean-Learning.zip">tiện ích WXW Korean Learning 3.1 cho Edge và Chrome</a>. Sau khi cập nhật tiện ích, tải lại bài học và mở ChatGPT từ bài.</p>
 <button class="primary" id="ok">Đã hiểu</button></dialog>
 </main><main id="reader" hidden></main>
 <dialog id="profile" aria-labelledby="profile-title">
@@ -62,8 +59,9 @@
 <section id="guest-panel">
 <p>Dùng cùng tài khoản Google trên máy tính và điện thoại để tiếp tục đúng câu và xem lại các câu đã đánh dấu sao.</p>
 <button id="google" type="button" disabled>
-<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.09-1.92 3.27-4.75 3.27-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76A6.58 6.58 0 0 1 12 18.64c-2.87 0-5.31-1.94-6.18-4.56H2.13v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.82 14.08a6.62 6.62 0 0 1 0-4.16V7.08H2.13a11 11 0 0 0 0 9.84Z"/><path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.55 10.55 0 0 0 12 1a11 11 0 0 0-9.87 6.08l3.69 2.84C6.69 7.3 9.13 5.36 12 5.36Z"/></svg>Đăng nhập bằng Google</button>
-<p class="fine">WXW lưu tiến độ và dấu sao trên Firebase. Chỉ đăng nhập trên thiết bị bạn tin cậy. Bạn vẫn có thể học với tư cách khách.</p>
+<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.09-1.92 3.27-4.75 3.27-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76A6.58 6.58 0 0 1 12 18.64c-2.87 0-5.31-1.94-6.18-4.56H2.13v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.82 14.08a6.62 6.62 0 0 1 0-4.16V7.08H2.13a11 11 0 0 0 0 9.84Z"/><path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.55 10.55 0 0 0 12 1a11 11 0 0 0-9.87 6.08l3.69 2.84C6.69 7.3 9.13 5.36 12 5.36Z"/></svg><span id="google-label">Đăng nhập bằng Google</span></button>
+<button id="other-mode" type="button">Chưa có tài khoản? Tạo tài khoản</button>
+<p class="fine">Lần đầu dùng Google, WXW sẽ tạo hồ sơ học tập của bạn. Tiến độ và dấu sao được lưu trên Firebase. Chỉ đăng nhập trên thiết bị bạn tin cậy. Bạn vẫn có thể học với tư cách khách.</p>
 </section>
 <section id="user-panel" hidden>
 <p>Tiến độ và dấu sao được lưu riêng theo tài khoản trên bản web. Mở cùng đường dẫn trên thiết bị khác rồi đăng nhập bằng tài khoản này.</p>

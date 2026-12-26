@@ -4,6 +4,7 @@
   const $=id=>document.getElementById(id);
   const profile=$('profile'), login=$('google'), status=$('sync-message');
   let backend,loading,user=null,unsubscribe,version=0,lessons=[],connected=false,pending=false,problem='',settled=false;
+  let stateTag='',creating=false;
   const records=new Map(), buffered=new Map();
   let timer,resolveReady;
   const ready=new Promise(r=>resolveReady=r);
@@ -49,6 +50,13 @@
       'Đang chờ kết nối. Mở lại trang trên máy này khi có mạng để đồng bộ.':busy?
       'Đang lưu thay đổi…':'Đã đồng bộ vị trí học, câu đã lưu và bài yêu thích.');
     login.disabled=!backend||!settled||!navigator.onLine;
+    $('signup').hidden=!!user;
+    $('profile-title').textContent=user?'Tài khoản của bạn':creating?'Tạo tài khoản WXW':'Đăng nhập WXW';
+    $('google-label').textContent=creating?'Đăng ký bằng Google':'Đăng nhập bằng Google';
+    $('other-mode').textContent=creating?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Tạo tài khoản';
+    $('account-name').hidden=!user;
+    $('account-name').textContent=user?.displayName?.trim()?.split(/\s+/).pop()||'Tài khoản';
+    stateTag=tag;document.dispatchEvent(new Event('wxw-sync-status'));
   }
   function failure(e){
     problem=({'auth/popup-blocked':'Hãy cho phép cửa sổ bật lên của WXW và thử lại.',
@@ -101,9 +109,12 @@
     }).catch(e=>{loading=null;failure(e)});
     return loading;
   }
-  function open(){
+  function open(e){
+    creating=e?.currentTarget?.id==='signup';
     profile.showModal();draw();init();
   }
+  $('signup').onclick=open;
+  $('other-mode').onclick=()=>{creating=!creating;draw()};
   function write(id,data){
     const epoch=version;
     pending=true;draw();
@@ -185,6 +196,23 @@
   window.addEventListener('pagehide',flush);
   window.study={
     mark,star,starred,position,favorite,setFavorite,flush,draw,
+    info:()=>({signed:!!user,status:stateTag,loaded:lessons.length>0}),
+    lookup:item,
+    combine(rows){
+      if(!user||!connected)return;
+      for(const v of rows){
+        const i=item(v.id);if(!i)continue;
+        const data={},p=v.position;
+        if(v.favorite===true)data.favorite=true;
+        if(Array.isArray(v.stars)){
+          const keys=v.stars.slice(0,i.count).filter(k=>validIndex(k,i.count));
+          if(keys.length)data.stars=Object.fromEntries(keys.map(k=>['s'+k,true]));
+        }
+        if(p&&validIndex(p.index,i.count)&&Number.isSafeInteger(p.at)&&p.at>(position(i.id)?.at||0))
+          data.position={index:p.index,total:i.count,at:Math.min(p.at,Date.now())};
+        if(Object.keys(data).length)write(i.id,data).catch(()=>{});
+      }
+    },
     opened(id){
       // Don't overwrite a remote position before the first fresh snapshot arrives.
       if(!position(id)&&(user?connected:!state('web-signed-in')))mark(id,0);
