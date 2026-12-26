@@ -10,6 +10,7 @@ const icons=[
  '<path fill="#fff9ec" d="M32 81V35Q32 22 45 21Q69 18 95 21Q107 23 107 35V81Q107 88 98 88H41Q32 88 32 81Z"/><path fill="#ebb079" d="M32 65H107V80Q107 87 99 88H41Q32 88 32 80Z"/><path fill="#d0e6e8" d="M42 35H97V57H42Z"/><path fill="none" d="M69 35V57M58 28H81M48 89l-13 14M91 89l13 14M44 96H94"/><circle fill="white" cx="48" cy="75" r="5"/><circle fill="white" cx="91" cy="75" r="5"/>',
  '<path fill="#f9f9ff" d="M22 38Q52 30 69 48Q86 30 116 38V92Q86 85 69 99Q51 86 22 92Z"/><path d="M69 48V99M34 51Q48 49 57 56M34 64Q48 62 57 69M34 77Q48 75 57 82M82 55Q93 49 104 51M82 68Q93 62 104 64M82 81Q93 75 104 77" fill="none"/><path d="M69 8l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="#ffd580"/>'
 ];
+const texts=new Map();
 let lessons=[],filter='all',seq=0,view=null,lastY=0;
 function path(i){return (i.demo?'sample/':'data/')+i.id}
 function route(i){return '#bai/'+i.id}
@@ -57,7 +58,7 @@ function render(){
   if(!items.length)$('shelf').append(make('p',q?'Không có bài phù hợp. Thử từ khóa khác.':filter==='favorites'?'Bấm ☆ trên một bài để lưu vào đây.':'Bài đã mở sẽ xuất hiện ở đây.','empty'));
 }
 async function get(url){
-  const r=await fetch(url,{cache:'no-store',credentials:'omit'});
+  const r=await fetch(url,{cache:url.startsWith('data/')?'default':'no-store',credentials:'omit'});
   if(!r.ok)throw Error('HTTP '+r.status);
   return r.json();
 }
@@ -76,9 +77,11 @@ async function browse(){
  notice('Đang mở bài…');
  try{
    const base=path(item),suffix=item.demo?'':'?v='+item.tag;
-   const data=await get(base+'.json'+suffix);
+   const source=base+'.json'+suffix;
+   const data=texts.get(source)||await get(source);
    if(ticket!==seq)return;
    if(data.id!==item.id||data.tag!==item.tag||data.rows.length!==item.count)throw Error('stale');
+   texts.set(source,data);if(texts.size>3)texts.delete(texts.keys().next().value);
    let block,pending;
    async function sound(part,index){
      if(block!==part||!pending){

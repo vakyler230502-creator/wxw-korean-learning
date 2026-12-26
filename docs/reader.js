@@ -36,7 +36,7 @@
     let stars=new Set(sync.starred(meta.id));
     const account=button('Đăng nhập',()=>{},'account');
     account.setAttribute('aria-haspopup','dialog');
-    const index=rows.map(r=>fold([r[0],r[1],r[3],r[4]].join(' ')));
+    let index,searchFrame;
     const starred=button('★ Đã lưu',()=>{onlyStars=!onlyStars;starred.setAttribute('aria-pressed',String(onlyStars));start=0;paint()});
     const hint=t=>{msg.textContent=t;msg.hidden=false};
     let chat;
@@ -106,7 +106,7 @@
       try{url=typeof sound==='function'?await sound():sound}
       catch{if(ticket===playID&&!dead)hint('Chưa tải được âm thanh. Thử lại hoặc tải bài HTML để nghe.');return}
       if(dead||ticket!==playID)return;
-      if(!/^data:audio\/(wav|x-wav|mpeg|mp3|ogg|mp4|webm);base64,/.test(url))return hint('Âm thanh không hợp lệ.');
+      if(typeof url!=='string'||!/^data:audio\/(wav|x-wav|mpeg|mp3|ogg|mp4|webm);base64,/.test(url))return hint('Âm thanh không hợp lệ.');
       player.src=url;stop.disabled=false;resume();
     }
     player.onpause=()=>stop.textContent='Tiếp tục';
@@ -146,7 +146,8 @@
     }
     function paint(reset=false){
       const q=fold(search.value.trim()), matches=[];
-      index.forEach((s,i)=>{if((!q||s.includes(q))&&(!onlyStars||stars.has(i)))matches.push(i)});
+      if(q&&!index)index=rows.map(r=>fold([r[0],r[1],r[3],r[4]].join(' ')));
+      for(let i=0;i<rows.length;i++)if((!q||index[i].includes(q))&&(!onlyStars||stars.has(i)))matches.push(i);
       if(start>=matches.length)start=0;
       const prev=button('←',()=>{start-=pageSize;paint(true)}),next=button('→',()=>{start+=pageSize;paint(true)});
       prev.title='Trang trước';next.title='Trang sau';prev.disabled=!start;next.disabled=start+pageSize>=matches.length;
@@ -157,13 +158,22 @@
       if(!matches.length)list.append(make('p',onlyStars?'Bấm ☆ để lưu một câu vào danh sách.':'Thử tìm bằng từ khác.','empty'));
       if(reset){ignoreScroll=true;window.scrollTo(0,0);requestAnimationFrame(()=>{ignoreScroll=false})}
     }
-    search.oninput=()=>{start=0;paint(true)};
+    search.oninput=()=>{
+      cancelAnimationFrame(searchFrame);
+      searchFrame=requestAnimationFrame(()=>{if(!dead){start=0;paint(true)}});
+    };
     let timer,dirty=false,ignoreScroll=false;
     function savePosition(){
       dirty=false;
       if(dead||search.value||onlyStars)return;
       const top=head.getBoundingClientRect().bottom;
-      for(const item of list.children)if(item.getBoundingClientRect().bottom>top+8){mark(+item.dataset.index);break}
+      let lo=0,hi=list.children.length;
+      while(lo<hi){
+        const mid=(lo+hi)>>1;
+        if(list.children[mid].getBoundingClientRect().bottom>top+8)hi=mid;
+        else lo=mid+1;
+      }
+      if(lo<list.children.length)mark(Number(list.children[lo].dataset.index));
     }
     function saveIfNeeded(){clearTimeout(timer);if(dirty)savePosition()}
     function onHide(e){if(e.type==='pagehide'||document.hidden){saveIfNeeded();sync.flush()}}
@@ -183,15 +193,19 @@
     }
     function update({detail}){
       if(dead||detail.id&&detail.id!==meta.id)return;
-      stars=new Set(sync.starred(meta.id));
+      const latest=sync.starred(meta.id);
+      const changed=latest.length!==stars.size||latest.some(i=>!stars.has(i));
+      if(changed)stars=new Set(latest);
       const next=sync.position(meta.id)?.index??0;
       if(detail.account){search.value='';onlyStars=false;starred.setAttribute('aria-pressed','false');current=next;restore();return}
       if(detail.move&&!dirty&&next!==current&&!onlyStars&&!search.value&&player.paused){
         current=next;restore();return;
       }
+      if(!changed)return;
       if(onlyStars){paint();return}
       for(const a of list.querySelectorAll('.sentence')){
         const star=a.querySelector('.star'),on=stars.has(+a.dataset.index);
+        if(star.getAttribute('aria-pressed')===String(on))continue;
         star.textContent=on?'★':'☆';star.setAttribute('aria-pressed',String(on));
       }
     }
