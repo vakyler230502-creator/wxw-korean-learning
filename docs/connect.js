@@ -35,8 +35,8 @@
     if(ended)return;
     const info=sync.info();
     const name=mode==='file'?'tệp HTML':'tiện ích WXW';
-    $('pair-title').textContent=approved?'Đang kết nối với '+name:'Đồng bộ với '+name;
-    description.textContent=approved?'Giữ tab này mở khi học. Bạn có thể thu nhỏ tab và trở lại bài.':
+    $('pair-title').textContent=approved?'Đã kết nối với '+name:'Đồng bộ với '+name;
+    description.textContent=approved?'Giữ tab WXW này mở trong khi học. Nếu trình duyệt không tự quay lại, hãy chọn tab bài học bên cạnh.':
       'Chỉ kết nối nếu bạn vừa mở '+name+' từ WXW. Phiên này có thể đọc và thay đổi vị trí học, dấu sao của '+(mode==='file'?'bài được chọn.':'các bài WXW trong danh sách bên dưới.');
     login.hidden=info.signed;
     allow.hidden=!info.signed||approved||!ready||!allowed.length;
@@ -47,7 +47,7 @@
     status.textContent=!ready?'Đang chờ kết nối…':!allowed.length?'Không tìm thấy bài khớp trong thư viện này.':
       !info.signed?'Đăng nhập Google để tiếp tục.':info.status==='error'?'Lỗi đồng bộ. Kiểm tra tài khoản.':
       info.status==='busy'?'Đang lưu…':info.status!=='ok'?'Đang chờ mạng…':approved?'Đã đồng bộ':'Đã đăng nhập. Xác nhận để kết nối.';
-    if(approved)report();
+    if(approved){document.title='Đồng bộ · '+(mode==='file'?'HTML':'Tiện ích')+' · WXW';report()}
   }
   function receive(m){
     if(ended||!m||typeof m!=='object')return;
@@ -100,7 +100,14 @@
   },950);
   login.onclick=()=>$('account').click();
   stop.onclick=end;
-  back.onclick=()=>{if(mode==='file')window.opener?.focus();else transmit({type:'back'})};
+  back.onclick=()=>{
+    if(mode==='file'){
+      try{window.opener?.focus()}catch{}
+      setTimeout(()=>{
+        if(!ended&&!document.hidden)description.textContent='Chọn tab “'+allowed[0].title+'” trên thanh tab để tiếp tục học. Giữ tab đồng bộ này mở.';
+      },500);
+    }else transmit({type:'back'});
+  };
   allow.onclick=()=>{
     if(!ready||!allowed.length||sync.info().status!=='ok'||!sync.info().signed)return;
     approved=true;
