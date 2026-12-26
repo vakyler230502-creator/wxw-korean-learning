@@ -29,17 +29,21 @@
     for(const x of [0.5,0.75,1,1.25,1.5,2])speed.add(new Option(x+'×',x,false,x===1));
     speed.value=state('speed')||'1';speed.onchange=()=>{player.playbackRate=+speed.value;state('speed',speed.value)};
     const search=make('input');search.type='search';search.placeholder='Tìm từ hoặc câu Hàn – Việt';search.setAttribute('aria-label',search.placeholder);
-    const pageSize=40, progress=state('seen-'+key);
+    const sync=window.study;
+    const pageSize=40, progress=sync.position(meta.id);
     let current=Math.min(rows.length-1,Math.max(0,Number(progress?.index)||0)), start=Math.floor(current/pageSize)*pageSize;
     let hidden=false, onlyStars=false, active=-1, playing=-1, dead=false, playID=0;
-    const stars=new Set(state('stars-'+key)||[]);
+    let stars=new Set(sync.starred(meta.id));
+    const account=button('Đăng nhập',()=>{},'account');
+    account.setAttribute('aria-haspopup','dialog');
     const index=rows.map(r=>fold([r[0],r[1],r[3],r[4]].join(' ')));
     const starred=button('★ Đã lưu',()=>{onlyStars=!onlyStars;starred.setAttribute('aria-pressed',String(onlyStars));start=0;paint()});
     const hint=t=>{msg.textContent=t;msg.hidden=false};
     let chat;
     function mark(i){
-      current=i;
-      state('seen-'+key,{index:i,total:rows.length,at:Date.now()});
+      if(dead||!Number.isInteger(i))return;
+      clearTimeout(timer);dirty=false;current=i;
+      sync.mark(meta.id,i);
     }
     function openChat(text='',direct=false){
       msg.hidden=true;
@@ -64,9 +68,12 @@
     }
     window.addEventListener('keydown',keys,true);
     function exit(){
+      saveIfNeeded();sync.flush();
       dead=true;playID++;player.pause();player.removeAttribute('src');player.load();
       window.removeEventListener('keydown',keys,true);window.removeEventListener('scroll',scroll);
-      window.removeEventListener('pagehide',savePosition);root.replaceChildren();root.hidden=true;leave();
+      window.removeEventListener('pagehide',onHide);document.removeEventListener('visibilitychange',onHide);
+      document.removeEventListener('wxw-study-update',update);clearTimeout(timer);
+      root.replaceChildren();root.hidden=true;leave();
     }
     if(leave)tools.append(button('← Thư viện',exit));
     tools.append(title);
@@ -114,7 +121,7 @@
       if(h)body.append(make('h3',h));
       const star=button(stars.has(i)?'★':'☆',()=>{
         if(stars.has(i))stars.delete(i);else stars.add(i);
-        state('stars-'+key,[...stars]);star.textContent=stars.has(i)?'★':'☆';
+        sync.star(meta.id,i,stars.has(i));star.textContent=stars.has(i)?'★':'☆';
         star.setAttribute('aria-pressed',String(stars.has(i)));if(onlyStars)paint();
       },'star');
       star.setAttribute('aria-label','Lưu câu '+(i+1));star.setAttribute('aria-pressed',String(stars.has(i)));
@@ -145,21 +152,53 @@
       prev.title='Trang trước';next.title='Trang sau';prev.disabled=!start;next.disabled=start+pageSize>=matches.length;
       if(reset&&!q&&!onlyStars&&matches.length)mark(matches[start]);
       pager.replaceChildren(make('span',matches.length?(start+1)+'–'+Math.min(matches.length,start+pageSize)+' / '+matches.length.toLocaleString('vi')+' câu':'Không có câu phù hợp'),prev,next);
+      pager.insertBefore(account,prev);sync.draw();
       list.replaceChildren(...matches.slice(start,start+pageSize).map(article));
       if(!matches.length)list.append(make('p',onlyStars?'Bấm ☆ để lưu một câu vào danh sách.':'Thử tìm bằng từ khác.','empty'));
-      if(reset)window.scrollTo(0,0);
+      if(reset){ignoreScroll=true;window.scrollTo(0,0);requestAnimationFrame(()=>{ignoreScroll=false})}
     }
     search.oninput=()=>{start=0;paint(true)};
-    let timer;
+    let timer,dirty=false,ignoreScroll=false;
     function savePosition(){
+      dirty=false;
       if(dead||search.value||onlyStars)return;
       const top=head.getBoundingClientRect().bottom;
       for(const item of list.children)if(item.getBoundingClientRect().bottom>top+8){mark(+item.dataset.index);break}
     }
-    function scroll(){clearTimeout(timer);timer=setTimeout(savePosition,140)}
-    paint();window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('pagehide',savePosition);
-    mark(current);
-    requestAnimationFrame(()=>{if(!dead){const item=get('line-'+current);if(item)window.scrollBy(0,item.getBoundingClientRect().top-head.getBoundingClientRect().bottom-12)}});
+    function saveIfNeeded(){clearTimeout(timer);if(dirty)savePosition()}
+    function onHide(e){if(e.type==='pagehide'||document.hidden){saveIfNeeded();sync.flush()}}
+    function scroll(){
+      if(ignoreScroll||document.hidden||dead||search.value||onlyStars)return;
+      dirty=true;clearTimeout(timer);timer=setTimeout(savePosition,180);
+    }
+    function restore(){
+      clearTimeout(timer);dirty=false;ignoreScroll=true;
+      start=Math.floor(current/pageSize)*pageSize;paint();
+      requestAnimationFrame(()=>{
+        if(dead)return;
+        const item=get('line-'+current);
+        if(item)window.scrollBy(0,item.getBoundingClientRect().top-head.getBoundingClientRect().bottom-12);
+        requestAnimationFrame(()=>{ignoreScroll=false});
+      });
+    }
+    function update({detail}){
+      if(dead||detail.id&&detail.id!==meta.id)return;
+      stars=new Set(sync.starred(meta.id));
+      const next=sync.position(meta.id)?.index??0;
+      if(detail.account){search.value='';onlyStars=false;starred.setAttribute('aria-pressed','false');current=next;restore();return}
+      if(detail.move&&!dirty&&next!==current&&!onlyStars&&!search.value&&player.paused){
+        current=next;restore();return;
+      }
+      if(onlyStars){paint();return}
+      for(const a of list.querySelectorAll('.sentence')){
+        const star=a.querySelector('.star'),on=stars.has(+a.dataset.index);
+        star.textContent=on?'★':'☆';star.setAttribute('aria-pressed',String(on));
+      }
+    }
+    document.addEventListener('wxw-study-update',update);
+    document.addEventListener('visibilitychange',onHide);
+    window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('pagehide',onHide);
+    sync.opened(meta.id);restore();
   }
   window.WXW={read,fold,state,make,button};
 })();

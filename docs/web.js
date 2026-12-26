@@ -3,8 +3,8 @@
 const {make,button,read,fold,state}=window.WXW;
 const $=id=>document.getElementById(id);
 const releases='https://github.com/vakyler230502-creator/wxw-korean-learning/releases/download/';
-const favs=new Set(state('web-favs')||[]);
-const seen=i=>state('seen-web/'+i.id);
+const study=window.study;
+const seen=i=>study.position(i.id);
 const icons=[
  '<path fill="white" d="M24 41h69l-4 36q-4 17-20 17H48Q30 93 28 75Z"/><path fill="none" d="M93 48q39-4 23 20-8 10-23 10M38 28q-7-6 0-11M54 28q-8-8 1-17M71 28q-7-5-1-11M14 96h90"/><ellipse fill="#ad7554" cx="59" cy="42" rx="34" ry="6"/><path fill="#8bd8bb" d="M48 63q-6-6 1-9 5-3 9 4 4-7 9-4 7 3 1 9L58 72Z"/>',
  '<path fill="#fff9ec" d="M32 81V35Q32 22 45 21Q69 18 95 21Q107 23 107 35V81Q107 88 98 88H41Q32 88 32 81Z"/><path fill="#ebb079" d="M32 65H107V80Q107 87 99 88H41Q32 88 32 80Z"/><path fill="#d0e6e8" d="M42 35H97V57H42Z"/><path fill="none" d="M69 35V57M58 28H81M48 89l-13 14M91 89l13 14M44 96H94"/><circle fill="white" cx="48" cy="75" r="5"/><circle fill="white" cx="91" cy="75" r="5"/>',
@@ -26,11 +26,10 @@ function tile(i,n){
   image.setAttribute('viewBox','0 0 138 114');image.setAttribute('aria-hidden','true');
   // All drawing paths are bundled constants, never lesson data.
   image.innerHTML='<g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">'+icons[i.demo?idx:2]+'</g>';
-  const star=button(favs.has(i.id)?'★':'☆',()=>{
-    if(favs.has(i.id))favs.delete(i.id);else favs.add(i.id);
-    state('web-favs',[...favs]);render();
+  const star=button(study.favorite(i.id)?'★':'☆',()=>{
+    study.setFavorite(i.id,!study.favorite(i.id));render();
   },'star');
-  star.setAttribute('aria-label','Yêu thích '+i.title);star.setAttribute('aria-pressed',String(favs.has(i.id)));
+  star.setAttribute('aria-label','Yêu thích '+i.title);star.setAttribute('aria-pressed',String(study.favorite(i.id)));
   cover.append(image,make('span',i.demo?'BÀI MẪU':'BÀI '+String(n+1).padStart(2,'0'),'type'),make('span',i.demo?['카페','지하철','하루'][idx]:'한국어','ko'),star);
   const h=make('h2');h.append(link(i.title,route(i)));
   const resume=seen(i);
@@ -45,7 +44,7 @@ function tile(i,n){
 function render(){
   const q=fold($('search').value.trim());
   const recent=lessons.filter(seen).sort((a,b)=>seen(b).at-seen(a).at);
-  const items=(filter==='recent'?recent:lessons).filter(i=>(filter!=='favorites'||favs.has(i.id))&&fold(i.title+' '+(i.topic||'')).includes(q));
+  const items=(filter==='recent'?recent:lessons).filter(i=>(filter!=='favorites'||study.favorite(i.id))&&fold(i.title+' '+(i.topic||'')).includes(q));
   const first=recent[0]||lessons[0];
   $('resume').hidden=!first;
   if(first){$('resume').href=route(first);$('resume').textContent=recent.length?'Tiếp tục học →':'Bắt đầu học →'}
@@ -101,6 +100,7 @@ async function load(){
     const listed=data.lessons.filter(valid);
     if(!listed.length)listed.push(...(await get('sample/list.json')).filter(valid));
     if(!listed.length)throw Error('empty');
+    await study.start(listed);
     lessons=listed;
     $('collection').textContent=data.name||'Tiếng Hàn cùng WXW';
     notice();render();if(!view && location.hash)await browse();
@@ -122,9 +122,12 @@ $('search').oninput=render;
 for(const k of ['all','recent','favorites'])$(k).onclick=()=>{
   filter=k;for(const t of document.querySelectorAll('.tabs button'))t.setAttribute('aria-pressed',String(t.id===k));render()
 };
+document.addEventListener('wxw-study-update',()=>{if(!view&&lessons.length)render()});
 window.addEventListener('hashchange',browse);
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 setInterval(()=>{if(!document.hidden&&!view&&!$('refresh').disabled&&!$('about').open)load()},120000);
 load();
 })();
 
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});

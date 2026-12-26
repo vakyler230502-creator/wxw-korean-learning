@@ -1,0 +1,201 @@
+'use strict';
+(() => {
+  const {state}=window.WXW;
+  const $=id=>document.getElementById(id);
+  const profile=$('profile'), login=$('google'), status=$('sync-message');
+  let backend,loading,user=null,unsubscribe,version=0,lessons=[],connected=false,pending=false,problem='',settled=false;
+  const records=new Map(), buffered=new Map();
+  let timer,resolveReady;
+  const ready=new Promise(r=>resolveReady=r);
+  const finish=()=>{settled=true;resolveReady()};
+  const validIndex=(i,n)=>Number.isSafeInteger(i)&&i>=0&&i<n;
+  const item=id=>lessons.find(i=>i.id===id);
+  const guestPos=id=>state('seen-web/'+id);
+  const guestStars=id=>state('stars-web/'+id)||[];
+  const guestFavs=()=>state('web-favs')||[];
+  const hasGuest=()=>lessons.some(i=>guestPos(i.id)||guestStars(i.id).length||guestFavs().includes(i.id));
+  function position(id){
+    const p=user?records.get(id)?.position:guestPos(id);
+    return p&&validIndex(p.index,item(id)?.count)&&Number.isSafeInteger(p.at)?p:null;
+  }
+  function starred(id){
+    if(!user)return guestStars(id);
+    const n=item(id)?.count;
+    return Object.entries(records.get(id)?.stars||{}).filter(([k,v])=>v===true&&/^s\d+$/.test(k)&&validIndex(+k.slice(1),n)).map(([k])=>+k.slice(1));
+  }
+  function favorite(id){return user?records.get(id)?.favorite===true:guestFavs().includes(id)}
+  function refresh(detail={}){
+    document.dispatchEvent(new CustomEvent('wxw-study-update',{detail}));
+  }
+  function draw(){
+    const offline=!navigator.onLine||!connected;
+    const busy=pending||buffered.size>0;
+    const label=problem?'Thử lại':!user?'Đăng nhập':offline?'Chờ mạng':busy?'Đang lưu':'Đã đồng bộ';
+    const tag=problem?'error':!user?'':offline||busy?'busy':'ok';
+    for(const btn of document.querySelectorAll('.account')){
+      btn.textContent=label;btn.dataset.state=tag;
+      btn.title=user?'Tài khoản Google và đồng bộ':'Đăng nhập bằng Google để đồng bộ';
+      btn.onclick=open;
+    }
+    $('identity').hidden=!user;
+    $('identity').textContent=user?.email||user?.displayName||'';
+    $('guest-panel').hidden=!!user;
+    $('user-panel').hidden=!user;
+    $('merge').hidden=!user||!hasGuest();
+    $('merge').disabled=offline||!!problem;
+    $('retry-sync').hidden=!problem;
+    status.classList.toggle('error',!!problem);
+    status.textContent=problem||(!user?(backend?'':'Đang kết nối Google…'):offline?
+      'Đang chờ kết nối. Mở lại trang trên máy này khi có mạng để đồng bộ.':busy?
+      'Đang lưu thay đổi…':'Đã đồng bộ vị trí học, câu đã lưu và bài yêu thích.');
+    login.disabled=!backend||!settled||!navigator.onLine;
+  }
+  function failure(e){
+    problem=({'auth/popup-blocked':'Hãy cho phép cửa sổ bật lên của WXW và thử lại.',
+      'auth/popup-closed-by-user':'Bạn đã đóng cửa sổ đăng nhập.',
+      'auth/cancelled-popup-request':'Hãy chọn một tài khoản trong cửa sổ Google.',
+      'auth/unauthorized-domain':'Google chưa cho phép địa chỉ này. Mở trang WXW chính thức để đăng nhập.',
+      'auth/network-request-failed':'Chưa kết nối được với Google. Kiểm tra mạng rồi thử lại.',
+      'permission-denied':'Chưa lưu được thay đổi. Hãy kiểm tra giờ trên thiết bị rồi thử lại.'})[e?.code]||
+      'Chưa kết nối được dịch vụ đồng bộ. Kiểm tra mạng rồi thử lại.';
+    finish();draw();
+  }
+  function watch(){
+    const epoch=++version;
+    unsubscribe?.();connected=false;pending=false;problem='';
+    if(!user){finish();draw();return}
+    unsubscribe=backend.watch(user.uid,(changes,metadata)=>{
+      if(epoch!==version)return;
+      pending=metadata.hasPendingWrites;connected=!metadata.fromCache;
+      for(const change of changes){
+        const {id,data}=change;
+        const old=records.get(id);
+        if(!data)records.delete(id);
+        else {
+          const next={...data};
+          const waiting=buffered.get(id);
+          if(waiting){
+            if(waiting.at>=(next.position?.at||0))next.position=waiting;
+            else buffered.delete(id);
+          }
+          records.set(id,next);
+        }
+        if(item(id))refresh({id,move:old?.position?.at!==records.get(id)?.position?.at&&!change.pending});
+      }
+      if(connected||!navigator.onLine)finish();
+      draw();
+    },e=>{if(epoch===version)failure(e)});
+    draw();
+  }
+  function accountChanged(account){
+    if(account?.uid===user?.uid&&settled){draw();return}
+    clearTimeout(timer);buffered.clear();records.clear();
+    user=account;state('web-signed-in',!!user);
+    watch();refresh({account:true,move:true});
+    if(user&&profile.open&&!hasGuest())profile.close();
+  }
+  function init(){
+    if(backend)return;
+    if(!loading)loading=import('./backend.js?v=3').then(m=>m.connect(accountChanged)).then(b=>{
+      backend=b;backend.observe();
+    }).catch(e=>{loading=null;failure(e)});
+    return loading;
+  }
+  function open(){
+    profile.showModal();draw();init();
+  }
+  function write(id,data){
+    const epoch=version;
+    pending=true;draw();
+    return backend.save(user.uid,id,data).catch(e=>{if(epoch===version)failure(e);throw e});
+  }
+  function flush(){
+    clearTimeout(timer);
+    if(!user)return;
+    for(const [id,p] of buffered){
+      buffered.delete(id);
+      write(id,{position:p}).catch(()=>{});
+    }
+  }
+  function mark(id,index){
+    const total=item(id)?.count;
+    if(!validIndex(index,total))return;
+    const previous=position(id);
+    if(previous?.index===index)return;
+    const p={index,total,at:Date.now()};
+    if(!user){state('seen-web/'+id,p);return}
+    records.set(id,{...records.get(id),position:p});
+    buffered.set(id,p);clearTimeout(timer);timer=setTimeout(flush,950);draw();
+  }
+  function star(id,i,on){
+    if(!validIndex(i,item(id)?.count))return;
+    if(!user){
+      const values=new Set(guestStars(id));if(on)values.add(i);else values.delete(i);
+      state('stars-web/'+id,[...values]);
+    }else{
+      const data=records.get(id);
+      const field='s'+i;
+      records.set(id,{...data,stars:{...data?.stars,[field]:on}});
+      write(id,{stars:{[field]:on}}).catch(()=>{});
+    }
+  }
+  function setFavorite(id,on){
+    if(!user){
+      const values=new Set(guestFavs());if(on)values.add(id);else values.delete(id);
+      state('web-favs',[...values]);
+    }else{
+      records.set(id,{...records.get(id),favorite:on});
+      write(id,{favorite:on}).catch(()=>{});
+    }
+  }
+  $('merge').onclick=async()=>{
+    if(!user||!connected)return;
+    if(!confirm('Thêm dấu sao của khách vào tài khoản đang hiển thị và giữ vị trí học mới hơn cho từng bài? Bản trên máy vẫn được giữ.'))return;
+    const epoch=version;
+    flush();
+    const saves=[];
+    for(const {id,count} of lessons){
+      const data={},p=guestPos(id);
+      if(p&&validIndex(p.index,count)&&Number.isSafeInteger(p.at)&&p.at>(position(id)?.at||0))data.position={index:p.index,total:count,at:Math.min(p.at,Date.now())};
+      const keys=guestStars(id).filter(i=>validIndex(i,count));
+      if(keys.length)data.stars=Object.fromEntries(keys.map(i=>['s'+i,true]));
+      if(guestFavs().includes(id))data.favorite=true;
+      if(Object.keys(data).length)saves.push(write(id,data));
+    }
+    try{await Promise.all(saves);if(epoch===version){status.textContent='Đã nhập tiến độ và dấu sao vào tài khoản này.';refresh({move:true})}}catch{}
+  };
+  login.onclick=async()=>{
+    if(!backend)return;
+    login.disabled=true;problem='';status.textContent='Chọn tài khoản trong cửa sổ Google…';
+    try{await backend.login()}catch(e){failure(e)}
+  };
+  $('dismiss').onclick=()=>profile.close();
+  $('logout').onclick=async()=>{
+    if(!user)return;
+    flush();
+    if(pending&&(!navigator.onLine||!connected)) {status.textContent='Hãy kết nối mạng để lưu xong thay đổi trước khi đăng xuất.';return}
+    try{
+      if(pending)await backend.wait();
+      await backend.logout();profile.close();
+    }catch(e){failure(e)}
+  };
+  $('retry-sync').onclick=()=>{problem='';draw();if(!backend)init();else if(user)watch();else login.click()};
+  window.addEventListener('online',draw);window.addEventListener('offline',draw);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+  window.addEventListener('pagehide',flush);
+  window.study={
+    mark,star,starred,position,favorite,setFavorite,flush,draw,
+    opened(id){
+      // Don't overwrite a remote position before the first fresh snapshot arrives.
+      if(!position(id)&&(user?connected:!state('web-signed-in')))mark(id,0);
+    },
+    async start(list){
+      lessons=list;draw();
+      init();
+      if(state('web-signed-in'))await Promise.race([ready,new Promise(res=>setTimeout(res,4500))]);
+      else finish();
+    }
+  };
+  draw();
+})();
+
