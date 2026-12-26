@@ -1,5 +1,11 @@
 # WXW Korean Learning
 
+**[Mở trang học tiếng Hàn](https://vakyler230502-creator.github.io/wxw-korean-learning/)**
+
+Đọc và nghe từng câu có ghi âm ngay trên điện thoại hoặc máy tính. Bấm **Tải HTML** để lưu bài về máy. Bạn có thể học ngay trên trình duyệt mà không cần cài đặt hoặc đăng nhập. Nếu chưa có bài xuất bản, trang sẽ hiện các bài mẫu.
+
+## Tiện ích Edge tùy chọn
+
 Thư viện bài học tiếng Hàn dành cho người Việt. Bạn có thể đọc câu gốc, ẩn và hiện bản dịch, nghe câu có âm thanh, tìm từ, lưu câu yêu thích và tiếp tục từ vị trí đã học.
 
 **[Tải WXW Korean Learning cho Edge (.zip)](https://github.com/vakyler230502-creator/wxw-korean-learning/releases/latest/download/WXW-Korean-Learning.zip)** · [Xem các bản phát hành](https://github.com/vakyler230502-creator/wxw-korean-learning/releases)

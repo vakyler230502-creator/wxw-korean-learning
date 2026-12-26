@@ -1,0 +1,162 @@
+'use strict';
+(()=>{
+  const get=id=>document.getElementById(id);
+  const make=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt||'';if(cls)e.className=cls;return e};
+  const button=(txt,fn,cls)=>{const el=make('button',txt,cls);el.type='button';el.onclick=fn;return el};
+  const fold=s=>s.normalize('NFC').toLowerCase().replace(/[àáạảãâầấậẩẫăằắặẳẵ]/g,'a').replace(/[èéẹẻẽêềếệểễ]/g,'e').replace(/[ìíịỉĩ]/g,'i').replace(/[òóọỏõôồốộổỗơờớợởỡ]/g,'o').replace(/[ùúụủũưừứựửữ]/g,'u').replace(/[ỳýỵỷỹ]/g,'y').replace(/đ/g,'d');
+  const mem={};
+  function state(k,value){
+    const key='wxw-KR2-'+k;
+    try{if(value===undefined)return JSON.parse(localStorage.getItem(key)||'null');localStorage.setItem(key,JSON.stringify(value))}
+    catch {if(value===undefined)return mem[k];mem[k]=value}
+    return value;
+  }
+  function question([ko,vi]){
+    if(!vi&&/[가-힣]/.test(ko))return '다음 표현이 자연스럽고 논리적인지, 한국인이 실제로 언제 어떻게 쓰는지 베트남어로 간단히 설명해 주세요. 어색하면 고치고 베트남어 번역을 제안해 주세요. 단어나 문법이면 예문을 하나 보여 주세요.\n\n'+ko;
+    return 'Trả lời ngắn gọn bằng tiếng Việt. Câu có tự nhiên và hợp logic không? Người Hàn thực sự dùng trong ngữ cảnh nào? Nếu là từ hay mẫu ngữ pháp, giải thích cách dùng và cho ví dụ. '+
+      (vi?'Bản dịch có đúng nghĩa, sắc thái không? Chỉ sửa khi cần.':'Hãy dịch sang tiếng Việt.')+'\n\nTiếng Hàn: '+ko+(vi?'\nTiếng Việt: '+vi:'');
+  }
+  let popup=null;
+  function read(meta,rows,{leave,download,scope=''}={}){
+    const root=get('reader'), key=scope+meta.id;
+    root.hidden=false;
+    const head=make('header','','readhead'), tools=make('div','','readtools'),title=make('h2',meta.title);
+    tools.id='wxw-lesson-tools';
+    const pager=make('div','','pager'), list=make('section','','sentences'), msg=make('div','','reader-note');
+    msg.hidden=true;msg.setAttribute('role','status');
+    const player=make('audio'), stop=button('Tạm dừng',()=>player.paused?resume():player.pause()),all=button('Ẩn bản dịch',()=>{hidden=!hidden;all.textContent=hidden?'Hiện bản dịch':'Ẩn bản dịch';paint()});
+    const speed=make('select');speed.setAttribute('aria-label','Tốc độ nghe');
+    for(const x of [0.5,0.75,1,1.25,1.5,2])speed.add(new Option(x+'×',x,false,x===1));
+    speed.value=state('speed')||'1';speed.onchange=()=>{player.playbackRate=+speed.value;state('speed',speed.value)};
+    const search=make('input');search.type='search';search.placeholder='Tìm từ hoặc câu Hàn – Việt';search.setAttribute('aria-label',search.placeholder);
+    const pageSize=40, progress=state('seen-'+key);
+    let current=Math.min(rows.length-1,Math.max(0,Number(progress?.index)||0)), start=Math.floor(current/pageSize)*pageSize;
+    let hidden=false, onlyStars=false, active=-1, playing=-1, dead=false, playID=0;
+    const stars=new Set(state('stars-'+key)||[]);
+    const index=rows.map(r=>fold([r[0],r[1],r[3],r[4]].join(' ')));
+    const starred=button('★ Đã lưu',()=>{onlyStars=!onlyStars;starred.setAttribute('aria-pressed',String(onlyStars));start=0;paint()});
+    const hint=t=>{msg.textContent=t;msg.hidden=false};
+    let chat;
+    function mark(i){
+      current=i;
+      state('seen-'+key,{index:i,total:rows.length,at:Date.now()});
+    }
+    function openChat(text='',direct=false){
+      msg.hidden=true;
+      if(text && !state('chatNotice')){
+        if(!confirm('Gửi câu và bản dịch nếu có (kể cả khi đang ẩn) tới ChatGPT của OpenAI? Liên kết có thể lưu trong lịch sử. Các lần bấm Hỏi ChatGPT sau sẽ gửi ngay. Bạn có thể đặt lại trong Cách học & quyền riêng tư.'))return;
+        state('chatNotice',true);
+      }
+      if(!text&&popup&&!popup.closed){try{popup.close()}catch{}popup=null;return}
+      const url=new URL('https://chatgpt.com/');if(text)url.searchParams.set('q',text);
+      try{
+        if(popup&&!popup.closed){if(text)popup.location.href=url.href;popup.focus();return}
+      }catch{popup=null}
+      popup=window.open('about:blank','_blank','popup,width=840,height=700,resizable=yes,scrollbars=yes');
+      if(popup){popup.opener=null;popup.location.replace(url.href);return}
+      hint('Cửa sổ bị chặn. ');
+      const a=make('a','Mở ChatGPT ↗');a.target='_blank';a.rel='noreferrer noopener';a.href=url.href;msg.append(a);
+    }
+    function keys(e){
+      if(!meta.chat||!e.altKey||e.ctrlKey||e.shiftKey||e.metaKey||e.repeat)return;
+      if(e.key==='1'){e.preventDefault();openChat()}
+    }
+    window.addEventListener('keydown',keys);
+    function exit(){
+      dead=true;playID++;player.pause();player.removeAttribute('src');player.load();
+      window.removeEventListener('keydown',keys);window.removeEventListener('scroll',scroll);
+      window.removeEventListener('pagehide',savePosition);root.replaceChildren();root.hidden=true;leave();
+    }
+    if(leave)tools.append(button('← Thư viện',exit));
+    tools.append(title);
+    if(download)tools.append(button('↓ Tải HTML',download));
+    if(meta.chat){
+      chat=button('ChatGPT',()=>openChat(),'primary');chat.id='wxw-chat-open';chat.dataset.wxwChat='1';chat.append(make('kbd','Alt + 1'));
+      chat.title='Alt + 1 khi đang ở trang học để mở hoặc đóng ChatGPT';
+      tools.append(chat);
+    }
+    const filters=make('div','','filterbar');filters.append(search,all,starred);
+    const control=make('div','','listen-tools');control.hidden=true;
+    if(meta.audio){
+      const toggle=button('Điều khiển nghe',()=>{control.hidden=!control.hidden;toggle.setAttribute('aria-expanded',String(!control.hidden))});
+      filters.append(toggle);
+    }
+    stop.disabled=true;
+    control.append(stop,button('Nghe lại',()=>{if(playing>=0)play(playing);else hint('Chọn câu có nút Nghe trước.')}),'Tốc độ ',speed);
+    head.append(tools,filters,control,msg,pager);root.replaceChildren(head,list,player);
+    function resume(){player.playbackRate=+speed.value;player.play().catch(()=>{if(!dead)hint('Chưa phát được âm thanh của câu này.')})}
+    async function play(i){
+      const ticket=++playID;
+      player.pause();playing=i;mark(i);msg.hidden=true;
+      for(const r of list.querySelectorAll('.playing'))r.classList.remove('playing');
+      get('line-'+i)?.classList.add('playing');
+      const sound=rows[i][2];
+      let url;
+      try{url=typeof sound==='function'?await sound():sound}
+      catch{if(ticket===playID&&!dead)hint('Chưa tải được âm thanh. Thử lại hoặc tải bài HTML để nghe.');return}
+      if(dead||ticket!==playID)return;
+      if(!/^data:audio\/(wav|x-wav|mpeg|mp3|ogg|mp4|webm);base64,/.test(url))return hint('Âm thanh không hợp lệ.');
+      player.src=url;stop.disabled=false;resume();
+    }
+    player.onpause=()=>stop.textContent='Tiếp tục';
+    player.onplay=()=>stop.textContent='Tạm dừng';
+    player.onended=()=>stop.textContent='Nghe lại';
+    function article(i){
+      const [ko,vi,audio,h,who]=rows[i];
+      const a=make('article','','sentence'), body=make('div','','words'),side=make('div','','listen-wrap');
+      a.id='line-'+i;a.dataset.index=i;
+      if(playing===i)a.classList.add('playing');
+      if(i===active)a.classList.add('asked');
+      if(h)body.append(make('h3',h));
+      const star=button(stars.has(i)?'★':'☆',()=>{
+        if(stars.has(i))stars.delete(i);else stars.add(i);
+        state('stars-'+key,[...stars]);star.textContent=stars.has(i)?'★':'☆';
+        star.setAttribute('aria-pressed',String(stars.has(i)));if(onlyStars)paint();
+      },'star');
+      star.setAttribute('aria-label','Lưu câu '+(i+1));star.setAttribute('aria-pressed',String(stars.has(i)));
+      const count=make('div','','line-index');count.append(make('small',String(i+1).padStart(2,'0')),star);
+      if(who)body.append(make('small',who));
+      const korean=make('p',ko,'korean');korean.lang='ko';body.append(korean);
+      if(vi){
+        const line=make('div','','vi'),meaning=make('span',vi);meaning.hidden=hidden;
+        const toggle=button(hidden?'Hiện':'Ẩn',()=>{meaning.hidden=!meaning.hidden;toggle.textContent=meaning.hidden?'Hiện':'Ẩn'});
+        line.append(toggle,meaning);body.append(line);
+      }
+      const listen=button(audio?'▶  Nghe':'Chưa có âm thanh',()=>play(i),'listen-button');
+      if(audio)side.append(listen);
+      if(meta.chat){
+        const ask=button('Hỏi ChatGPT ↗',()=>{
+          mark(i);get('line-'+active)?.classList.remove('asked');active=i;a.classList.add('asked');
+          openChat(question(rows[i]));
+        },'ask');
+        ask.title='Mở ChatGPT với câu đã chọn và bản dịch nếu có, kể cả khi đang ẩn.';side.append(ask);
+      }
+      a.append(count,body,side);return a;
+    }
+    function paint(reset=false){
+      const q=fold(search.value.trim()), matches=[];
+      index.forEach((s,i)=>{if((!q||s.includes(q))&&(!onlyStars||stars.has(i)))matches.push(i)});
+      if(start>=matches.length)start=0;
+      const prev=button('←',()=>{start-=pageSize;paint(true)}),next=button('→',()=>{start+=pageSize;paint(true)});
+      prev.title='Trang trước';next.title='Trang sau';prev.disabled=!start;next.disabled=start+pageSize>=matches.length;
+      if(reset&&!q&&!onlyStars&&matches.length)mark(matches[start]);
+      pager.replaceChildren(make('span',matches.length?(start+1)+'–'+Math.min(matches.length,start+pageSize)+' / '+matches.length.toLocaleString('vi')+' câu':'Không có câu phù hợp'),prev,next);
+      list.replaceChildren(...matches.slice(start,start+pageSize).map(article));
+      if(!matches.length)list.append(make('p',onlyStars?'Bấm ☆ để lưu một câu vào danh sách.':'Thử tìm bằng từ khác.','empty'));
+      if(reset)window.scrollTo(0,0);
+    }
+    search.oninput=()=>{start=0;paint(true)};
+    let timer;
+    function savePosition(){
+      if(dead||search.value||onlyStars)return;
+      const top=head.getBoundingClientRect().bottom;
+      for(const item of list.children)if(item.getBoundingClientRect().bottom>top+8){mark(+item.dataset.index);break}
+    }
+    function scroll(){clearTimeout(timer);timer=setTimeout(savePosition,140)}
+    paint();window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('pagehide',savePosition);
+    mark(current);
+    requestAnimationFrame(()=>{if(!dead){const item=get('line-'+current);if(item)window.scrollBy(0,item.getBoundingClientRect().top-head.getBoundingClientRect().bottom-12)}});
+  }
+  window.WXW={read,fold,state,make,button};
+})();
+

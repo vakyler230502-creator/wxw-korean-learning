@@ -1,0 +1,242 @@
+<!doctype html><html lang="vi" data-wxw-file><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Hỏi đường đi tàu điện · WXW</title><style>:root{color-scheme:light;--ink:#172c39;--muted:#607281;--border:#dbe2e6;--green:#096957;--pale:#e3f4ed}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:var(--ink);font:15px/1.5 "Segoe UI","Malgun Gothic",Arial,sans-serif}
+[hidden]{display:none!important}button,input,select,.primary{border:1px solid #cfdadf;border-radius:9px;background:white;color:var(--ink);font:600 14px/1.35 "Segoe UI",Arial,sans-serif;padding:10px 15px;min-width:0}
+button,.primary{cursor:pointer;transition:background .15s}input{font-weight:400}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+button:hover:not(:disabled),button[aria-pressed=true]{color:var(--green);background:var(--pale);border-color:#80bcaf}
+.primary{color:white;background:var(--green);border-color:var(--green);text-decoration:none}
+.primary:hover:not(:disabled),button.listen-button:hover:not(:disabled){background:#085546;color:white;text-decoration:none}
+button:disabled{color:#83919a;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5bafa6;outline-offset:2px}
+.wrap,.readtools,.filterbar,.pager,.sentences,.listen-tools,.reader-note{width:min(1100px,93%);margin:auto}
+.bar{background:white;border-bottom:1px solid var(--border)}.bar .wrap,.controls,.tabs,footer,.actions,#source,.card-top,.card-footer,.readtools,.filterbar,.pager,.listen-tools,.vi{display:flex;align-items:center;gap:10px}
+.bar .wrap{min-height:74px;padding:13px 0}.bar strong{font-size:19px;letter-spacing:-.5px;margin-right:auto}.bar strong span{font-weight:500}
+.hero{margin:28px 0;isolation:isolate;position:relative;color:#fff;border-radius:20px;min-height:205px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(115deg,#102f3f,#245361)}
+.hero svg{position:absolute;height:100%;right:0;bottom:0;max-width:63%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 31%)}
+.hero>div{padding:36px;max-width:68%}.label{color:var(--green);font-weight:700;letter-spacing:1.8px;font-size:12px}
+.hero b{color:#92e2c6}h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(26px,3.6vw,39px);letter-spacing:-.8px;line-height:1.22;margin:9px 0 12px}
+.hero p{color:#d8e5e7;font-size:15px}.controls{justify-content:space-between;flex-wrap:wrap;margin:24px 0 18px}
+#source{flex-wrap:wrap;font-size:14px;color:var(--muted)}#source span{margin-right:auto;overflow-wrap:anywhere}#source button{padding:7px 12px}
+.tabs{gap:5px}.tabs button{background:transparent;border:1px solid transparent;color:var(--muted)}
+.tabs button[aria-pressed=true]{background:#d9ede7;color:#11584d}.controls input{width:min(310px,100%)}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:17px}
+.card,dialog,.offline li{background:white;border:1px solid var(--border);box-shadow:0 4px 14px #26394405;border-radius:16px;min-width:0}
+.card{display:flex;flex-direction:column;padding:20px 21px;min-height:238px;gap:12px}
+.card-top{font-weight:600;color:var(--green);font-size:12px}.card-top span{background:var(--pale);border-radius:6px;padding:5px 10px}
+.star,.card-top button{border:0;background:none;padding:1px 4px;color:#7a8c96;font-size:22px}.card-top button{margin-left:auto}
+.star[aria-pressed=true],.card-top button[aria-pressed=true]{color:#ba7407;background:#fff6dc}
+.card h2{line-height:1.35;font-size:20px;font-weight:650;letter-spacing:-.35px}
+.card p,.empty,footer,#notice,.pager,.vi,.offline p,dialog p{color:var(--muted);font-size:14px}
+.card-footer{flex-wrap:wrap;margin-top:auto;padding-top:5px}.card-footer button{font-size:13px;padding:9px 13px}
+.card small{color:var(--green)}.card progress{height:5px;accent-color:var(--green);width:100%;display:block}
+#notice,.empty,.reader-note{padding:13px 16px;background:#e3f2f3;border-radius:10px;margin-bottom:14px;overflow-wrap:anywhere}
+.empty{grid-column:1/-1}.warn,#notice.warn{color:#983b2b;background:#fff0eb}.warn:empty{display:none}
+footer{flex-wrap:wrap;border-top:1px solid var(--border);margin:36px 0 30px;padding-top:18px;justify-content:space-between;font-size:13px}
+dialog{width:min(460px,94vw);color:var(--ink);padding:26px}dialog::backdrop{background:#0a20336e}
+dialog label{display:block;font-weight:600}dialog input{display:block;margin-top:8px;width:100%}.actions{justify-content:flex-end}
+dialog p,.offline p{line-height:1.7;margin:14px 0}dialog p.warn{padding:10px}
+.offline{margin:6vh auto;padding:20px;width:min(850px,96vw)}.offline ol{padding:0;list-style:none}.offline li{padding:20px;margin:12px 0;display:flex;gap:16px;align-items:center}
+.offline li div{margin-right:auto;overflow-wrap:anywhere}.offline li p{margin:3px 0}.offline li a{font-weight:650}.offline li .primary{flex:none}
+.readhead{position:sticky;z-index:2;top:0;background:white;border-bottom:1px solid var(--border);box-shadow:0 3px 10px #25354806}
+.readtools{padding:13px 0;flex-wrap:wrap;gap:8px}.readtools h2{font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:100px}
+.readhead button,.readhead select{padding:8px 12px;font-size:13px}.readhead kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid currentColor;border-radius:5px;margin-left:7px}
+.filterbar{flex-wrap:wrap}.filterbar input{flex:1;min-width:150px}.pager{padding:8px 0;font-size:13px}.pager span{margin-right:auto}
+.pager button{padding:4px 12px}.listen-tools,.reader-note{margin-top:9px}.reader-note{font-size:13px;padding:7px 10px}
+.sentences{margin:14px auto 60px;background:white;border:1px solid var(--border);border-radius:15px;overflow:hidden}
+.sentence{display:grid;grid-template-columns:42px minmax(0,1fr) 132px;align-items:center;gap:20px;padding:22px 26px;border-bottom:1px solid var(--border)}
+.sentence.asked,.sentence.playing{background:#eef9f6;box-shadow:inset 4px 0 #1d907c}.sentence:last-child{border:0}
+.line-index,.listen-wrap{display:grid;justify-items:center;gap:7px;color:var(--muted)}.listen-wrap button{width:100%;font-size:13px;padding:9px 4px}
+.korean{font-size:21px;line-height:1.64;letter-spacing:.05px;word-break:keep-all;overflow-wrap:anywhere}
+.vi{margin-top:12px;align-items:baseline;min-height:28px;font-size:16px;overflow-wrap:anywhere}.vi button{padding:3px 7px;min-width:48px;color:#5e6e7a;font-size:12px}
+.listen-button:not(:disabled){background:#116d75;border-color:#116d75;color:white}.listen-button:disabled{font-weight:400;border:0;padding:5px;background:none}
+.ask{color:var(--green);border-color:#91c6bb}.words h3{font-size:15px;color:var(--green);margin-bottom:8px}
+@media(max-width:740px){
+ .bar .wrap{flex-wrap:wrap;gap:7px}.bar strong{font-size:16px}.bar button{font-size:12px;padding:8px 9px}
+ .hero{margin:18px 0;min-height:172px}.hero>div{padding:21px;max-width:85%}.hero p{font-size:13px}.hero svg{opacity:.43}.controls{margin:14px 0}
+ .tabs button{font-size:13px;padding:8px 9px}.controls input{width:100%}.readtools kbd{display:none}
+ .readhead button{font-size:12px;padding:7px}.readtools,.filterbar{gap:6px}.filterbar input{width:100%;flex-basis:100%}
+ .sentence{grid-template-columns:26px minmax(0,1fr);gap:10px;padding:16px 12px}.listen-wrap{display:flex;grid-column:2}.listen-wrap button{width:auto;padding:7px 10px}
+ .korean{font-size:18px}.vi{font-size:14px}.offline li{flex-wrap:wrap}.offline li small{display:none}
+}
+
+</style></head><body><main id="reader"></main>
+<script type="application/json" id="wxw-meta">{"id":"travel","title":"Hỏi đường đi tàu điện","topic":"지하철","tag":"demo-v1","demo":true,"chat":true,"count":6,"audio":0}</script>
+<script type="application/json" class="wxw-row">["실례지만 지하철역이 어디예요?","Xin lỗi, ga tàu điện ngầm ở đâu ạ?","","",""]</script>
+<script type="application/json" class="wxw-row">["이 길로 쭉 가시면 오른쪽에 있어요.","Cứ đi thẳng theo đường này, ga ở bên phải ạ.","","",""]</script>
+<script type="application/json" class="wxw-row">["여기서 서울역까지 얼마나 걸려요?","Từ đây đến ga Seoul mất bao lâu ạ?","","",""]</script>
+<script type="application/json" class="wxw-row">["지하철로 한 20분쯤 걸려요.","Đi tàu điện ngầm thì mất khoảng 20 phút.","","",""]</script>
+<script type="application/json" class="wxw-row">["어디서 갈아타야 해요?","Tôi phải chuyển tàu ở đâu ạ?","","",""]</script>
+<script type="application/json" class="wxw-row">["갈아탈 필요 없이 한 번에 가요.","Bạn đi thẳng một tuyến là tới, không cần chuyển tàu.","","",""]</script>
+<script>'use strict';
+(()=>{
+  const get=id=>document.getElementById(id);
+  const make=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt||'';if(cls)e.className=cls;return e};
+  const button=(txt,fn,cls)=>{const el=make('button',txt,cls);el.type='button';el.onclick=fn;return el};
+  const fold=s=>s.normalize('NFC').toLowerCase().replace(/[àáạảãâầấậẩẫăằắặẳẵ]/g,'a').replace(/[èéẹẻẽêềếệểễ]/g,'e').replace(/[ìíịỉĩ]/g,'i').replace(/[òóọỏõôồốộổỗơờớợởỡ]/g,'o').replace(/[ùúụủũưừứựửữ]/g,'u').replace(/[ỳýỵỷỹ]/g,'y').replace(/đ/g,'d');
+  const mem={};
+  function state(k,value){
+    const key='wxw-KR2-'+k;
+    try{if(value===undefined)return JSON.parse(localStorage.getItem(key)||'null');localStorage.setItem(key,JSON.stringify(value))}
+    catch {if(value===undefined)return mem[k];mem[k]=value}
+    return value;
+  }
+  function question([ko,vi]){
+    if(!vi&&/[가-힣]/.test(ko))return '다음 표현이 자연스럽고 논리적인지, 한국인이 실제로 언제 어떻게 쓰는지 베트남어로 간단히 설명해 주세요. 어색하면 고치고 베트남어 번역을 제안해 주세요. 단어나 문법이면 예문을 하나 보여 주세요.\n\n'+ko;
+    return 'Trả lời ngắn gọn bằng tiếng Việt. Câu có tự nhiên và hợp logic không? Người Hàn thực sự dùng trong ngữ cảnh nào? Nếu là từ hay mẫu ngữ pháp, giải thích cách dùng và cho ví dụ. '+
+      (vi?'Bản dịch có đúng nghĩa, sắc thái không? Chỉ sửa khi cần.':'Hãy dịch sang tiếng Việt.')+'\n\nTiếng Hàn: '+ko+(vi?'\nTiếng Việt: '+vi:'');
+  }
+  let popup=null;
+  function read(meta,rows,{leave,download,scope=''}={}){
+    const root=get('reader'), key=scope+meta.id;
+    root.hidden=false;
+    const head=make('header','','readhead'), tools=make('div','','readtools'),title=make('h2',meta.title);
+    tools.id='wxw-lesson-tools';
+    const pager=make('div','','pager'), list=make('section','','sentences'), msg=make('div','','reader-note');
+    msg.hidden=true;msg.setAttribute('role','status');
+    const player=make('audio'), stop=button('Tạm dừng',()=>player.paused?resume():player.pause()),all=button('Ẩn bản dịch',()=>{hidden=!hidden;all.textContent=hidden?'Hiện bản dịch':'Ẩn bản dịch';paint()});
+    const speed=make('select');speed.setAttribute('aria-label','Tốc độ nghe');
+    for(const x of [0.5,0.75,1,1.25,1.5,2])speed.add(new Option(x+'×',x,false,x===1));
+    speed.value=state('speed')||'1';speed.onchange=()=>{player.playbackRate=+speed.value;state('speed',speed.value)};
+    const search=make('input');search.type='search';search.placeholder='Tìm từ hoặc câu Hàn – Việt';search.setAttribute('aria-label',search.placeholder);
+    const pageSize=40, progress=state('seen-'+key);
+    let current=Math.min(rows.length-1,Math.max(0,Number(progress?.index)||0)), start=Math.floor(current/pageSize)*pageSize;
+    let hidden=false, onlyStars=false, active=-1, playing=-1, dead=false, playID=0;
+    const stars=new Set(state('stars-'+key)||[]);
+    const index=rows.map(r=>fold([r[0],r[1],r[3],r[4]].join(' ')));
+    const starred=button('★ Đã lưu',()=>{onlyStars=!onlyStars;starred.setAttribute('aria-pressed',String(onlyStars));start=0;paint()});
+    const hint=t=>{msg.textContent=t;msg.hidden=false};
+    let chat;
+    function mark(i){
+      current=i;
+      state('seen-'+key,{index:i,total:rows.length,at:Date.now()});
+    }
+    function openChat(text='',direct=false){
+      msg.hidden=true;
+      if(leave){
+        chrome.runtime.sendMessage({action:'open',text}).then(r=>{
+          if(!r?.ok)hint('Chưa mở được ChatGPT. Hãy tải lại tiện ích.');
+        }).catch(()=>hint('Hãy mở lại thư viện từ biểu tượng WXW.'));
+        return;
+      }
+      if(!direct&&!chat.dispatchEvent(new CustomEvent('wxw-open-chat',{detail:text,cancelable:true})))return;
+      if(!text&&popup&&!popup.closed){try{popup.close()}catch{}popup=null;return}
+      const url=new URL('https://chatgpt.com/');if(text)url.searchParams.set('q',text);
+      try{
+        if(popup&&!popup.closed){if(text)popup.location.href=url.href;popup.focus();return}
+      }catch{popup=null}
+      popup=window.open('about:blank','_blank','popup,width=840,height=700,resizable=yes,scrollbars=yes');
+      if(popup){popup.opener=null;popup.location.replace(url.href);return}
+      hint('Cửa sổ bị chặn. ');
+      const a=make('a','Mở ChatGPT ↗');a.target='_blank';a.rel='noreferrer noopener';a.href=url.href;msg.append(a);
+    }
+    function keys(e){
+      if(!meta.chat||!e.altKey||e.ctrlKey||e.shiftKey||e.metaKey||e.repeat)return;
+      if(e.key==='1'){e.preventDefault();openChat()}
+    }
+    window.addEventListener('keydown',keys);
+    function exit(){
+      dead=true;playID++;player.pause();player.removeAttribute('src');player.load();
+      window.removeEventListener('keydown',keys);window.removeEventListener('scroll',scroll);
+      window.removeEventListener('pagehide',savePosition);root.replaceChildren();root.hidden=true;leave();
+    }
+    if(leave)tools.append(button('← Thư viện',exit));
+    tools.append(title);
+    if(download)tools.append(button('↓ Tải HTML',download));
+    if(meta.chat){
+      chat=button('ChatGPT',()=>openChat(),'primary');chat.id='wxw-chat-open';chat.dataset.wxwChat='1';chat.append(make('kbd','Alt + 1'));
+      chat.title='Alt + 1 để mở hoặc ẩn ChatGPT';
+      chat.addEventListener('wxw-chat-unavailable',e=>openChat(String(e.detail||''),true));
+      tools.append(chat);
+    }
+    const filters=make('div','','filterbar');filters.append(search,all,starred);
+    const control=make('div','','listen-tools');control.hidden=true;
+    if(meta.audio){
+      const toggle=button('Điều khiển nghe',()=>{control.hidden=!control.hidden;toggle.setAttribute('aria-expanded',String(!control.hidden))});
+      filters.append(toggle);
+    }
+    stop.disabled=true;
+    control.append(stop,button('Nghe lại',()=>{if(playing>=0)play(playing);else hint('Chọn câu có nút Nghe trước.')}),'Tốc độ ',speed);
+    head.append(tools,filters,control,msg,pager);root.replaceChildren(head,list,player);
+    function resume(){player.playbackRate=+speed.value;player.play().catch(()=>{if(!dead)hint('Chưa phát được âm thanh của câu này.')})}
+    async function play(i){
+      const ticket=++playID;
+      player.pause();playing=i;mark(i);msg.hidden=true;
+      for(const r of list.querySelectorAll('.playing'))r.classList.remove('playing');
+      get('line-'+i)?.classList.add('playing');
+      const sound=rows[i][2];
+      const url=typeof sound==='function'?await sound():sound;
+      if(dead||ticket!==playID)return;
+      if(!/^data:audio\/(wav|x-wav|mpeg|mp3|ogg|mp4|webm);base64,/.test(url))return hint('Âm thanh không hợp lệ.');
+      player.src=url;stop.disabled=false;resume();
+    }
+    player.onpause=()=>stop.textContent='Tiếp tục';
+    player.onplay=()=>stop.textContent='Tạm dừng';
+    player.onended=()=>stop.textContent='Nghe lại';
+    function article(i){
+      const [ko,vi,audio,h,who]=rows[i];
+      const a=make('article','','sentence'), body=make('div','','words'),side=make('div','','listen-wrap');
+      a.id='line-'+i;a.dataset.index=i;
+      if(playing===i)a.classList.add('playing');
+      if(i===active)a.classList.add('asked');
+      if(h)body.append(make('h3',h));
+      const star=button(stars.has(i)?'★':'☆',()=>{
+        if(stars.has(i))stars.delete(i);else stars.add(i);
+        state('stars-'+key,[...stars]);star.textContent=stars.has(i)?'★':'☆';
+        star.setAttribute('aria-pressed',String(stars.has(i)));if(onlyStars)paint();
+      },'star');
+      star.setAttribute('aria-label','Lưu câu '+(i+1));star.setAttribute('aria-pressed',String(stars.has(i)));
+      const count=make('div','','line-index');count.append(make('small',String(i+1).padStart(2,'0')),star);
+      if(who)body.append(make('small',who));
+      const korean=make('p',ko,'korean');korean.lang='ko';body.append(korean);
+      if(vi){
+        const line=make('div','','vi'),meaning=make('span',vi);meaning.hidden=hidden;
+        const toggle=button(hidden?'Hiện':'Ẩn',()=>{meaning.hidden=!meaning.hidden;toggle.textContent=meaning.hidden?'Hiện':'Ẩn'});
+        line.append(toggle,meaning);body.append(line);
+      }
+      const listen=button(audio?'▶  Nghe':'Chưa có âm thanh',()=>play(i),'listen-button');
+      listen.disabled=!audio;side.append(listen);
+      if(meta.chat){
+        const ask=button('Hỏi ChatGPT ↗',()=>{
+          mark(i);get('line-'+active)?.classList.remove('asked');active=i;a.classList.add('asked');
+          openChat(question(rows[i]));
+        },'ask');
+        ask.title='Mở ChatGPT với câu đã chọn và bản dịch nếu có, kể cả khi đang ẩn.';side.append(ask);
+      }
+      a.append(count,body,side);return a;
+    }
+    function paint(reset=false){
+      const q=fold(search.value.trim()), matches=[];
+      index.forEach((s,i)=>{if((!q||s.includes(q))&&(!onlyStars||stars.has(i)))matches.push(i)});
+      if(start>=matches.length)start=0;
+      const prev=button('←',()=>{start-=pageSize;paint(true)}),next=button('→',()=>{start+=pageSize;paint(true)});
+      prev.title='Trang trước';next.title='Trang sau';prev.disabled=!start;next.disabled=start+pageSize>=matches.length;
+      if(reset&&!q&&!onlyStars&&matches.length)mark(matches[start]);
+      pager.replaceChildren(make('span',matches.length?(start+1)+'–'+Math.min(matches.length,start+pageSize)+' / '+matches.length.toLocaleString('vi')+' câu':'Không có câu phù hợp'),prev,next);
+      list.replaceChildren(...matches.slice(start,start+pageSize).map(article));
+      if(!matches.length)list.append(make('p',onlyStars?'Bấm ☆ để lưu một câu vào danh sách.':'Thử tìm bằng từ khác.','empty'));
+      if(reset)window.scrollTo(0,0);
+    }
+    search.oninput=()=>{start=0;paint(true)};
+    let timer;
+    function savePosition(){
+      if(dead||search.value||onlyStars)return;
+      const top=head.getBoundingClientRect().bottom;
+      for(const item of list.children)if(item.getBoundingClientRect().bottom>top+8){mark(+item.dataset.index);break}
+    }
+    function scroll(){clearTimeout(timer);timer=setTimeout(savePosition,140)}
+    paint();window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('pagehide',savePosition);
+    mark(current);
+    requestAnimationFrame(()=>{if(!dead){const item=get('line-'+current);if(item)window.scrollBy(0,item.getBoundingClientRect().top-head.getBoundingClientRect().bottom-12)}});
+  }
+  window.WXW={read,fold,state,make,button};
+  const data=get('wxw-meta');
+  if(data){
+    const meta=JSON.parse(data.textContent);
+    const rows=Array.from(document.querySelectorAll('script.wxw-row'),node=>{
+      const row=JSON.parse(node.textContent);
+      if(row[2])row[2]=()=>JSON.parse(node.textContent)[2];
+      return row;
+    });
+    read(meta,rows);
+  }
+})();
+
+</script></body></html>
