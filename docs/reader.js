@@ -32,7 +32,7 @@
     const label={
       word:'Từ vựng · Nghĩa, từ loại, cách dùng và một ví dụ kèm bản dịch.',
       grammar:'Ngữ pháp · Nghĩa, cách chia, ngữ cảnh và một ví dụ kèm bản dịch.',
-      sentence:'Câu hoàn chỉnh · Sửa câu gốc cho tự nhiên nếu dưới 9,5/10.'+(meaning?' Chỉ sửa bản dịch nếu sai nghĩa.':''),
+      sentence:'Câu hoàn chỉnh · Sửa câu gốc dưới 9,5/10 cho tự nhiên. Viết lại trọn câu đã sửa. Liệt kê mọi từ và tách riêng cấu trúc.'+(meaning?' Chỉ sửa bản dịch nếu sai nghĩa.':''),
       auto:'Tự phân biệt từ vựng, mẫu ngữ pháp và câu hoàn chỉnh dựa vào ngữ cảnh.'
     };
     return label[studyKind(source)]+' Phân biệt văn nói, văn viết và văn cổ.'+(meaning?' Gửi cả bản dịch đang ẩn.':'');
@@ -44,7 +44,7 @@
       '첫 줄에는 “Cách dùng — …” 형식으로 원문 전체의 문체를 베트남어로 짧게 밝히세요. 구어체, 문어체, 구어체와 문어체 모두, 고어체 중에서 고르세요. 문맥이 부족하면 판단하기 어렵다고 하세요. 현대의 격식체나 높임말을 고어체로 보지 마세요. 그다음 아래 지시를 따르세요.',
       '① 낱말(사전형 포함) — 기본형, 문맥에 맞는 베트남어 뜻, 품사, 언제 어떻게 쓰는지, 자연스러운 한국어 예문 한 개와 베트남어 번역을 적으세요.',
       '② 문법 표현 — 전체 형태를 유지하고 뜻, 결합 방법과 활용(받침·ㄹ 받침에 따른 차이는 해당할 때만), 사용 상황, 자연스러운 한국어 예문 한 개와 베트남어 번역을 적으세요. 단어별로 쪼개지 마세요.',
-      '③ 완전한 문장 — 이 문체와 상황에서 원어민이 실제로 쓰는 표현인지 생각하고 한국어 문장 자체의 자연스러움을 10점 만점으로 속으로만 평가하세요. 9.5/10 미만이면 뜻이 통해도 어색한 표현, 어순, 문법을 자연스럽게 다듬으세요. 원래 뜻과 말투, 높임 정도를 유지하고 원문 → 다듬은 문장과 이유 한 줄만 쓰세요. 9.5/10 이상이면 고치거나 대안을 제시하지 말고 첫 줄 다음에 원문에 실제로 나온 주요 어휘와 표현만 한 줄에 하나씩 “한국어 원형 — 베트남어 뜻” 형식으로 쓰세요. 점수, 평가, 예문, 문장 전체 번역은 생략하세요.'
+      '③ 완전한 문장 — 이 문체와 상황에서 원어민이 실제로 쓰는 표현인지 생각하고 한국어 문장 자체의 자연스러움을 10점 만점으로 속으로만 평가하세요. 9.5/10 미만이면 뜻이 통해도 어색한 표현, 어순, 문법을 자연스럽게 다듬으세요. 원래 뜻과 말투, 높임 정도를 유지하세요. 9.5/10 이상이면 고치거나 대안을 제시하지 마세요. 고칠 때는 “기존 표현 → 수정 표현”과 이유 한 줄을 쓴 다음, “Bản sửa” 아래에 수정한 한국어 문장 전체를 처음부터 끝까지 생략 없이 다시 쓰세요. 수정 여부와 관계없이 원문을 분석한 두 항목을 반드시 따로 쓰세요. “Từ mới”에는 쉬운 단어, 대명사, 부사도 빠뜨리지 말고 원문의 모든 단어를 순서대로 한 줄에 하나씩 “한국어 기본형 — 문맥에 맞는 베트남어 뜻”으로 적으세요. “Cấu trúc”에는 조사, 어미, 문법 표현을 어휘와 분리하고 축약형을 풀어 한 줄에 하나씩 “문장 속 형태 → 문법 원형 — 이 문장에서의 기능과 뜻”으로 적으세요. 고칠 필요가 없으면 첫 줄 다음에 이 두 항목만 쓰세요. 점수, 예문, 문장 전체 번역은 생략하세요.'
     ].join('\n');
     const translated=key.endsWith('Vi'),korean=key==='koVi';
     const language=korean?'tiếng Hàn':'bằng ngôn ngữ gốc';
@@ -55,14 +55,16 @@
       '② Mẫu ngữ pháp — Giữ nguyên toàn bộ ký hiệu. Giải thích nghĩa, cách kết hợp và cách chia'+(korean?' (nêu quy tắc có hoặc không có 받침 và trường hợp ㄹ nếu liên quan)':'')+', hoàn cảnh sử dụng. Cho đúng một ví dụ '+language+' tự nhiên kèm bản dịch tiếng Việt. Không tách mẫu thành từng từ.',
       '③ Câu hoàn chỉnh — Chấm thầm độ tự nhiên của riêng câu '+(korean?'tiếng Hàn':'gốc')+' theo thang 10, dựa trên cách người bản ngữ dùng trong văn phong và tình huống đó. Dưới 9,5/10, hãy sửa cho tự nhiên cả khi chỉ hơi gượng và vẫn đúng nghĩa. Giữ nguyên ý, giọng điệu và mức lịch sự. Từ 9,5/10 trở lên, giữ nguyên câu gốc, không đề xuất cách nói khác.'+
       (translated?' Đánh giá bản dịch tiếng Việt riêng, không tính vào điểm câu gốc. Chỉ sửa tiếng Việt nếu sai nghĩa, bất kể điểm câu gốc. Giữ nguyên bản dịch đúng nghĩa dù đảo trật tự hoặc hơi gượng.':'')+
-      ' Nếu cần sửa, chỉ ghi từng phần cần sửa theo mẫu “bản gốc → bản sửa” và một dòng lý do. Nếu không cần sửa, sau dòng cách dùng chỉ liệt kê từ và cụm từ đáng học có trong nguyên văn, mỗi dòng một mục “'+(korean?'từ Hàn dạng gốc':'từ gốc')+' — nghĩa tiếng Việt trong câu”. Không hiện điểm, nhận xét thêm, ví dụ hay dịch lại cả câu.'
+      ' Nếu cần sửa, ghi “phần cũ → phần mới” và lý do trong một dòng. Sau đó, dưới mục “Bản sửa”, viết lại trọn vẹn câu đã sửa từ đầu đến cuối, cả những phần giữ nguyên.'+
+      (translated?' Chỉ viết lại câu cần sửa. Nếu chỉ bản dịch sai, viết lại toàn bộ câu tiếng Việt. Nếu cả hai cần sửa, viết đủ hai câu, mỗi câu một dòng.':'')+
+      ' Dù có sửa hay không, luôn phân tích câu gốc thành hai mục riêng, mỗi mục có tiêu đề trên một dòng. “Từ mới” — Liệt kê tất cả các từ trong câu theo thứ tự xuất hiện, kể cả từ cơ bản, đại từ và phó từ. Mỗi dòng ghi “'+(korean?'từ Hàn dạng gốc':'từ gốc')+' — nghĩa tiếng Việt trong câu”. “Cấu trúc” — '+(korean?'Tách trợ từ, đuôi từ và mẫu ngữ pháp khỏi từ vựng. Giải rõ dạng rút gọn.':'Tách riêng các cấu trúc ngữ pháp và giải rõ dạng rút gọn.')+' Mỗi dòng ghi “dạng trong câu → mẫu ngữ pháp — chức năng và nghĩa trong câu”. Chỉ nêu cấu trúc có trong câu. Nếu không cần sửa, sau dòng cách dùng chỉ ghi hai mục này. Không hiện điểm, nhận xét thêm hoặc ví dụ.'
     ].join('\n');
   }
   function studyPrompt(source,meaning='',copy=null){
     const ko=source.trim(),vi=meaning?.trim()||'';
     const korean=/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(ko);
     const key=(korean?'ko':'other')+(vi?'Vi':'');
-    let instructions=copy?.webBuild>=361&&copy[key]||defaultInstructions(key);
+    let instructions=copy?.webBuild>=389&&copy[key]||defaultInstructions(key);
     const rows=instructions.split('\n'),kind=studyKind(ko);
     // If a future teacher supplies a different text format, keep it whole.
     if(kind!=='auto'&&rows.length===5&&['① ','② ','③ '].every((m,i)=>rows[i+2].startsWith(m))){
@@ -88,7 +90,7 @@
         const raw=await response.text();
         if(raw.length>16000)return lessonCopy;
         const data=JSON.parse(raw);
-        if(data?.schema!==1||!Number.isSafeInteger(data.webBuild)||data.webBuild<361||
+        if(data?.schema!==1||!Number.isSafeInteger(data.webBuild)||data.webBuild<389||
             !['ko','koVi','other','otherVi','tip'].every(k=>{
               const s=data[k];
               return typeof s==='string'&&s.trim().length>0&&s.length<=(k==='tip'?260:2800)&&
@@ -107,7 +109,7 @@
 // Shared between the packaged reader, the web reader and WXW exports.
 function wxwFormatCore(){
   const defaults=[
-    ['Kiểm tra câu','Tự nhận diện từ vựng, mẫu ngữ pháp và câu hoàn chỉnh. Nêu văn nói, văn viết hay văn cổ. Sửa câu gốc dưới 9,5/10 cho tự nhiên, chỉ sửa bản dịch khi sai nghĩa.'],
+    ['Kiểm tra câu','Tự nhận diện từ vựng, mẫu ngữ pháp và câu hoàn chỉnh. Nêu văn nói, văn viết hay văn cổ. Sửa câu gốc dưới 9,5/10 cho tự nhiên, chỉ sửa bản dịch khi sai nghĩa. Nêu lý do và viết lại trọn câu đã sửa. Dù có sửa hay không, liệt kê tất cả các từ trong “Từ mới” và tách riêng ngữ pháp trong “Cấu trúc”.'],
     ['Ngữ pháp','Phân tích ngữ pháp tiếng Hàn bằng tiếng Việt. Tách các thành phần chính, nêu nghĩa, chức năng và cách chia của cấu trúc trong ngữ cảnh. Nếu là một mẫu, giữ nguyên ký hiệu. Cho một ví dụ tự nhiên kèm bản dịch.'],
     ['Từ vựng','Liệt kê từ và cụm từ đáng học bằng tiếng Việt. Ghi dạng gốc, từ loại và nghĩa trong ngữ cảnh. Với từ Hán Hàn, chỉ ghi chữ Hán nếu chắc chắn. Thêm từ gần nghĩa hoặc trái nghĩa khi hữu ích.'],
     ['Cách dùng','Người Hàn có thực sự dùng cách diễn đạt này không? Trả lời ngắn bằng tiếng Việt. Phân biệt văn nói, văn viết, cả hai hoặc văn cổ, mức lịch sự và tình huống dùng. Cho một ví dụ tự nhiên kèm bản dịch.'],

@@ -285,7 +285,7 @@ async function browse(){
    if(screenToggle)$('wxw-lesson-tools').append(screenToggle);
  }catch(err){view=null;$('reader').hidden=true;$('library').hidden=false;notice('Chưa mở được bài. Hãy thử cập nhật rồi mở lại.')}
 }
-const webBuild=388;
+const webBuild=389;
 async function refreshCopy(){
   const data=await window.WXW.loadCopy();
   if(!data || data.webBuild<=webBuild || document.hidden || location.search || location.hash ||
