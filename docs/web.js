@@ -5,11 +5,6 @@ const $=id=>document.getElementById(id);
 const releases='https://github.com/vakyler230502-creator/wxw-korean-learning/releases/download/';
 const study=window.study;
 const seen=i=>study.position(i.id);
-const icons=[
- '<path fill="white" d="M24 41h69l-4 36q-4 17-20 17H48Q30 93 28 75Z"/><path fill="none" d="M93 48q39-4 23 20-8 10-23 10M38 28q-7-6 0-11M54 28q-8-8 1-17M71 28q-7-5-1-11M14 96h90"/><ellipse fill="#ad7554" cx="59" cy="42" rx="34" ry="6"/><path fill="#8bd8bb" d="M48 63q-6-6 1-9 5-3 9 4 4-7 9-4 7 3 1 9L58 72Z"/>',
- '<path fill="#fff9ec" d="M32 81V35Q32 22 45 21Q69 18 95 21Q107 23 107 35V81Q107 88 98 88H41Q32 88 32 81Z"/><path fill="#ebb079" d="M32 65H107V80Q107 87 99 88H41Q32 88 32 80Z"/><path fill="#d0e6e8" d="M42 35H97V57H42Z"/><path fill="none" d="M69 35V57M58 28H81M48 89l-13 14M91 89l13 14M44 96H94"/><circle fill="white" cx="48" cy="75" r="5"/><circle fill="white" cx="91" cy="75" r="5"/>',
- '<path fill="#f9f9ff" d="M22 38Q52 30 69 48Q86 30 116 38V92Q86 85 69 99Q51 86 22 92Z"/><path d="M69 48V99M34 51Q48 49 57 56M34 64Q48 62 57 69M34 77Q48 75 57 82M82 55Q93 49 104 51M82 68Q93 62 104 64M82 81Q93 75 104 77" fill="none"/><path d="M69 8l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="#ffd580"/>'
-];
 const texts=new Map();
 let lessons=[],filter='all',seq=0,view=null,lastY=0;
 function path(i){return (i.demo?'sample/':'data/')+i.id}
@@ -20,36 +15,138 @@ function save(item){
   const a=link('Tải HTML',href(item));a.download=item.id+'.html';document.body.append(a);a.click();a.remove();
 }
 function notice(t=''){$('status').textContent=t;$('status').hidden=!t}
-function tile(i,n,grouped){
-  const box=make('article','','card'),idx=i.demo?['coffee','travel','routine'].indexOf(i.id):n%3;
-  const cover=make('div','','cover t'+idx);
-  const image=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  image.setAttribute('viewBox','0 0 138 114');image.setAttribute('aria-hidden','true');
-  // All drawing paths are bundled constants, never lesson data.
-  image.innerHTML='<g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">'+icons[i.demo?idx:[2,1,0][idx]]+'</g>';
-  const star=button(study.favorite(i.id)?'★':'☆',()=>{
-    study.setFavorite(i.id,!study.favorite(i.id));render();
-  },'star');
-  star.setAttribute('aria-label','Yêu thích '+i.title);star.setAttribute('aria-pressed',String(study.favorite(i.id)));
-  cover.append(image,make('span',i.demo?'BÀI MẪU':'BÀI '+String(n+1).padStart(2,'0'),'type'),make('span',i.demo?['카페','지하철','하루'][idx] :['한국어','문법','어휘'][idx],'ko'),star);
-  const h=make('h2');h.append(link(i.title,route(i)));
-  const resume=seen(i);
-  const sub=[i.count.toLocaleString('vi')+' câu',i.audio?i.audio.toLocaleString('vi')+' có âm thanh':'Hàn – Việt'];
-  if(resume)sub.push('Câu '+Math.min(i.count,resume.index+1));
-  box.append(cover,h,make('p',sub.join('  ·  ')));
-  if(resume){const bar=make('progress');bar.max=i.count;bar.value=Math.min(i.count,resume.index+1);bar.setAttribute('aria-label','Tiến độ');box.append(bar)}
-  const bottom=make('div','','card-footer'),a=link('↓ Tải HTML',href(i),'download');a.download=i.id+'.html';
-  bottom.append(link(resume?'Tiếp tục →':'Học ngay →',route(i),'primary'),a);
-  box.append(bottom);
-  if(grouped){
-    const text=make('div','','group-lesson-label');
-    text.append(h,box.querySelector('p'));
-    if(resume)text.append(box.querySelector('progress'));
-    box.className='group-row';
-    box.replaceChildren(make('span',String(n+1).padStart(2,'0'),'group-order'),text,star,bottom);
-  }
-  return box;
+const glyphs=Array.from('가나다라마바사아자차카타파하');
+const fmt=n=>n.toLocaleString('vi');
+let preview=null,jump=null,savedVersion=0;
+const fetching=new Map();
+async function lessonText(item){
+ const key=path(item)+'.json'+(item.demo?'':'?v='+item.tag);
+ if(texts.has(key))return texts.get(key);
+ if(!fetching.has(key)){
+   fetching.set(key,get(key).then(data=>{
+     if(data.id!==item.id||data.tag!==item.tag||data.rows?.length!==item.count)throw Error('stale');
+     texts.set(key,data);
+     if(texts.size>3)texts.delete(texts.keys().next().value);
+     return data;
+   }).finally(()=>fetching.delete(key)));
+ }
+ return fetching.get(key);
 }
+function stopPreview(){
+ if(!preview)return;
+ const {audio,btn}=preview;preview=null;
+ audio.pause();audio.removeAttribute('src');audio.load();
+ btn.setAttribute('aria-pressed','false');btn.querySelector('span').textContent='Nghe thử';
+}
+async function sample(item,btn){
+ const same=preview?.btn===btn;
+ stopPreview();notice();if(same)return;
+ const audio=new Audio();
+ preview={audio,btn};
+ const label=btn.querySelector('span');
+ btn.setAttribute('aria-pressed','true');label.textContent='Đang tải';
+ audio.onended=()=>{if(preview?.audio===audio)stopPreview()};
+ try{
+  const data=await lessonText(item);
+  if(preview?.audio!==audio)return;
+  const n=data.rows.findIndex(r=>Number.isSafeInteger(r[2]));
+  if(n<0)throw Error('empty');
+  const source=path(item)+'-'+data.rows[n][2]+'.json'+(item.demo?'':'?v='+item.tag);
+  const clip=(await get(source))[n];
+  if(preview?.audio!==audio)return;
+  if(typeof clip!=='string'||!/^data:audio\/(wav|x-wav|mpeg|mp3|ogg|mp4|webm);base64,/.test(clip))throw Error('audio');
+  audio.src=clip;label.textContent='Dừng';await audio.play();
+ }catch{
+  if(preview?.audio===audio){stopPreview();notice('Chưa nghe thử được. Kiểm tra kết nối hoặc mở bài để nghe từng câu.')}
+ }
+}
+function tile(item,number){
+ const box=$('tile').content.firstElementChild.cloneNode(true),sel=s=>box.querySelector(s);
+ const index=lessons.indexOf(item),pos=seen(item);
+ box.dataset.tone=String(index%4);
+ sel('.number').textContent=item.demo?'Bài mẫu':'Bài '+String(number+1).padStart(2,'0');
+ sel('.emblem span').textContent=glyphs[index%glyphs.length];
+ const title=sel('.lesson-title'),learn=sel('.learn'),download=sel('.download');
+ title.textContent=item.title;
+ title.href=learn.href=route(item);
+ download.href=href(item);download.download=item.id+'.html';
+ download.setAttribute('aria-label','Tải HTML · '+item.title);
+ sel('.figures b').textContent=fmt(item.count)+' câu';
+ sel('.figures span:last-child b').textContent=fmt(item.audio)+' bản ghi';
+ const like=sel('.like');
+ function liked(){
+   const on=study.favorite(item.id);
+   like.setAttribute('aria-pressed',String(on));
+   like.title=on?'Bỏ yêu thích':'Thêm vào yêu thích';
+   like.setAttribute('aria-label',like.title+' · '+item.title);
+ }
+ liked();
+ like.onclick=()=>{
+   study.setFavorite(item.id,!study.favorite(item.id));liked();
+   if(filter==='favorites')render();
+ };
+ if(pos){
+   const current=Math.min(item.count,pos.index+1),bar=sel('progress');
+   bar.max=item.count;bar.value=current;bar.setAttribute('aria-label','Vị trí đang học');
+   sel('.progress span').textContent='Câu '+fmt(current)+' / '+fmt(item.count);
+   sel('.progress').hidden=false;sel('.learn span').textContent='Học tiếp';
+ }
+ const listen=sel('.listen-button');
+ listen.hidden=!item.audio;listen.onclick=()=>sample(item,listen);
+ listen.setAttribute('aria-pressed','false');listen.title='Nghe thử · '+item.title;
+ return box;
+}
+function filterSaved(){
+ const q=fold($('findSave').value.trim());
+ let any=false;
+ for(const block of $('savedList').querySelectorAll('section')){
+  let visible=false;
+  for(const b of block.querySelectorAll('button')){
+    b.hidden=!!q&&!fold(b.textContent).includes(q);
+    if(!b.hidden)visible=true;
+  }
+  block.hidden=!visible;if(visible)any=true;
+ }
+ $('saveEmpty').hidden=any;
+ $('saveEmpty').textContent=q?'Không tìm thấy câu phù hợp.':'Nhấn ☆ bên cạnh một câu trong bài để lưu vào đây.';
+}
+async function saved(){
+ stopPreview();
+ const version=++savedVersion,list=$('savedList');
+ $('findSave').value='';list.replaceChildren();
+ $('saveEmpty').hidden=true;$('saveInfo').textContent='Đang mở câu đã lưu…';
+ $('saved').showModal();
+ let failed=0;
+ for(const item of lessons){
+  const indices=study.starred(item.id).filter(n=>Number.isInteger(n)&&n>=0&&n<item.count).sort((a,b)=>a-b);
+  if(!indices.length)continue;
+  if(savedVersion!==version||!$('saved').open)return;
+  let data;
+  try{data=await lessonText(item)}catch{failed++;continue}
+  if(savedVersion!==version||!$('saved').open)return;
+  const block=make('section');block.append(make('h3',item.title));
+  for(const n of indices){
+   const row=data.rows[n],k=make('strong',row[0]);k.lang='ko';
+   const b=button('',()=>{
+     $('saved').close();jump={id:item.id,n};
+     location.hash=route(item);
+   },'saved-line');
+   b.append(make('small',fmt(n+1)),k,make('span',row[1]));block.append(b);
+  }
+  list.append(block);filterSaved();
+ }
+ if(version!==savedVersion)return;
+ filterSaved();
+ $('saveInfo').textContent=failed?'Chưa tải được '+failed+' bài. Kiểm tra kết nối rồi mở lại.':'';
+ if(failed)$('saveEmpty').hidden=true;
+}
+$('review').onclick=saved;
+$('findSave').oninput=filterSaved;
+$('saved').querySelector('.close').onclick=()=>$('saved').close();
+$('saved').onclose=()=>{savedVersion++;$('savedList').replaceChildren()};
+$('toLibrary').onclick=()=>{$('search').value='';$('all').click();$('books').scrollIntoView()};
+window.addEventListener('pagehide',stopPreview);
+
 const openedGroups=new Map(),byTitle=new Intl.Collator('vi',{numeric:true,sensitivity:'base'});
 const folderName=i=>typeof i.group==='string'?i.group.trim().normalize('NFC').slice(0,80):'';
 function ordered(list){
@@ -95,19 +192,20 @@ function groupCards(matches,all,draw,q,recent){
 }
 
 function render(){
+  if(!view)stopPreview();
   const q=fold($('search').value.trim());
   const recent=lessons.filter(seen).sort((a,b)=>seen(b).at-seen(a).at);
-  const items=(filter==='recent'?recent:lessons).filter(i=>(filter!=='favorites'||study.favorite(i.id))&&fold(i.title+' '+(i.topic||'')+' '+folderName(i)).includes(q));
+  const items=(filter==='recent'?recent:lessons).filter(i=>(filter!=='favorites'||study.favorite(i.id))&&(filter!=='hasAudio'||i.audio)&&fold(i.title+' '+(i.topic||'')+' '+folderName(i)).includes(q));
   const first=recent[0]||lessons[0];
   $('count-total').textContent=lessons.length;
   $('count-active').textContent=recent.length;
   $('count-audio').textContent=lessons.reduce((sum,i)=>sum+i.audio,0).toLocaleString('vi');
   $('count-stars').textContent=lessons.reduce((sum,i)=>sum+study.starred(i.id).length,0).toLocaleString('vi');
-  $('subtitle').textContent=recent.length?'Đang học · '+first.title+' · Câu '+(seen(first).index+1):'Đọc song ngữ, luyện nghe và lưu lại những câu bạn thích.';
+  $('subtitle').textContent=recent.length?'Đang học · '+first.title+' · Câu '+(seen(first).index+1):'Luyện nghe, đọc và ôn tập với '+lessons.reduce((sum,i)=>sum+i.count,0).toLocaleString('vi')+' câu Hàn – Việt.';
   $('resume').hidden=!first;
-  if(first){$('resume').href=route(first);$('resume').textContent=recent.length?'Tiếp tục học →':'Bắt đầu học →'}
+  if(first){$('resume').href=route(first);$('resume').querySelector('span').textContent=recent.length?'Tiếp tục học':'Bắt đầu học'}
   $('shelf').replaceChildren(...groupCards(items,lessons,tile,q,filter==='recent'));
-  if(!items.length)$('shelf').append(make('p',q?'Không có bài phù hợp. Thử từ khóa khác.':filter==='favorites'?'Bấm ☆ trên một bài để lưu vào đây.':'Bài đã mở sẽ xuất hiện ở đây.','empty'));
+  if(!items.length)$('shelf').append(make('p',q?'Không có bài phù hợp. Thử từ khóa khác.':filter==='favorites'?'Bấm trái tim trên bài học để lưu vào đây.':filter==='hasAudio'?'Chưa có bài nào có âm thanh.':'Bài đã mở sẽ xuất hiện ở đây.','empty'));
 }
 async function get(url){
   // The publisher keeps a single public catalogue and audio store on Pages.
@@ -122,6 +220,7 @@ function valid(i){
   (i.demo?['coffee','travel','routine'].includes(i.id):/^[a-f0-9]{24}$/.test(i.id)&&/^wxw-\d{8}-\d{6}-[0-9a-f]{8}$/.test(i.tag));
 }
 async function browse(){
+ stopPreview();if($("saved").open)$("saved").close();
  const id=location.hash.slice(5);
  if(view && view.id===id)return;
  const ticket=++seq;
@@ -132,11 +231,11 @@ async function browse(){
  notice('Đang mở bài…');
  try{
    const base=path(item),suffix=item.demo?'':'?v='+item.tag;
-   const source=base+'.json'+suffix;
-   const data=texts.get(source)||await get(source);
+
+   const data=await lessonText(item);
    if(ticket!==seq)return;
    if(data.id!==item.id||data.tag!==item.tag||data.rows.length!==item.count)throw Error('stale');
-   texts.set(source,data);if(texts.size>3)texts.delete(texts.keys().next().value);
+   if(jump?.id===id){study.mark(id,jump.n);jump=null}
    let block,pending;
    async function sound(part,index){
      if(block!==part||!pending){
@@ -156,7 +255,7 @@ async function browse(){
    }});
  }catch(err){view=null;$('reader').hidden=true;$('library').hidden=false;notice('Chưa mở được bài. Hãy thử cập nhật hoặc tải bản HTML bên dưới.')}
 }
-const webBuild=374;
+const webBuild=375;
 async function refreshCopy(){
   const data=await window.WXW.loadCopy();
   if(!data || data.webBuild<=webBuild || document.hidden || location.search || location.hash ||
@@ -190,26 +289,26 @@ async function load(){
 }
 $('share').onclick=async()=>{
  const url='https://wxwshaco.web.app/';
- try{await navigator.clipboard.writeText(url);$('share').querySelector('span').textContent='Đã sao chép';
- setTimeout(()=>$('share').querySelector('span').textContent='Chia sẻ',2200)}
+ try{await navigator.clipboard.writeText(url);$('share').classList.add('copied');$('share').setAttribute('aria-label','Đã sao chép');$('share').querySelector('span').textContent='Đã sao chép';
+ setTimeout(()=>{$('share').classList.remove('copied');$('share').setAttribute('aria-label','Chia sẻ thư viện');$('share').querySelector('span').textContent='Chia sẻ'},2200)}
  catch{prompt('Sao chép liên kết trang học',url)}
 };
 const reset=button('Hỏi lại trước khi gửi ChatGPT',()=>{state('chatNotice',false);reset.hidden=true});
 $('ok').before(reset,' ');
-$('guide').onclick=()=>{reset.hidden=!state('chatNotice');$('about').showModal()};
+$('privacy').onclick=$('guide').onclick=()=>{stopPreview();reset.hidden=!state('chatNotice');$('about').showModal()};
 $('ok').onclick=()=>$('about').close();
 $('refresh').onclick=load;
 $('search').oninput=render;
-for(const k of ['all','recent','favorites'])$(k).onclick=()=>{
+for(const k of ['all','recent','favorites','hasAudio'])$(k).onclick=()=>{
   filter=k;for(const t of document.querySelectorAll('.tabs button'))t.setAttribute('aria-pressed',String(t.id===k));render()
 };
-document.addEventListener('wxw-study-update',()=>{if(!view&&lessons.length)render()});
+document.addEventListener('wxw-study-update',e=>{if(e.detail?.account&&$('saved').open)$('saved').close();if(!view&&lessons.length)render()});
 window.addEventListener('hashchange',browse);
 document.addEventListener('wxw-sync-status',()=>{
   const info=study.info();$('account-name').hidden=!info.signed;
 });
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-setInterval(()=>{if(!document.hidden&&!view&&!$('refresh').disabled&&!$('about').open)load()},120000);
+setInterval(()=>{if(!document.hidden&&!view&&!$('refresh').disabled&&!document.querySelector('dialog[open]')&&!preview)load()},120000);
 load();
 })();
 
