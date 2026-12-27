@@ -58,7 +58,10 @@ function render(){
   if(!items.length)$('shelf').append(make('p',q?'Không có bài phù hợp. Thử từ khóa khác.':filter==='favorites'?'Bấm ☆ trên một bài để lưu vào đây.':'Bài đã mở sẽ xuất hiện ở đây.','empty'));
 }
 async function get(url){
-  const r=await fetch(url,{cache:url.startsWith('data/')?'default':'no-store',credentials:'omit'});
+  // The publisher keeps a single public catalogue and audio store on Pages.
+  const source=location.origin==='https://wxwshaco.web.app' && (url.startsWith('data/')||url.startsWith('library.json?'))
+      ? 'https://vakyler230502-creator.github.io/wxw-korean-learning/'+url : url;
+  const r=await fetch(source,{cache:url.startsWith('data/')?'default':'no-store',credentials:'omit'});
   if(!r.ok)throw Error('HTTP '+r.status);
   return r.json();
 }
@@ -96,12 +99,12 @@ async function browse(){
    notice();$('library').hidden=true;window.scrollTo(0,0);
    document.title=item.title+' · WXW';
    read(item,rows,{scope:'web/',download:()=>save(item),leave:()=>{
-     view=null;$('library').hidden=false;document.title='Tiếng Hàn cùng WXW';
+     view=null;$('library').hidden=false;document.title='WXW Shaco · Thư viện bài học';
      if(!active.closing){history.replaceState(null,'',location.pathname+location.search);render();window.scrollTo(0,lastY);refreshCopy()}
    }});
  }catch(err){view=null;$('reader').hidden=true;$('library').hidden=false;notice('Chưa mở được bài. Hãy thử cập nhật hoặc tải bản HTML bên dưới.')}
 }
-const webBuild=372;
+const webBuild=373;
 async function refreshCopy(){
   const data=await window.WXW.loadCopy();
   if(!data || data.webBuild<=webBuild || document.hidden || location.search || location.hash ||
@@ -134,7 +137,7 @@ async function load(){
   finally{$('refresh').disabled=false}
 }
 $('share').onclick=async()=>{
- const url=location.origin+location.pathname;
+ const url='https://wxwshaco.web.app/';
  try{await navigator.clipboard.writeText(url);$('share').querySelector('span').textContent='Đã sao chép';
  setTimeout(()=>$('share').querySelector('span').textContent='Chia sẻ',2200)}
  catch{prompt('Sao chép liên kết trang học',url)}

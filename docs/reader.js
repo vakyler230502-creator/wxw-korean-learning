@@ -76,8 +76,7 @@
   // Row selection, language choice and the send gesture stay in this code.
   let lessonCopy=null,readingCopy=null,lastCopy=0;
   function loadCopy(){
-    if(location.origin!=='https://vakyler230502-creator.github.io' ||
-        !['/wxw-korean-learning/','/wxw-korean-learning/index.html'].includes(location.pathname) ||
+    if(!['https://wxwshaco.web.app/','https://wxwshaco.web.app/index.html','https://vakyler230502-creator.github.io/wxw-korean-learning/','https://vakyler230502-creator.github.io/wxw-korean-learning/index.html'].includes(location.origin+location.pathname) ||
         new URLSearchParams(location.search).has('link'))return Promise.resolve(null);
     if(readingCopy)return readingCopy;
     if(lessonCopy&&Date.now()-lastCopy<30000)return Promise.resolve(lessonCopy);

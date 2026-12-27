@@ -1,15 +1,17 @@
-# WXW Korean Learning
+# WXW Shaco
 
-[Học trên máy tính hoặc điện thoại](https://vakyler230502-creator.github.io/wxw-korean-learning/) · [Tải tiện ích Edge và Chrome](https://github.com/vakyler230502-creator/wxw-korean-learning/releases/latest/download/WXW-Korean-Learning.zip)
+[Học trên máy tính hoặc điện thoại](https://wxwshaco.web.app/) · [Tải tiện ích Edge và Chrome](https://github.com/vakyler230502-creator/wxw-korean-learning/releases/latest/download/WXW-Shaco.zip)
 
 Đọc tiếng Hàn, nghe các câu có ghi âm, ẩn bản dịch và lưu câu yêu thích. Người học có thể vào trang ngay bằng trình duyệt. Không cần cài WXW Voice Studio hay có tài khoản GitHub. Đăng nhập Google trên trang học nếu bạn muốn đồng bộ tiến độ và dấu sao.
+
+Link cũ trên [GitHub Pages](https://vakyler230502-creator.github.io/wxw-korean-learning/) vẫn hoạt động. Để tiếp tục học trên tên miền mới, đăng nhập lại bằng cùng tài khoản Google. Nếu học ở chế độ khách, hãy nhập tiến độ của khách vào tài khoản trên trang cũ trước khi chuyển. Dữ liệu khách được lưu riêng theo trang và trình duyệt.
 
 ## Cài tiện ích một lần trên máy tính
 
 1. Tải tệp ZIP ở trên và giải nén vào một thư mục cố định. Giữ lại thư mục này trong thời gian dùng tiện ích.
 2. Trong thanh địa chỉ, nhập **edge://extensions** với Edge hoặc **chrome://extensions** với Chrome.
 3. Đây là bản cài thủ công, chưa được duyệt trên cửa hàng. Nếu bạn tin tưởng bản tải và đã kiểm tra quyền, bật **Chế độ nhà phát triển**. Bấm **Tải tiện ích đã giải nén** (Load unpacked) và chọn thư mục chứa **manifest.json**.
-4. Ghim **WXW Korean Learning**. Bấm biểu tượng WXW để mở trang học hoặc trở lại thẻ WXW đang mở. Chọn **Học ngay**. Nếu trang đã mở trước khi cài, hãy làm mới trang một lần.
+4. Ghim **WXW Shaco**. Cho phép tiện ích chạy trên **wxwshaco.web.app** để sử dụng phím tắt và thao tác gửi từ trang học mới. Bấm biểu tượng WXW để mở trang học hoặc trở lại thẻ WXW đang mở. Chọn **Học ngay**. Nếu trang đã mở trước khi cài, hãy làm mới trang một lần.
 
 Nếu đang dùng bản cũ, hãy sao lưu thư mục tiện ích rồi giải nén đè đúng thư mục đó và bấm **Tải lại** một lần trong trình quản lý tiện ích. Giữ đường dẫn cũ để dùng tiếp dữ liệu đã lưu. Không cần cài hai bản song song.
 
