@@ -336,7 +336,7 @@
   window.addEventListener('pagehide',flush);
   window.study={
     mark,star,starred,position,favorite,setFavorite,flush,draw,
-    info:()=>({signed:!!user,status:stateTag,loaded:lessons.length>0}),
+    info:()=>({signed:!!user,status:stateTag,loaded:lessons.length>0,ready:settled}),
     lookup:item,
     format(op){if(user&&formatReady&&op&&['select','put','remove'].includes(op.type))return fm.edit(op);return false},
     formats(){return user&&formatReady?fm.snapshot():null},

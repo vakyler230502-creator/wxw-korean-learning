@@ -255,7 +255,7 @@ async function browse(){
    }});
  }catch(err){view=null;$('reader').hidden=true;$('library').hidden=false;notice('Chưa mở được bài. Hãy thử cập nhật hoặc tải bản HTML bên dưới.')}
 }
-const webBuild=376;
+const webBuild=377;
 async function refreshCopy(){
   const data=await window.WXW.loadCopy();
   if(!data || data.webBuild<=webBuild || document.hidden || location.search || location.hash ||
@@ -304,8 +304,19 @@ for(const k of ['all','recent','favorites','hasAudio'])$(k).onclick=()=>{
 };
 document.addEventListener('wxw-study-update',e=>{if(e.detail?.account&&$('saved').open)$('saved').close();if(!view&&lessons.length)render()});
 window.addEventListener('hashchange',browse);
+let loginIntroShown=false;
+function maybePromptLogin(){
+  const info=study.info();
+  if(loginIntroShown||!info.ready||info.signed||document.hidden||location.hash)return;
+  loginIntroShown=true;
+  setTimeout(()=>{
+    const now=study.info();
+    if(!now.signed&&!document.querySelector('dialog[open]'))$('account').click();
+  },80);
+}
 document.addEventListener('wxw-sync-status',()=>{
   const info=study.info();$('account-name').hidden=!info.signed;
+  maybePromptLogin();
 });
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 setInterval(()=>{if(!document.hidden&&!view&&!$('refresh').disabled&&!document.querySelector('dialog[open]')&&!preview)load()},120000);
