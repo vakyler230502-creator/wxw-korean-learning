@@ -11,20 +11,62 @@
     catch {if(value===undefined)return mem[k];mem[k]=value}
     return value;
   }
-  function studyPrompt(source,meaning=''){
+  // Use confident surface forms first. Ambiguous items get all three
+  // instructions so the model can use the meaning and context as well.
+  function studyKind(source){
+    const s=source.trim().normalize('NFC').replace(/[‐‑‒–—−]/g,'-').replace(/^(?:[0-9]+[.)]|[•·])\s+/,'');
+    if(!/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(s))return 'auto';
+    const marker=/^(?:(?:안|못)\s+)?(?:Adj|Adv|[NAVS])(?:\s*[/+·,]\s*(?:Adj|Adv|[NAVS]))*(?=$|[-~～+(（\s가-힣ㄱ-ㅎ])/;
+    if(marker.test(s)||/^(?:[-~～]|[(（](?:으|이|스|느|아|어|ㄴ|ㄹ)[)）]|[ㄹㄴㅂ]\s|(?:은\/는|이\/가|을\/를|과\/와|아\/어|아요\/어요|는지\/은지)(?:$|[\s-]))/.test(s))return 'grammar';
+    if(/^(?:기 때문에|기 전에|기 위해서?|기 쉽다|고 싶다|고 있다|고 나서|아야 하다|어야 하다|는 것 같다|는 동안|는 중이다|을 수 있(?:다|어요)|도록 하다|지 않다|지 말다)$/.test(s))return 'grammar';
+    if(/[.?!。？！…]["'”’」)]*$/.test(s))return 'sentence';
+    if(/(?:합니다|습니다|입니다|입니까|아요|어요|해요|는데요|세요|네요|거든요|이에요|예요|할까요|했어|했니|했죠|할게요|겠다|했다|였다|었다|았다|한다|는다|간다|온다|갔다|됐다)$/.test(s))return 'sentence';
+    if(/\s/.test(s))return /(?:아요|어요|해요|나요|까요|지요|죠|군요|잖아|구나|세요)$/.test(s)?'sentence':'auto';
+    if(/^(?:괜찮아|고마워|미안해|안녕하세요|감사합니다|어서오세요)$/.test(s))return 'sentence';
+    if(/^(?:와요|봐요|줘요|갈래요|먹을래요|좋죠|갑니다|갑시다|잘했어)$/.test(s))return 'sentence';
+    if(/^[가-힣]+다$/.test(s)||/^(?:단어|[가-힣]+국어|영어|언어|용어|외래어|문어|구어)$/.test(s))return 'word';
+    if(/^[가-힣]+$/.test(s)&&!/(?:요|죠|니|까|지|어|아|해|자|네|라|군|야|게|면|고|서|는|은|을|를)$/.test(s))return 'word';
+    return 'auto';
+  }
+  function studyTip(source,meaning){
+    const label={
+      word:'Từ vựng · Nghĩa, từ loại, cách dùng và một ví dụ kèm bản dịch.',
+      grammar:'Ngữ pháp · Nghĩa, cách chia, ngữ cảnh và một ví dụ kèm bản dịch.',
+      sentence:'Câu hoàn chỉnh · Chỉ sửa lỗi làm lệch hẳn ý khi dưới 9,5/10. Nếu đúng, chỉ liệt kê từ vựng.',
+      auto:'Tự phân biệt từ vựng, mẫu ngữ pháp và câu hoàn chỉnh dựa vào ngữ cảnh.'
+    };
+    return label[studyKind(source)]+(meaning?' Kèm bản dịch kể cả khi đang ẩn.':'');
+  }
+  // The four plain-text values also work in the 3.5 online reader.
+  function defaultInstructions(key){
+    if(key==='ko')return [
+      '아래 학습 항목을 보고 낱말, 문법 표현, 완전한 문장 중 하나만 골라 해당 지시에 따라 베트남어로 간결하게 답하세요. 분류 과정은 쓰지 마세요. 활용된 짧은 문장도 문장입니다.',
+      '① 낱말(사전형 포함) — 기본형, 문맥에 맞는 베트남어 뜻, 품사, 언제 어떻게 쓰는지, 자연스러운 한국어 예문 한 개와 베트남어 번역을 적으세요.',
+      '② 문법 표현 — 전체 형태를 유지하고 뜻, 결합 방법과 활용(받침·ㄹ 받침에 따른 차이는 해당할 때만), 사용 상황, 자연스러운 한국어 예문 한 개와 베트남어 번역을 적으세요. 단어별로 쪼개지 마세요.',
+      '③ 완전한 문장 — 의미와 문법을 속으로만 확인하세요. 9.5/10 미만이고 뜻이 크게 달라지거나 심각한 오해를 부르는 명백한 오류일 때만 틀린 부분 → 수정과 이유 한 줄을 쓰세요. 문체 차이나 약간 어색한 표현은 고치지 마세요. 그 외에는 원문에 실제로 나온 주요 어휘와 표현만 한 줄에 하나씩 “한국어 원형 — 베트남어 뜻” 형식으로 쓰세요. 제목, 점수, 평가, 예문, 문장 전체 번역은 생략하세요.'
+    ].join('\n');
+    const translated=key.endsWith('Vi'),korean=key==='koVi';
+    const language=korean?'tiếng Hàn':'bằng ngôn ngữ gốc';
+    return [
+      'Trả lời ngắn bằng tiếng Việt. Tự phân biệt từ vựng, mẫu ngữ pháp và câu hoàn chỉnh'+(translated?' dựa vào cả câu gốc và nghĩa tiếng Việt':'')+'. Chỉ áp dụng một mục phù hợp, không trình bày cách phân loại. Câu ngắn đã chia đuôi vẫn có thể là câu hoàn chỉnh.',
+      '① Từ vựng (kể cả dạng từ điển) — Ghi từ gốc, nghĩa tiếng Việt phù hợp'+(translated?' với nghĩa đã cho':'')+', từ loại và cách dùng. Cho đúng một ví dụ '+language+' tự nhiên kèm bản dịch tiếng Việt.',
+      '② Mẫu ngữ pháp — Giữ nguyên toàn bộ ký hiệu. Giải thích nghĩa, cách kết hợp và cách chia'+(korean?' (nêu quy tắc có hoặc không có 받침 và trường hợp ㄹ nếu liên quan)':'')+', hoàn cảnh sử dụng. Cho đúng một ví dụ '+language+' tự nhiên kèm bản dịch tiếng Việt. Không tách mẫu thành từng từ.',
+      '③ Câu hoàn chỉnh — Kiểm tra thầm ý nghĩa, ngữ pháp, cách dùng thực tế'+(translated?' và bản dịch':'')+'. Chỉ sửa khi điểm dưới 9,5/10 VÀ có lỗi rõ ràng làm lệch hẳn ý hoặc gây hiểu sai nghiêm trọng. Nếu sai như vậy, chỉ ghi phần cần sửa → bản đúng và một dòng lý do.'+(translated?' Nếu chỉ bản dịch sai, chỉ sửa tiếng Việt.':'')+' Không sửa chỉ vì hơi gượng, khác văn phong hoặc thiếu ngữ cảnh. Còn lại chỉ liệt kê từ và cụm từ đáng học có trong nguyên văn, mỗi dòng một mục “'+(korean?'từ Hàn dạng gốc':'từ gốc')+' — nghĩa tiếng Việt trong câu”. Không tiêu đề, điểm số, nhận xét, ví dụ hay dịch lại cả câu.'
+    ].join('\n');
+  }
+  function studyPrompt(source,meaning='',copy=null){
     const ko=source.trim(),vi=meaning?.trim()||'';
     const korean=/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(ko);
-    if(korean&&!vi)return [
-      '아래 한국어를 속으로만 검토하고 베트남어로 답하세요. 의미 전달의 정확성이 9.5/10 미만이고 뜻이 크게 달라지거나 심각한 오해를 부르는 명백한 오류가 있을 때만 고치세요. 조금 어색하거나 문체가 다르거나 문맥이 부족하면 고치지 마세요.',
-      '중대한 오류가 있으면 고친 부분과 이유 한 줄만 쓰세요. 그 외에는 원문에 실제로 나온 주요 어휘와 표현만 한 줄에 하나씩 “한국어 원형 — 베트남어 뜻” 형식으로 쓰세요. 단어와 문법 항목은 그 자체로 풀이하세요. 제목, 점수, 평가, 문장 전체 번역, 예문은 생략하세요.',
-      '',ko
-    ].join('\n');
-    return [
-      'Trả lời bằng tiếng Việt. Kiểm tra thầm ý nghĩa, ngữ pháp, cách dùng thực tế'+(vi?' và bản dịch':'')+'. Chỉ sửa khi điểm dưới 9,5/10 VÀ có lỗi rõ ràng làm lệch hẳn ý hoặc gây hiểu sai nghiêm trọng, như đảo chủ thể, sai phủ định hay nhầm thời gian. Đừng sửa chỉ vì hơi gượng, khác văn phong hoặc thiếu ngữ cảnh.',
-      'Nếu sai nghiêm trọng, chỉ ghi phần cần sửa → bản đúng và một dòng nêu lý do.'+(vi?' Nếu chỉ bản dịch sai, chỉ sửa tiếng Việt.':''),
-      'Còn lại chỉ liệt kê từ và cụm từ đáng học thực sự có trong nguyên văn. Mỗi dòng một mục theo mẫu “'+(korean?'từ Hàn dạng gốc':'từ gốc')+' — nghĩa tiếng Việt trong câu”. Từ đơn hoặc mẫu ngữ pháp thì ghi chính mục đó và nghĩa. Không tiêu đề, điểm số, nhận xét, ví dụ hay dịch lại cả câu.',
-      '',(korean?'Tiếng Hàn: ':'Nguyên văn: ')+ko,...(vi?['Tiếng Việt: '+vi]:[])
-    ].join('\n');
+    const key=(korean?'ko':'other')+(vi?'Vi':'');
+    let instructions=copy?.[key]||defaultInstructions(key);
+    const rows=instructions.split('\n'),kind=studyKind(ko);
+    // If a future teacher supplies a different text format, keep it whole.
+    if(kind!=='auto'&&rows.length===4&&['① ','② ','③ '].every((m,i)=>rows[i+1].startsWith(m))){
+      const rule=rows[{word:1,grammar:2,sentence:3}[kind]].slice(2);
+      instructions=(key==='ko'?'베트남어로 간결하게 답하세요. ':'Trả lời ngắn bằng tiếng Việt. ')+rule;
+    }
+    const label=korean?(vi?'Tiếng Hàn: ':''):'Nguyên văn: ';
+    return instructions+'\n\n'+label+ko+(vi?'\nTiếng Việt: '+vi:'');
   }
   // Only plain learning text is read from the published WXW site.
   // Row selection, language choice and the send gesture stay in this code.
@@ -43,7 +85,7 @@
         const raw=await response.text();
         if(raw.length>16000)return lessonCopy;
         const data=JSON.parse(raw);
-        if(data?.schema!==1||!Number.isSafeInteger(data.webBuild)||data.webBuild<1||
+        if(data?.schema!==1||!Number.isSafeInteger(data.webBuild)||data.webBuild<360||
             !['ko','koVi','other','otherVi','tip'].every(k=>{
               const s=data[k];
               return typeof s==='string'&&s.trim().length>0&&s.length<=(k==='tip'?260:2800)&&
@@ -57,14 +99,8 @@
     return readingCopy;
   }
   function onlineQuestion(source,meaning=''){
-    const ko=source.trim(),vi=meaning?.trim()||'';
-    if(!lessonCopy)return studyPrompt(ko,vi);
-    const kr=/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(ko);
-    const key=(kr?'ko':'other')+(vi?'Vi':'');
-    const label=kr?(vi?'Tiếng Hàn: ':''):'Nguyên văn: ';
-    return lessonCopy[key]+'\n\n'+label+ko+(vi?'\nTiếng Việt: '+vi:'');
+    return studyPrompt(source,meaning,lessonCopy);
   }
-
   function question([ko,vi]){return onlineQuestion(ko,vi)}
   // Fixed and sticky bars normally follow the layout viewport. On pinch
   // zoom the part the learner sees can move independently of that viewport.
@@ -148,10 +184,7 @@
         state('chatNotice',true);
       }
       const rootData=document.documentElement.dataset;
-      if(text&&!direct&&(chat.dataset.wxwConnected||rootData.wxwWebKeys)&&rootData.wxwRubric!=='95'){
-        if(!confirm('WXW đang chạy bản cũ. Để tự gửi với ngưỡng 9,5, hãy tải lại tiện ích WXW trong edge://extensions hoặc chrome://extensions rồi nhấn F5 ở bài học. Mở câu hỏi 9,5 trong ChatGPT để tự bấm Gửi ngay bây giờ?'))return;
-        direct=true;
-      }
+      if(text&&!direct&&rootData.wxwWebKeys&&!rootData.wxwHybrid)direct=true;
       if(!direct&&!chat.dispatchEvent(new CustomEvent('wxw-open-chat',{detail:text,cancelable:true})))return;
       if(!text&&popup&&!popup.closed){try{popup.close()}catch{}popup=null;return}
       const url=new URL('https://chatgpt.com/');if(text)url.searchParams.set('q',text);
@@ -242,7 +275,7 @@
           mark(i);get('line-'+active)?.classList.remove('asked');active=i;a.classList.add('asked');
           openChat(question(rows[i]));
         },'ask');
-        ask.title=lessonCopy?.tip||'Chỉ sửa khi dưới 9,5/10 và sai lệch hẳn ý. Các trường hợp khác chỉ liệt kê từ vựng. Kèm bản dịch nếu có, kể cả khi đang ẩn.';side.append(ask);
+        ask.title=studyTip(ko,vi);side.append(ask);
       }
       a.append(count,body,side);return a;
     }
