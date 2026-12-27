@@ -11,11 +11,22 @@
     catch {if(value===undefined)return mem[k];mem[k]=value}
     return value;
   }
-  function question([ko,vi]){
-    if(!vi&&/[가-힣]/.test(ko))return '다음 표현이 자연스럽고 논리적인지, 한국인이 실제로 언제 어떻게 쓰는지 베트남어로 간단히 설명해 주세요. 어색하면 고치고 베트남어 번역을 제안해 주세요. 단어나 문법이면 예문을 하나 보여 주세요.\n\n'+ko;
-    return 'Trả lời ngắn gọn bằng tiếng Việt. Câu có tự nhiên và hợp logic không? Người Hàn thực sự dùng trong ngữ cảnh nào? Nếu là từ hay mẫu ngữ pháp, giải thích cách dùng và cho ví dụ. '+
-      (vi?'Bản dịch có đúng nghĩa, sắc thái không? Chỉ sửa khi cần.':'Hãy dịch sang tiếng Việt.')+'\n\nTiếng Hàn: '+ko+(vi?'\nTiếng Việt: '+vi:'');
+  function studyPrompt(source,meaning=''){
+    const ko=source.trim(),vi=meaning?.trim()||'';
+    const korean=/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(ko);
+    if(korean&&!vi)return [
+      '아래 한국어를 속으로만 검토하고 베트남어로 답하세요. 의미 전달의 정확성이 9.5/10 미만이고 뜻이 크게 달라지거나 심각한 오해를 부르는 명백한 오류가 있을 때만 고치세요. 조금 어색하거나 문체가 다르거나 문맥이 부족하면 고치지 마세요.',
+      '중대한 오류가 있으면 고친 부분과 이유 한 줄만 쓰세요. 그 외에는 원문에 실제로 나온 주요 어휘와 표현만 한 줄에 하나씩 “한국어 원형 — 베트남어 뜻” 형식으로 쓰세요. 단어와 문법 항목은 그 자체로 풀이하세요. 제목, 점수, 평가, 문장 전체 번역, 예문은 생략하세요.',
+      '',ko
+    ].join('\n');
+    return [
+      'Trả lời bằng tiếng Việt. Kiểm tra thầm ý nghĩa, ngữ pháp, cách dùng thực tế'+(vi?' và bản dịch':'')+'. Chỉ sửa khi điểm dưới 9,5/10 VÀ có lỗi rõ ràng làm lệch hẳn ý hoặc gây hiểu sai nghiêm trọng, như đảo chủ thể, sai phủ định hay nhầm thời gian. Đừng sửa chỉ vì hơi gượng, khác văn phong hoặc thiếu ngữ cảnh.',
+      'Nếu sai nghiêm trọng, chỉ ghi phần cần sửa → bản đúng và một dòng nêu lý do.'+(vi?' Nếu chỉ bản dịch sai, chỉ sửa tiếng Việt.':''),
+      'Còn lại chỉ liệt kê từ và cụm từ đáng học thực sự có trong nguyên văn. Mỗi dòng một mục theo mẫu “'+(korean?'từ Hàn dạng gốc':'từ gốc')+' — nghĩa tiếng Việt trong câu”. Từ đơn hoặc mẫu ngữ pháp thì ghi chính mục đó và nghĩa. Không tiêu đề, điểm số, nhận xét, ví dụ hay dịch lại cả câu.',
+      '',(korean?'Tiếng Hàn: ':'Nguyên văn: ')+ko,...(vi?['Tiếng Việt: '+vi]:[])
+    ].join('\n');
   }
+  function question([ko,vi]){return studyPrompt(ko,vi)}
   let popup=null;
   function read(meta,rows,{leave,download,scope=''}={}){
     const root=get('reader'), key=scope+meta.id;
@@ -48,7 +59,7 @@
     function openChat(text='',direct=false){
       msg.hidden=true;
       if(text && !state('chatNotice')){
-        if(!confirm('Gửi câu và bản dịch nếu có (kể cả khi đang ẩn) tới ChatGPT của OpenAI? Liên kết có thể lưu trong lịch sử. Các lần bấm Hỏi ChatGPT sau sẽ gửi ngay. Bạn có thể đặt lại trong Cách học & quyền riêng tư.'))return;
+        if(!confirm('Gửi câu và bản dịch nếu có (kể cả khi đang ẩn) tới ChatGPT của OpenAI? Liên kết có thể lưu trong lịch sử. Tiện ích WXW 3.3 điền câu hỏi và bấm Gửi khi nội dung khớp. Nếu còn bản nháp, bạn có thể bấm Gửi. Bạn có thể đặt lại trong Cách học & quyền riêng tư.'))return;
         state('chatNotice',true);
       }
       if(!direct&&!chat.dispatchEvent(new CustomEvent('wxw-open-chat',{detail:text,cancelable:true})))return;
@@ -140,7 +151,7 @@
           mark(i);get('line-'+active)?.classList.remove('asked');active=i;a.classList.add('asked');
           openChat(question(rows[i]));
         },'ask');
-        ask.title='Mở ChatGPT với câu đã chọn và bản dịch nếu có, kể cả khi đang ẩn.';side.append(ask);
+        ask.title='Liệt kê từ vựng. Chỉ sửa lỗi làm lệch hẳn ý. Kèm bản dịch nếu có, kể cả khi đang ẩn.';side.append(ask);
       }
       a.append(count,body,side);return a;
     }
