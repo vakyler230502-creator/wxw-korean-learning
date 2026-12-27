@@ -142,3 +142,8 @@ body{background:#f5f8f7}
 #reader .readhead{isolation:isolate;transform:translateZ(0)}
 #reader .sentence{contain:layout style}
 #reader .sentences{overflow:clip}
+
+.shelf-title{flex-wrap:wrap}
+.shelf-title h2{margin-right:auto}
+#wxw-local{font-size:14px;padding:8px 14px}
+.shelf-title [hidden]{display:none}

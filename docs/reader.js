@@ -26,7 +26,46 @@
       '',(korean?'Tiếng Hàn: ':'Nguyên văn: ')+ko,...(vi?['Tiếng Việt: '+vi]:[])
     ].join('\n');
   }
-  function question([ko,vi]){return studyPrompt(ko,vi)}
+  // Only plain learning text is read from the published WXW site.
+  // Row selection, language choice and the send gesture stay in this code.
+  let lessonCopy=null,readingCopy=null,lastCopy=0;
+  function loadCopy(){
+    if(location.origin!=='https://vakyler230502-creator.github.io' ||
+        !['/wxw-korean-learning/','/wxw-korean-learning/index.html'].includes(location.pathname) ||
+        new URLSearchParams(location.search).has('link'))return Promise.resolve(null);
+    if(readingCopy)return readingCopy;
+    if(lessonCopy&&Date.now()-lastCopy<30000)return Promise.resolve(lessonCopy);
+    readingCopy=(async()=>{
+      try{
+        const response=await fetch('https://vakyler230502-creator.github.io/wxw-korean-learning/prompts.json?m='+Math.floor(Date.now()/60000),
+          {cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(5000)});
+        if(!response.ok||Number(response.headers.get('content-length'))>32000)return lessonCopy;
+        const raw=await response.text();
+        if(raw.length>16000)return lessonCopy;
+        const data=JSON.parse(raw);
+        if(data?.schema!==1||!Number.isSafeInteger(data.webBuild)||data.webBuild<1||
+            !['ko','koVi','other','otherVi','tip'].every(k=>{
+              const s=data[k];
+              return typeof s==='string'&&s.trim().length>0&&s.length<=(k==='tip'?260:2800)&&
+                !/[\x00-\x09\x0b-\x1f<>]|https?:\/\/|www\.|[\u202a-\u202e\u2066-\u2069]/i.test(s);
+            }))return lessonCopy;
+        if(!lessonCopy||data.webBuild>=lessonCopy.webBuild)lessonCopy=data;
+        lastCopy=Date.now();
+      }catch{}
+      return lessonCopy;
+    })().finally(()=>{readingCopy=null});
+    return readingCopy;
+  }
+  function onlineQuestion(source,meaning=''){
+    const ko=source.trim(),vi=meaning?.trim()||'';
+    if(!lessonCopy)return studyPrompt(ko,vi);
+    const kr=/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(ko);
+    const key=(kr?'ko':'other')+(vi?'Vi':'');
+    const label=kr?(vi?'Tiếng Hàn: ':''):'Nguyên văn: ';
+    return lessonCopy[key]+'\n\n'+label+ko+(vi?'\nTiếng Việt: '+vi:'');
+  }
+
+  function question([ko,vi]){return onlineQuestion(ko,vi)}
   // Fixed and sticky bars normally follow the layout viewport. On pinch
   // zoom the part the learner sees can move independently of that viewport.
   function pinLessonBar(bar){
@@ -105,7 +144,7 @@
     function openChat(text='',direct=false){
       msg.hidden=true;
       if(text && !state('chatNotice')){
-        if(!confirm('Gửi câu và bản dịch nếu có (kể cả khi đang ẩn) tới ChatGPT của OpenAI? Liên kết có thể lưu trong lịch sử. Tiện ích WXW 3.3.1 điền câu hỏi và bấm Gửi khi nội dung khớp. Nếu còn bản nháp, bạn có thể bấm Gửi. Bạn có thể đặt lại trong Cách học & quyền riêng tư.'))return;
+        if(!confirm('Gửi câu và bản dịch nếu có (kể cả khi đang ẩn) tới ChatGPT của OpenAI? Liên kết có thể lưu trong lịch sử. Tiện ích WXW điền câu hỏi và bấm Gửi khi nội dung khớp. Nếu còn bản nháp, bạn có thể bấm Gửi. Bạn có thể đặt lại trong Cách học & quyền riêng tư.'))return;
         state('chatNotice',true);
       }
       const rootData=document.documentElement.dataset;
@@ -142,7 +181,7 @@
     if(download)tools.append(button('↓ Tải HTML',download));
     if(meta.chat){
       chat=button('ChatGPT',()=>openChat(),'primary');chat.id='wxw-chat-open';chat.dataset.wxwChat='1';chat.dataset.wxwPrompt='95';chat.append(make('kbd','Alt + 1'));
-      chat.title='Alt + 1 để hiện hoặc ẩn ChatGPT. Ngưỡng sửa 9,5/10.';
+      chat.title='Alt + 1 để hiện hoặc ẩn ChatGPT.';
       chat.addEventListener('wxw-chat-unavailable',e=>{
         if(!dead&&typeof e.detail==='string'&&navigator.userActivation.isActive)openChat(e.detail,true);
       });
@@ -203,7 +242,7 @@
           mark(i);get('line-'+active)?.classList.remove('asked');active=i;a.classList.add('asked');
           openChat(question(rows[i]));
         },'ask');
-        ask.title='Chỉ sửa khi dưới 9,5/10 và sai lệch hẳn ý. Các trường hợp khác chỉ liệt kê từ vựng. Kèm bản dịch nếu có, kể cả khi đang ẩn.';side.append(ask);
+        ask.title=lessonCopy?.tip||'Chỉ sửa khi dưới 9,5/10 và sai lệch hẳn ý. Các trường hợp khác chỉ liệt kê từ vựng. Kèm bản dịch nếu có, kể cả khi đang ẩn.';side.append(ask);
       }
       a.append(count,body,side);return a;
     }
@@ -277,6 +316,6 @@
     window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('pagehide',onHide);
     sync.opened(meta.id);restore();
   }
-  window.WXW={read,fold,state,make,button};
+  window.WXW={read,fold,state,make,button,loadCopy};
 })();
 

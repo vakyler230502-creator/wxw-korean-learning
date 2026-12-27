@@ -97,11 +97,29 @@ async function browse(){
    document.title=item.title+' · WXW';
    read(item,rows,{scope:'web/',download:()=>save(item),leave:()=>{
      view=null;$('library').hidden=false;document.title='Tiếng Hàn cùng WXW';
-     if(!active.closing){history.replaceState(null,'',location.pathname+location.search);render();window.scrollTo(0,lastY)}
+     if(!active.closing){history.replaceState(null,'',location.pathname+location.search);render();window.scrollTo(0,lastY);refreshCopy()}
    }});
  }catch(err){view=null;$('reader').hidden=true;$('library').hidden=false;notice('Chưa mở được bài. Hãy thử cập nhật hoặc tải bản HTML bên dưới.')}
 }
+const webBuild=350;
+async function refreshCopy(){
+  const data=await window.WXW.loadCopy();
+  if(!data || data.webBuild<=webBuild || document.hidden || location.search || location.hash ||
+     view || $('search').value || filter!=='all' || document.querySelector('dialog[open]') ||
+     $('library').hidden || document.activeElement?.matches('input,textarea'))return;
+  // Never interrupt a lesson, a sign-in or an account pairing. At most
+  // one refresh per build if Pages is still propagating the new files.
+  try{
+    const key='wxw-auto-refresh';
+    if(sessionStorage.getItem(key)===String(data.webBuild))return;
+    sessionStorage.setItem(key,String(data.webBuild));
+    location.reload();
+  }catch{}
+}
+window.addEventListener('focus',()=>{if(!view)refreshCopy()});
+
 async function load(){
+  refreshCopy();
   $('refresh').disabled=true;
   try{
     const data=await get('library.json?m='+Math.floor(Date.now()/30000));

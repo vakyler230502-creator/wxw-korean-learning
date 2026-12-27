@@ -1,30 +1,31 @@
 # WXW Korean Learning
 
-**[Mở trang học tiếng Hàn](https://vakyler230502-creator.github.io/wxw-korean-learning/)**
+[Học trên máy tính hoặc điện thoại](https://vakyler230502-creator.github.io/wxw-korean-learning/) · [Tải tiện ích Edge và Chrome](https://github.com/vakyler230502-creator/wxw-korean-learning/releases/latest/download/WXW-Korean-Learning.zip)
 
-Đọc và nghe từng câu có ghi âm ngay trên điện thoại hoặc máy tính. Bấm **Tải HTML** để lưu bài về máy. Bạn có thể học ngay trên trình duyệt mà không cần cài đặt hoặc đăng nhập. Nếu chưa có bài xuất bản, trang sẽ hiện các bài mẫu.
+Đọc tiếng Hàn, nghe các câu có ghi âm, ẩn bản dịch và lưu câu yêu thích. Người học có thể vào trang ngay bằng trình duyệt. Không cần cài WXW Voice Studio hay có tài khoản GitHub. Đăng nhập Google trên trang học nếu bạn muốn đồng bộ tiến độ và dấu sao.
 
-## Tiện ích Edge tùy chọn
+## Cài tiện ích một lần trên máy tính
 
-Thư viện bài học tiếng Hàn dành cho người Việt. Bạn có thể đọc câu gốc, ẩn và hiện bản dịch, nghe câu có âm thanh, tìm từ, lưu câu yêu thích và tiếp tục từ vị trí đã học.
+1. Tải tệp ZIP ở trên và giải nén vào một thư mục cố định. Giữ lại thư mục này trong thời gian dùng tiện ích.
+2. Trong thanh địa chỉ, nhập **edge://extensions** với Edge hoặc **chrome://extensions** với Chrome.
+3. Đây là bản cài thủ công, chưa được duyệt trên cửa hàng. Nếu bạn tin tưởng bản tải và đã kiểm tra quyền, bật **Chế độ nhà phát triển**. Bấm **Tải tiện ích đã giải nén** (Load unpacked) và chọn thư mục chứa **manifest.json**.
+4. Ghim **WXW Korean Learning**. Bấm biểu tượng WXW để mở trang học hoặc trở lại thẻ WXW đang mở. Chọn **Học ngay**. Nếu trang đã mở trước khi cài, hãy làm mới trang một lần.
 
-**[Tải WXW Korean Learning cho Edge (.zip)](https://github.com/vakyler230502-creator/wxw-korean-learning/releases/latest/download/WXW-Korean-Learning.zip)** · [Xem các bản phát hành](https://github.com/vakyler230502-creator/wxw-korean-learning/releases)
+Nếu đang dùng bản cũ, hãy sao lưu thư mục tiện ích rồi giải nén đè đúng thư mục đó và bấm **Tải lại** một lần trong trình quản lý tiện ích. Giữ đường dẫn cũ để dùng tiếp dữ liệu đã lưu. Không cần cài hai bản song song.
 
-## Học trên máy tính
+## Cập nhật và học ngoại tuyến
 
-1. Tải ZIP ở liên kết trên, giải nén vào một thư mục cố định. Đây là bản cài thử, chưa được Microsoft xét duyệt trên Edge Add-ons.
-2. Vào `edge://extensions` trong Edge. Nếu bạn tin tưởng mã nguồn, bật **Chế độ nhà phát triển**, chọn **Tải phần mở rộng đã giải nén** rồi chọn thư mục có `manifest.json`. [Hướng dẫn của Microsoft](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading)
-3. Bấm biểu tượng **Phần mở rộng** rồi chọn **WXW Korean Learning**. Địa chỉ **vakyler230502-creator/wxw-korean-learning** đã được điền sẵn. Chọn **Kết nối** và xem lại yêu cầu quyền tải tệp từ GitHub. Người học không cần tài khoản GitHub.
-4. Chọn **Học ngay** để mở bài hoặc **Tải HTML** để học ngoại tuyến. Thư viện tự kiểm tra bài mới khi mở. Bấm **Cập nhật** để kiểm tra ngay. Khi chưa có bài được đăng, bạn có thể học thử bài mẫu.
+Trang lấy giao diện, danh mục, âm thanh và mẫu câu hỏi từ GitHub Pages. Thư viện kiểm tra nội dung mới lúc mở và khoảng hai phút một lần khi hiển thị. Bản cập nhật giao diện sẽ chờ bạn trở về thư viện. Tiện ích giữ phím tắt và thao tác gửi. Khi các tính năng trong chính tiện ích thay đổi, bản cài thủ công cần gói mới.
 
-Nếu muốn học không cần cài tiện ích, tải tệp HTML từ bản phát hành có bài học rồi mở bằng Edge. Bạn không cần cài WXW Voice Studio.
+- Chọn **Tải HTML** trong bài để lưu một bản dùng ngoại tuyến. Tệp đã tải giữ nội dung tại thời điểm tải.
+- Chọn **Bài trên máy** hoặc mở **Tùy chọn** của tiện ích để xem bài đã nhập, nhập tệp HTML hoặc kết nối một thư viện GitHub khác. Tiến độ lưu trên máy có thể khác với trên web. Dùng **Đăng nhập & đồng bộ** để liên kết bài được hỗ trợ.
+- Với tệp HTML trên máy, nếu muốn dùng phím tắt của tiện ích, bật **Cho phép truy cập URL tệp** trong phần chi tiết tiện ích.
 
-## Hỏi ChatGPT
+## ChatGPT và quyền riêng tư
 
-Nhấn **Alt + 1** để hiện cửa sổ ChatGPT và nhấn lại để thu nhỏ. Nếu bạn mở một tệp HTML trực tiếp, tính năng này cần quyền truy cập URL tệp của tiện ích. Bấm **Hỏi ChatGPT** sẽ chuyển câu gốc và bản dịch (nếu có, kể cả đang ẩn) tới ChatGPT qua liên kết. Câu hỏi có thể có trong lịch sử trình duyệt. Đừng gửi thông tin riêng tư.
+**Alt + 1** hiện hoặc thu nhỏ cửa sổ ChatGPT của WXW. Phím này không gửi câu hỏi. Bấm **Hỏi ChatGPT** để gửi câu đang chọn và bản dịch nếu có, kể cả khi đang ẩn. Trên trang học, tiện ích dùng mẫu văn bản do WXW cung cấp. Trong cửa sổ do WXW mở, tiện ích kiểm tra ô soạn và bấm Gửi tối đa một lần khi nội dung khớp. Nếu có bản nháp khác, bạn có thể giữ hoặc thay. Khi tiện ích không hoạt động, trình duyệt có thể mở liên kết điền sẵn và bạn cần bấm Gửi. Tránh gửi thông tin riêng tư.
 
-## Dữ liệu và quyền
+Tiện ích cần truy cập trang học WXW, bài HTML cục bộ được cho phép và cửa sổ ChatGPT do WXW mở. Tiện ích lưu tùy chọn và các bài được nhập trên máy. Bộ hẹn giờ kiểm tra thay đổi trong thư mục cài đặt trên máy. Chỉ thư viện ngoại tuyến tùy chọn mới yêu cầu quyền tải bài từ kho GitHub. Mã chạy trong tiện ích nằm trong gói cài. Tiện ích không lấy mật khẩu hay cookie của bạn.
 
-Tiện ích lưu tiến độ, mục yêu thích, bài nhập và vị trí cửa sổ trên thiết bị. Khi kết nối, danh mục và những bài được yêu cầu được tải từ GitHub. Quyền truy nhập tệp cục bộ hỗ trợ phím tắt cho HTML do WXW tạo. Tiện ích không đọc mật khẩu, cookie hoặc nội dung trò chuyện.
+[Quyền riêng tư của GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) · [Quyền riêng tư của OpenAI](https://openai.com/policies/privacy-policy/) · [Quyền riêng tư của Google](https://policies.google.com/privacy)
 
-[Quyền riêng tư của GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) · [Quyền riêng tư của OpenAI](https://openai.com/policies/privacy-policy/)
