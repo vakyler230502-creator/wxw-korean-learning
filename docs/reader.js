@@ -27,6 +27,52 @@
     ].join('\n');
   }
   function question([ko,vi]){return studyPrompt(ko,vi)}
+  // Fixed and sticky bars normally follow the layout viewport. On pinch
+  // zoom the part the learner sees can move independently of that viewport.
+  function pinLessonBar(bar){
+    const view=window.visualViewport;
+    if(!view)return ()=>{};
+    let previous='',frame=0;
+    const original=bar.style.cssText;
+    const initialDpr=window.devicePixelRatio||1;
+    function align(){
+      frame=0;
+      const scale=view.scale||1;
+      const left=view.offsetLeft,top=view.offsetTop;
+      if(!view.width)return;
+      const pageZoom=Math.max(1,(window.devicePixelRatio||1)/initialDpr);
+      const key=[left,top,view.width,scale,pageZoom].join('/');
+      if(previous===key)return;
+      previous=key;
+      if(scale===1&&!left&&!top&&pageZoom===1){
+        bar.style.cssText=original;
+        return;
+      }
+      // Use CSS zoom for desktop zoom so the bar never adds horizontal
+      // overflow. Pinch pan offsets are measured in layout CSS pixels.
+      const ratio=CSS.supports('zoom','1')?pageZoom:1;
+      bar.style.zoom=String(1/ratio);
+      bar.style.transformOrigin='0 0';
+      bar.style.width=(view.width*scale*ratio)+'px';
+      bar.style.transform='translate3d('+(left*ratio)+'px,'+(top*ratio)+'px,0) scale('+(1/scale)+')';
+    }
+    function schedule(){
+      if(!frame)frame=requestAnimationFrame(align);
+    }
+    align();
+    view.addEventListener('resize',schedule,{passive:true});
+    view.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule,{passive:true});
+    window.addEventListener('pageshow',schedule);
+    return ()=>{
+      view.removeEventListener('resize',schedule);
+      view.removeEventListener('scroll',schedule);
+      window.removeEventListener('resize',schedule);
+      window.removeEventListener('pageshow',schedule);
+      cancelAnimationFrame(frame);
+    };
+  }
+
   let popup=null;
   function read(meta,rows,{leave,download,scope=''}={}){
     const root=get('reader'), key=scope+meta.id;
@@ -59,8 +105,13 @@
     function openChat(text='',direct=false){
       msg.hidden=true;
       if(text && !state('chatNotice')){
-        if(!confirm('Gửi câu và bản dịch nếu có (kể cả khi đang ẩn) tới ChatGPT của OpenAI? Liên kết có thể lưu trong lịch sử. Tiện ích WXW 3.3 điền câu hỏi và bấm Gửi khi nội dung khớp. Nếu còn bản nháp, bạn có thể bấm Gửi. Bạn có thể đặt lại trong Cách học & quyền riêng tư.'))return;
+        if(!confirm('Gửi câu và bản dịch nếu có (kể cả khi đang ẩn) tới ChatGPT của OpenAI? Liên kết có thể lưu trong lịch sử. Tiện ích WXW 3.3.1 điền câu hỏi và bấm Gửi khi nội dung khớp. Nếu còn bản nháp, bạn có thể bấm Gửi. Bạn có thể đặt lại trong Cách học & quyền riêng tư.'))return;
         state('chatNotice',true);
+      }
+      const rootData=document.documentElement.dataset;
+      if(text&&!direct&&(chat.dataset.wxwConnected||rootData.wxwWebKeys)&&rootData.wxwRubric!=='95'){
+        if(!confirm('WXW đang chạy bản cũ. Để tự gửi với ngưỡng 9,5, hãy tải lại tiện ích WXW trong edge://extensions hoặc chrome://extensions rồi nhấn F5 ở bài học. Mở câu hỏi 9,5 trong ChatGPT để tự bấm Gửi ngay bây giờ?'))return;
+        direct=true;
       }
       if(!direct&&!chat.dispatchEvent(new CustomEvent('wxw-open-chat',{detail:text,cancelable:true})))return;
       if(!text&&popup&&!popup.closed){try{popup.close()}catch{}popup=null;return}
@@ -80,7 +131,7 @@
     window.addEventListener('keydown',keys,true);
     function exit(){
       saveIfNeeded();sync.flush();
-      dead=true;playID++;player.pause();player.removeAttribute('src');player.load();
+      unpin();dead=true;playID++;player.pause();player.removeAttribute('src');player.load();
       window.removeEventListener('keydown',keys,true);window.removeEventListener('scroll',scroll);
       window.removeEventListener('pagehide',onHide);document.removeEventListener('visibilitychange',onHide);
       document.removeEventListener('wxw-study-update',update);clearTimeout(timer);
@@ -90,8 +141,8 @@
     tools.append(title);
     if(download)tools.append(button('↓ Tải HTML',download));
     if(meta.chat){
-      chat=button('ChatGPT',()=>openChat(),'primary');chat.id='wxw-chat-open';chat.dataset.wxwChat='1';chat.append(make('kbd','Alt + 1'));
-      chat.title='Alt + 1 để mở hoặc ẩn ChatGPT. Khi đang ở ChatGPT, phím tắt cần tiện ích WXW Korean Learning 2.2.';
+      chat=button('ChatGPT',()=>openChat(),'primary');chat.id='wxw-chat-open';chat.dataset.wxwChat='1';chat.dataset.wxwPrompt='95';chat.append(make('kbd','Alt + 1'));
+      chat.title='Alt + 1 để hiện hoặc ẩn ChatGPT. Ngưỡng sửa 9,5/10.';
       chat.addEventListener('wxw-chat-unavailable',e=>{
         if(!dead&&typeof e.detail==='string'&&navigator.userActivation.isActive)openChat(e.detail,true);
       });
@@ -106,6 +157,7 @@
     stop.disabled=true;
     control.append(stop,button('Nghe lại',()=>{if(playing>=0)play(playing);else hint('Chọn câu có nút Nghe trước.')}),'Tốc độ ',speed);
     head.append(tools,filters,control,msg,pager);root.replaceChildren(head,list,player);
+    const unpin=pinLessonBar(head);
     function resume(){player.playbackRate=+speed.value;player.play().catch(()=>{if(!dead)hint('Chưa phát được âm thanh của câu này.')})}
     async function play(i){
       const ticket=++playID;
@@ -151,7 +203,7 @@
           mark(i);get('line-'+active)?.classList.remove('asked');active=i;a.classList.add('asked');
           openChat(question(rows[i]));
         },'ask');
-        ask.title='Liệt kê từ vựng. Chỉ sửa lỗi làm lệch hẳn ý. Kèm bản dịch nếu có, kể cả khi đang ẩn.';side.append(ask);
+        ask.title='Chỉ sửa khi dưới 9,5/10 và sai lệch hẳn ý. Các trường hợp khác chỉ liệt kê từ vựng. Kèm bản dịch nếu có, kể cả khi đang ẩn.';side.append(ask);
       }
       a.append(count,body,side);return a;
     }
