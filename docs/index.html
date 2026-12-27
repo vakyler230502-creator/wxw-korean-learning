@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com; connect-src 'self' https://vakyler230502-creator.github.io/wxw-korean-learning/ https://www.gstatic.com/firebasejs/ https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com; frame-src https://wxw-study-230502.firebaseapp.com; object-src 'none'; base-uri 'none'; media-src 'self' data:; img-src 'self' data:; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com; connect-src 'self' https://vakyler230502-creator.github.io/wxw-korean-learning/ https://www.gstatic.com/firebasejs/ https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://wxw-study-230502.firebaseapp.com; object-src 'none'; base-uri 'none'; media-src 'self' data:; img-src 'self' data:; form-action 'none'">
 <meta name="theme-color" content="#151226">
-<meta name="description" content="Học tiếng Hàn qua câu song ngữ Hàn – Việt. Nghe từng câu, ẩn bản dịch, lưu vị trí học và tải bài để đọc ngoại tuyến.">
+<meta name="description" content="Học tiếng Hàn qua câu song ngữ Hàn – Việt. Đọc, nghe và ôn câu trực tiếp trên web.">
 <title>WXW Shaco · Thư viện bài học</title>
-<link rel="icon" type="image/png" href="icon128.png"><link rel="preload" as="image" href="shaco.jpg"><link rel="stylesheet" href="home.css?v=379">
+<link rel="icon" type="image/png" href="icon128.png"><link rel="preload" as="image" href="shaco.jpg"><link rel="stylesheet" href="home.css?v=382">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon192.png">
 
-<script defer src="reader.js?v=379"></script><script defer src="sync.js?v=379"></script><script defer src="connect.js?v=379"></script><script defer src="web.js?v=379"></script></head>
+<script defer src="reader.js?v=382"></script><script defer src="sync.js?v=382"></script><script defer src="connect.js?v=382"></script><script defer src="web.js?v=382"></script></head>
 <body>
 <svg class="defs" aria-hidden="true"><defs><linearGradient id="metal" x2=".75" y2="1"><stop stop-color="#f6e4ff"/><stop offset="1" stop-color="#aa74ff"/></linearGradient></defs></svg>
 <div id="library">
@@ -28,7 +28,7 @@
 <label id="merge-line" hidden><input type="checkbox" id="pair-merge"> Gộp dấu sao trên máy và giữ vị trí học mới hơn</label>
 <p id="pair-status" role="status"></p><div class="pair-actions">
 <button id="pair-login" class="primary">Đăng nhập hoặc tạo tài khoản</button>
-<button id="pair-allow" class="primary" hidden>Cho phép đồng bộ</button>
+<button id="pair-allow" class="primary" hidden>Cho phép kết nối</button>
 <button id="pair-back" class="primary" hidden>Trở về bài học</button>
 <button id="pair-stop">Hủy</button></div></section>
 <section class="hero">
@@ -64,9 +64,9 @@
 <button id="refresh" type="button">Cập nhật</button><button id="privacy" type="button">Cách học &amp; quyền riêng tư</button></div></footer>
 </main></div><dialog id="about" class="sheet" aria-label="Cách học và quyền riêng tư"><h2>Học cùng WXW</h2><p>Chọn bài để đọc, bấm trái tim để lưu bài, bấm ngôi sao để lưu câu và bấm Ẩn để tự kiểm tra bản dịch. Nút Nghe xuất hiện ở câu có bản ghi. Học trực tiếp trên trang bằng trình duyệt.</p>
 <p>Nhấn biểu tượng WXW để mở trang này. Giao diện và nội dung học được cập nhật trực tuyến. Chọn <b>Bài trên máy</b> để dùng tệp đã nhập. Bạn chỉ cần cập nhật gói tiện ích khi tính năng trình duyệt thay đổi. <a href="https://github.com/vakyler230502-creator/wxw-korean-learning#readme" target="_blank" rel="noreferrer">Hướng dẫn cài đặt</a></p>
-<p>Khi học với tư cách khách, tiến độ và câu đã lưu nằm trong trình duyệt này. Bạn có thể tạo tài khoản WXW bằng tên đăng nhập và mật khẩu, hoặc dùng Google. Hai cách này tạo hồ sơ riêng. Nếu đã học bằng Google, hãy chọn lại đúng tài khoản Google để tiếp tục. Với tài khoản WXW, tên đăng nhập được chuyển thành mã nội bộ dạng địa chỉ không nhận thư. Không có email để đặt lại mật khẩu. Khi bạn đăng nhập, WXW dùng Firebase Authentication và Cloud Firestore để đồng bộ số câu đang học, thời gian cập nhật và dấu sao theo tài khoản. Tốc độ nghe và xác nhận trước khi gửi vẫn ở từng máy. Chỉ đăng nhập trên thiết bị tin cậy. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Quyền riêng tư của Google</a>.</p>
-<p>Firebase Hosting và GitHub phục vụ trang và dữ liệu bài học. Để đồng bộ bài tải về hoặc tiện ích, bấm “Đăng nhập &amp; đồng bộ” trong bài rồi xác nhận trên tab WXW. Chỉ cho phép tệp bạn tin cậy. Giữ tab này mở khi học. Khi ngắt kết nối, tiến độ trên máy được lưu riêng. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Quyền riêng tư của GitHub</a>.</p>
-<p>Đổi format ở đầu bài trước khi bấm “Hỏi ChatGPT”. Bảy mẫu 01–07 luôn cố định. Chọn 08 · Tùy chỉnh hoặc bấm ✎ để tạo mẫu cá nhân. Bạn có thể sửa hoặc xóa mẫu của mình. Tiện ích có thể hỏi xác nhận lần đầu dùng một lệnh cá nhân trong tab hiện tại. Bản dịch đang ẩn vẫn được gửi kèm nếu có.</p><p>Khi đăng nhập, WXW lưu tên, lệnh và format đang chọn trong tài khoản của bạn. Để kết nối từ tệp HTML hoặc thư viện trên máy, chọn “Đăng nhập & đồng bộ” trong ô format, xác nhận trên trang WXW rồi giữ tab kết nối mở. Chỉ cho phép các tệp tin cậy vì chúng có thể đọc và sửa các mẫu cá nhân trong phiên này. Khi hỏi, ChatGPT nhận lệnh của mẫu đã chọn cùng nội dung mục đang học. Không nhập mật khẩu hay thông tin riêng tư vào lệnh.</p><p>Trong format 01, dòng đầu cho biết từ, mẫu hoặc câu thường dùng trong văn nói, văn viết, cả hai hay văn cổ. Nếu chưa đủ ngữ cảnh, ChatGPT sẽ ghi rõ. WXW nhận diện từ vựng, mẫu ngữ pháp và câu hoàn chỉnh. Với từ, bạn sẽ thấy nghĩa, từ loại, cách dùng và một ví dụ có bản dịch. Với mẫu ngữ pháp, bạn sẽ thấy cách chia và ví dụ theo ngữ cảnh. Câu tiếng Hàn dưới 9,5/10 được sửa cho tự nhiên. Từ 9,5/10 trở lên, câu được giữ nguyên. Bản dịch tiếng Việt chỉ sửa khi sai nghĩa, kể cả khi câu tiếng Hàn đã đạt ngưỡng. Đảo trật tự hay diễn đạt hơi gượng vẫn được giữ nếu đúng nghĩa. Với câu đúng, sau dòng cách dùng chỉ có danh sách từ vựng.</p>
+<p>Khi học với tư cách khách, tiến độ và câu đã lưu nằm trong trình duyệt này. Bạn có thể tạo tài khoản WXW bằng tên đăng nhập và mật khẩu, hoặc dùng Google. Hai cách này tạo hồ sơ riêng. Nếu đã học bằng Google, hãy chọn lại đúng tài khoản Google để tiếp tục. Với tài khoản WXW, tên đăng nhập được chuyển thành mã nội bộ dạng địa chỉ không nhận thư. Không có email để đặt lại mật khẩu. Khi bạn đăng nhập, WXW chỉ dùng Firebase Authentication để xác nhận tài khoản. Tiến độ, dấu sao và format không được gửi lên máy chủ. Tốc độ nghe và xác nhận trước khi gửi vẫn ở từng máy. Chỉ đăng nhập trên thiết bị tin cậy. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Quyền riêng tư của Google</a>.</p>
+<p>Firebase Hosting và GitHub phục vụ trang và dữ liệu bài học. Bài học trên web chỉ hoạt động trực tiếp trong trình duyệt. Tiến độ, câu đã lưu và format được lưu cục bộ trên thiết bị. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Quyền riêng tư của GitHub</a>.</p>
+<p>Đổi format ở đầu bài trước khi bấm “Hỏi ChatGPT”. Bảy mẫu 01–07 luôn cố định. Chọn 08 · Tùy chỉnh hoặc bấm ✎ để tạo mẫu cá nhân. Bạn có thể sửa hoặc xóa mẫu của mình. Tiện ích có thể hỏi xác nhận lần đầu dùng một lệnh cá nhân trong tab hiện tại. Bản dịch đang ẩn vẫn được gửi kèm nếu có.</p><p>Khi đăng nhập, WXW chỉ xác nhận danh tính tài khoản. Tệp HTML, tiện ích và trang web không đồng bộ tiến độ, câu đã lưu hoặc format qua máy chủ. Các thay đổi học tập được giữ riêng trên từng thiết bị. Khi hỏi, ChatGPT nhận lệnh của mẫu đã chọn cùng nội dung mục đang học. Không nhập mật khẩu hay thông tin riêng tư vào lệnh.</p><p>Trong format 01, dòng đầu cho biết từ, mẫu hoặc câu thường dùng trong văn nói, văn viết, cả hai hay văn cổ. Nếu chưa đủ ngữ cảnh, ChatGPT sẽ ghi rõ. WXW nhận diện từ vựng, mẫu ngữ pháp và câu hoàn chỉnh. Với từ, bạn sẽ thấy nghĩa, từ loại, cách dùng và một ví dụ có bản dịch. Với mẫu ngữ pháp, bạn sẽ thấy cách chia và ví dụ theo ngữ cảnh. Câu tiếng Hàn dưới 9,5/10 được sửa cho tự nhiên. Từ 9,5/10 trở lên, câu được giữ nguyên. Bản dịch tiếng Việt chỉ sửa khi sai nghĩa, kể cả khi câu tiếng Hàn đã đạt ngưỡng. Đảo trật tự hay diễn đạt hơi gượng vẫn được giữ nếu đúng nghĩa. Với câu đúng, sau dòng cách dùng chỉ có danh sách từ vựng.</p>
 <p>Bấm Hỏi ChatGPT sẽ chuyển câu, kèm bản dịch nếu có kể cả khi đang ẩn, tới OpenAI qua liên kết có thể lưu trong lịch sử. Mẫu câu hỏi trên trang được cập nhật từ GitHub Pages. Bấm ✎ để xem lệnh của mẫu đang chọn. Tiện ích WXW điền câu hỏi vào cửa sổ ChatGPT do WXW mở và bấm Gửi một lần khi nội dung khớp. Nếu chưa gửi, bạn có thể bấm Gửi. Hãy tránh gửi thông tin riêng. <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">Quyền riêng tư của OpenAI</a>.</p>
 <p>Ctrl + Space bật hoặc tắt ChatGPT từ bài học. Nếu muốn dùng phím này cả khi đang ở cửa sổ ChatGPT, hãy dùng <a href="https://github.com/vakyler230502-creator/wxw-korean-learning/releases/latest/download/WXW-Shaco.zip">tiện ích WXW Shaco cho Edge và Chrome</a>. Sau khi cập nhật tiện ích, tải lại bài học và mở ChatGPT từ bài.</p>
 <button class="primary" id="ok">Đã hiểu</button></dialog>
@@ -88,11 +88,11 @@
  <div class="card-bottom"><a class="learn"><span>Học ngay</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><button class="listen-button"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1.5a7 7 0 0 1 0 9m3-12a11 11 0 0 1 0 15"/></svg> <span>Nghe thử</span></button><a class="download"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Tải HTML</a></div>
 </article></template><main id="reader" hidden></main>
 <dialog class="sheet" id="profile" aria-labelledby="profile-title">
-<div class="profile-title"><h2 id="profile-title">Học trên nhiều thiết bị</h2><button id="dismiss" type="button" aria-label="Đóng">×</button></div>
+<div class="profile-title"><h2 id="profile-title">Tài khoản WXW</h2><button id="dismiss" type="button" aria-label="Đóng">×</button></div>
 <p id="identity" hidden></p>
 <p id="sync-message" role="status"></p>
 <section id="guest-panel">
-<p id="login-intro">Đăng nhập để tiếp tục học trên mọi thiết bị.</p>
+<p id="login-intro">Đăng nhập để xác nhận tài khoản WXW trên thiết bị này.</p>
 <form id="credentials" method="post" novalidate>
   <label for="username">Tên đăng nhập</label>
   <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" autocorrect="off" required maxlength="24" aria-describedby="name-hint">
@@ -112,10 +112,10 @@
 <button id="google" type="button" disabled>
 <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.09-1.92 3.27-4.75 3.27-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76A6.58 6.58 0 0 1 12 18.64c-2.87 0-5.31-1.94-6.18-4.56H2.13v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.82 14.08a6.62 6.62 0 0 1 0-4.16V7.08H2.13a11 11 0 0 0 0 9.84Z"/><path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.55 10.55 0 0 0 12 1a11 11 0 0 0-9.87 6.08l3.69 2.84C6.69 7.3 9.13 5.36 12 5.36Z"/></svg><span id="google-label">Đăng nhập bằng Google</span></button>
 <button id="other-mode" type="button">Chưa có tài khoản? Tạo tài khoản</button>
-<p class="fine" id="login-note">Đã học bằng Google? Chọn lại Google để giữ tiến độ cũ.</p>
+<p class="fine" id="login-note">Tiến độ và format chỉ lưu trên thiết bị này.</p>
 </section>
 <section id="user-panel" hidden>
-<p>Format, tiến độ và dấu sao được lưu riêng theo tài khoản trên bản web. Mở cùng đường dẫn trên thiết bị khác rồi đăng nhập bằng tài khoản này.</p>
+<p>Tài khoản chỉ dùng để đăng nhập. Tiến độ, câu đã lưu và format được giữ trên thiết bị này.</p>
 <button id="merge" type="button" hidden>Nhập tiến độ và dấu sao của khách trên máy này</button>
 <details id="change" hidden>
 <summary>Đổi mật khẩu</summary>
@@ -137,4 +137,6 @@
 <button id="retry-sync" hidden type="button">Thử lại</button>
 </dialog>
 </body></html>
+
+
 

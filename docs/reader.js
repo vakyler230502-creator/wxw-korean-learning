@@ -181,7 +181,7 @@ const formats=(()=>{
     if(mountPoint){
       const {picker}=mountPoint;
       const opts=rows().map(v=>new Option(title(v),v.id));
-      opts.push(new Option(rows().length===7?'08 · Tùy chỉnh…':'＋ Thêm format…','add'),new Option('Quản lý format…','edit'),new Option(cloud?'Tài khoản & đồng bộ…':'Đăng nhập & đồng bộ…','connect'));
+      opts.push(new Option(rows().length===7?'08 · Tùy chỉnh…':'＋ Thêm format…','add'),new Option('Quản lý format…','edit'),new Option('Tài khoản…','connect'));
       picker.replaceChildren(...opts);picker.value=data.selected;
       picker.title='Format '+title(selected())+' · '+localStatus();
       mountPoint.box.dataset.active=data.selected;
@@ -301,7 +301,7 @@ const formats=(()=>{
       dialog.close();mountPoint?.picker.focus({preventScroll:true});
     }
     if(!isNew&&!locked)actions.append(btn('Xóa',()=>{
-      if(confirm('Xóa format “'+record.name+'”?'+(cloud?' Thay đổi áp dụng trên các thiết bị đã đồng bộ.':'')))commit({type:'remove',id});
+      if(confirm('Xóa format “'+record.name+'”?'+''))commit({type:'remove',id});
     },'wxwf-danger'));
     const save=btn(locked?'Dùng '+id:'Lưu và dùng',()=>{
       if(locked){commit({type:'select',id});return}
@@ -311,7 +311,7 @@ const formats=(()=>{
       commit({type:'put',id:isNew?uid():id,value:{name:n,text:t,created:record?.created??Date.now()}});
     },'wxwf-save');
     actions.append(save);
-    foot.append(status,btn(cloud?'Tài khoản':'Đăng nhập & đồng bộ',()=>{if(!changed()||confirm('Bỏ các thay đổi chưa lưu?')){dialog.close();showAccount()}}));
+    foot.append(status,btn('Tài khoản',()=>{if(!changed()||confirm('Bỏ các thay đổi chưa lưu?')){dialog.close();showAccount()}}));
     panel.append(header,nav,fields,hint,error,actions);
     const extras=el('div',null,'wxwf-extras');
     if(cloud){
