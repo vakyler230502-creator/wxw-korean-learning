@@ -49,9 +49,9 @@
     $('merge').disabled=true;
     $('retry-sync').hidden=!problem;
     status.classList.toggle('error',!!problem);
-    status.textContent=problem||(!user?(backend?'':'Đang kết nối dịch vụ đăng nhập…'):
+    status.textContent=problem||(!user?(backend?'':'Bấm nút đăng nhập để kết nối dịch vụ.'):
       'Đã đăng nhập. Tiến độ, câu đã lưu và format chỉ lưu trên thiết bị này.');
-    const disabled=authBusy||!backend||!settled||!navigator.onLine;
+    const disabled=authBusy||!settled||!navigator.onLine;
     login.disabled=disabled;
     $('sign-in').disabled=disabled;
     $('save-password').disabled=disabled;
@@ -95,7 +95,7 @@
   }
   function init(){
     if(backend)return;
-    if(!loading)loading=import('./backend.js?v=384').then(m=>m.connect(accountChanged)).then(b=>{
+    if(!loading)loading=import('./backend.js?v=385').then(m=>m.connect(accountChanged)).then(b=>{
       backend=b;backend.observe();
     }).catch(e=>{loading=null;failure(e)});
     return loading;
@@ -115,7 +115,7 @@
   }
   function open(e){
     creating=e?.currentTarget?.id==='signup';
-    clearFields();draw();profile.showModal();init();
+    clearFields();draw();profile.showModal();
   }
   $('signup').onclick=open;
   profile.addEventListener('close',clearFields);
@@ -171,6 +171,8 @@
     const register=creating;
     authBusy=true;problem='';draw();
     try{
+      if(!backend)await init();
+      if(!backend)return;
       if(register)await backend.register(name,password.value);
       else await backend.signIn(name,password.value);
     }catch(e){
@@ -218,10 +220,10 @@
   }
   $('merge').onclick=()=>{};
   login.onclick=async()=>{
-    if(!backend||authBusy||user)return;
+    if(authBusy||user)return;
     authBusy=true;problem='';clearFields();draw();
-    status.textContent='Chọn tài khoản trong cửa sổ Google…';
-    try{await backend.login()}catch(e){failure(e)}
+    status.textContent='Kết nối dịch vụ đăng nhập…';
+    try{if(!backend)await init();if(backend){status.textContent='Chọn tài khoản trong cửa sổ Google…';await backend.login()}}catch(e){failure(e)}
     finally{authBusy=false;draw()}
   };
   $('dismiss').onclick=()=>profile.close();
@@ -242,7 +244,7 @@
     async start(list){
       lessons=list;draw();
       if(state('web-signed-in')){init();await Promise.race([ready,new Promise(res=>setTimeout(res,2500))]);}
-      else finish();
+      else {finish();draw();}
     }
   };
   draw();
