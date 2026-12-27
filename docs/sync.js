@@ -3,12 +3,11 @@
   const {state}=window.WXW;
   const $=id=>document.getElementById(id);
   const profile=$('profile'), login=$('google'), status=$('sync-message');
-  let backend,loading,user=null,unsubscribe,version=0,lessons=[],connected=false,pending=false,problem='',settled=false;
+  let backend,loading,user=null,problem='',settled=false,lessons=[];
   let stateTag='',creating=false,authBusy=false;
   const credentials=$('credentials'), passwordChange=$('password-change');
   const username=$('username'), password=$('password'), confirmPassword=$('confirm-password');
   const feedback=$('auth-feedback'), changeFeedback=$('change-feedback');
-  const records=new Map();
   let timer,resolveReady;
   const ready=new Promise(r=>resolveReady=r);
   const finish=()=>{settled=true;resolveReady()};
@@ -28,8 +27,6 @@
     document.dispatchEvent(new CustomEvent('wxw-study-update',{detail}));
   }
   const fm=window.WXW.formats;
-  let stopFormats,formatReady=false,formatBusy=false,formatOnline=false;
-  function storeFormat(change){ return false; }
   function draw(){
     const label=problem?'Thử lại':!user?'Đăng nhập':'Đã đăng nhập';
     const tag=problem?'error':!user?'':'ok';
@@ -90,12 +87,12 @@
     if(user&&user.uid!==account?.uid)document.dispatchEvent(new Event('wxw-user-changing'));
     if(account||user)clearFields();
     user=account;state('web-signed-in',!!user);
-    records.clear();fm.attach(null,null,'');finish();draw();refresh({account:true,move:true});
+    fm.attach(null,null,'');finish();draw();refresh({account:true,move:true});
     if(user&&profile.open)profile.close();
   }
   function init(){
     if(backend)return;
-    if(!loading)loading=import('./backend.js?v=385').then(m=>m.connect(accountChanged)).then(b=>{
+    if(!loading)loading=import('./backend.js?v=386').then(m=>m.connect(accountChanged)).then(b=>{
       backend=b;backend.observe();
     }).catch(e=>{loading=null;failure(e)});
     return loading;
