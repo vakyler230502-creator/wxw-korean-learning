@@ -586,3 +586,8 @@ a.upload{background:#211c35;border-color:#554772;padding-inline:15px}
 /* Bài trên web chỉ đọc trực tiếp, không hiện nút tải HTML. */
 .card-bottom .download{display:none!important}
 #reader .pager .account{display:none!important}
+
+/* Bố cục desktop sử dụng toàn bộ chiều ngang cửa sổ. */
+:root{--page-pad:clamp(16px,2.6vw,48px)}
+.nav,.shell{width:100%;max-width:none;box-sizing:border-box;padding-inline:var(--page-pad)}
+#reader .readtools,#reader .filterbar,#reader .pager,#reader .listen-tools,#reader .reader-note,#reader .sentences{width:100%;max-width:none;box-sizing:border-box;padding-inline:var(--page-pad)}

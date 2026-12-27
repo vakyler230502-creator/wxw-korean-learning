@@ -92,7 +92,7 @@
   }
   function init(){
     if(backend)return;
-    if(!loading)loading=import('./backend.js?v=386').then(m=>m.connect(accountChanged)).then(b=>{
+    if(!loading)loading=import('./backend.js?v=387').then(m=>m.connect(accountChanged)).then(b=>{
       backend=b;backend.observe();
     }).catch(e=>{loading=null;failure(e)});
     return loading;
