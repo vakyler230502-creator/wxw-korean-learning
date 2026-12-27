@@ -216,6 +216,55 @@ const formats=(()=>{
     if(changed||JSON.stringify(next)!==JSON.stringify(data)){data=next;refresh()}
     else if(mountPoint){mountPoint.picker.title='Format '+title(selected())+' · '+localStatus();if(editor)editor.status.textContent=localStatus()}
   }
+  // Keep the form inside the visible viewport even while pinching or panning.
+  let editorBound=false;
+  function fitEditor(){
+    const vv=window.visualViewport;
+    if(!dialog)return;
+    const ratio=vv?.scale||1;
+    const width=(vv?.width||innerWidth)*ratio;
+    const height=(vv?.height||innerHeight)*ratio;
+    const x=(vv?.offsetLeft||0)+(vv?.width||innerWidth)/2;
+    const y=(vv?.offsetTop||0)+(vv?.height||innerHeight)/2;
+    Object.assign(dialog.style,{
+      margin:'0',inset:'auto',top:y+'px',left:x+'px',transformOrigin:'0 0',
+      transform:'scale('+(1/ratio)+') translate(-50%,-50%)',
+      width:Math.max(190,Math.min(376,width-26))+'px',
+      maxHeight:Math.max(96,Math.min(476,height-36))+'px',
+      borderRadius:'14px',overscrollBehavior:'contain',overflowY:'auto',overflowX:'hidden'
+    });
+    const body=dialog.firstElementChild;
+    if(body){
+      body.style.gap='9px';body.style.padding='14px 16px';
+      body.querySelector('h2').style.fontSize='17px';
+      body.querySelector('.wxwf-footer').style.paddingTop='7px';
+      const ta=body.querySelector('textarea');
+      ta.style.fontSize='14px';ta.style.lineHeight='1.35';
+      ta.rows=ta.readOnly?3:4;
+      for(const field of body.querySelectorAll('select,button,input,textarea')){
+        field.style.padding=field.classList.contains('wxwf-x')?'3px 7px':'6px 9px';
+      }
+      const hint=body.querySelector('.wxwf-note');hint.style.fontSize='12px';
+      if(ta.readOnly){
+        const label=ta.closest('label');
+        label.style.fontSize='12px';label.style.fontWeight='500';
+        const nameField=body.querySelector('input').closest('label');
+        nameField.hidden=true;nameField.style.display='none';
+      }
+    }
+    if(!editorBound){
+      editorBound=true;
+      let frame=0;
+      const refreshPosition=()=>{
+        if(dialog?.open&&!frame)frame=requestAnimationFrame(()=>{frame=0;if(dialog?.open)fitEditor()});
+      };
+      vv?.addEventListener('resize',refreshPosition,{passive:true});
+      vv?.addEventListener('scroll',refreshPosition,{passive:true});
+      window.addEventListener('resize',refreshPosition,{passive:true});
+    }
+  }
+
+
   function openEditor(id){
     if(!dialog){
       dialog=el('dialog',null,'wxwf-dialog');dialog.lang='vi';dialog.setAttribute('aria-labelledby','wxwf-title');
@@ -276,8 +325,10 @@ const formats=(()=>{
     }
     panel.append(extras,foot);
     dialog.replaceChildren(panel);
+    fitEditor();
     if(!dialog.open)dialog.showModal();
-    if(isNew)name.focus();else choose.focus();
+    dialog.scrollTop=0;
+    (isNew?name:choose).focus({preventScroll:true});
   }
   function mount(tools,chat,account){
     if(!tools||!chat||tools.querySelector('.wxwf'))return;

@@ -101,7 +101,7 @@ async function browse(){
    }});
  }catch(err){view=null;$('reader').hidden=true;$('library').hidden=false;notice('Chưa mở được bài. Hãy thử cập nhật hoặc tải bản HTML bên dưới.')}
 }
-const webBuild=370;
+const webBuild=371;
 async function refreshCopy(){
   const data=await window.WXW.loadCopy();
   if(!data || data.webBuild<=webBuild || document.hidden || location.search || location.hash ||

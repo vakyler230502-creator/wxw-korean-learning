@@ -23,7 +23,7 @@ Trang lấy giao diện, danh mục, âm thanh và mẫu câu hỏi từ GitHub 
 
 ## ChatGPT và quyền riêng tư
 
-Đổi format ở đầu bài trước khi bấm “Hỏi ChatGPT”. Bảy mẫu 01–07 luôn cố định. Chọn 08 · Tùy chỉnh hoặc bấm ✎ để tạo mẫu cá nhân. Bạn có thể sửa hoặc xóa mẫu của mình. Tiện ích có thể hỏi xác nhận lần đầu dùng một lệnh cá nhân trong tab hiện tại. Bản dịch đang ẩn vẫn được gửi kèm nếu có.
+Đổi format ở đầu bài trước khi bấm “Hỏi ChatGPT”. Bảng chỉnh format tự căn giữa khi phóng to bài học. Bảy mẫu 01–07 luôn cố định. Chọn 08 · Tùy chỉnh hoặc bấm ✎ để tạo mẫu cá nhân. Bạn có thể sửa hoặc xóa mẫu của mình. Tiện ích có thể hỏi xác nhận lần đầu dùng một lệnh cá nhân trong tab hiện tại. Bản dịch đang ẩn vẫn được gửi kèm nếu có.
 
 Khi đăng nhập Google, WXW lưu tên, lệnh và format đang chọn trong tài khoản của bạn. Để kết nối từ tệp HTML hoặc thư viện trên máy, chọn “Đăng nhập & đồng bộ” trong ô format, xác nhận trên trang WXW rồi giữ tab kết nối mở. Chỉ cho phép các tệp tin cậy vì chúng có thể đọc và sửa các mẫu cá nhân trong phiên này. Khi hỏi, ChatGPT nhận lệnh của mẫu đã chọn cùng nội dung mục đang học. Không nhập mật khẩu hay thông tin riêng tư vào lệnh.
 
