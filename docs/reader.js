@@ -492,7 +492,7 @@ const formats=(()=>{
       const sound=rows[i][2];
       let url;
       try{url=typeof sound==='function'?await sound():sound}
-      catch{if(ticket===playID&&!dead)hint('Chưa tải được âm thanh. Thử lại hoặc tải bài HTML để nghe.');return}
+      catch{if(ticket===playID&&!dead)hint('Chưa tải được âm thanh. Thử lại để nghe.');return}
       if(dead||ticket!==playID)return;
       if(typeof url!=='string'||!/^data:audio\/(wav|x-wav|mpeg|mp3|ogg|mp4|webm);base64,/.test(url))return hint('Âm thanh không hợp lệ.');
       player.src=url;stop.disabled=false;resume();
@@ -604,4 +604,5 @@ const formats=(()=>{
   }
   window.WXW={formats,read,fold,state,make,button,loadCopy};
 })();
+
 

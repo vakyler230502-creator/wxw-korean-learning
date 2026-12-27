@@ -2,18 +2,13 @@
 (() => {
 const {make,button,read,fold,state}=window.WXW;
 const $=id=>document.getElementById(id);
-const releases='https://github.com/vakyler230502-creator/wxw-korean-learning/releases/download/';
 const study=window.study;
 const seen=i=>study.position(i.id);
 const texts=new Map();
 let lessons=[],filter='all',seq=0,view=null,lastY=0;
 function path(i){return (i.demo?'sample/':'data/')+i.id}
 function route(i){return '#bai/'+i.id}
-function href(i){return i.demo?path(i)+'.html':releases+i.tag+'/wxw-'+i.id+'.html'}
 function link(title,url,cls){const a=make('a',title,cls);a.href=url;return a}
-function save(item){
-  const a=link('Tải HTML',href(item));a.download=item.id+'.html';document.body.append(a);a.click();a.remove();
-}
 function notice(t=''){$('status').textContent=t;$('status').hidden=!t}
 const glyphs=Array.from('가나다라마바사아자차카타파하');
 const fmt=n=>n.toLocaleString('vi');
@@ -69,8 +64,7 @@ function tile(item,number){
  const title=sel('.lesson-title'),learn=sel('.learn'),download=sel('.download');
  title.textContent=item.title;
  title.href=learn.href=route(item);
- download.href=href(item);download.download=item.id+'.html';
- download.setAttribute('aria-label','Tải HTML · '+item.title);
+ download.hidden=true;download.removeAttribute('href');download.tabIndex=-1;
  sel('.figures b').textContent=fmt(item.count)+' câu';
  sel('.figures span:last-child b').textContent=fmt(item.audio)+' bản ghi';
  const like=sel('.like');
@@ -249,11 +243,11 @@ async function browse(){
    const active={id};view=active;
    notice();$('library').hidden=true;window.scrollTo(0,0);
    document.title=item.title+' · WXW';
-   read(item,rows,{scope:'web/',download:()=>save(item),leave:()=>{
+   read(item,rows,{scope:'web/',leave:()=>{
      view=null;$('library').hidden=false;document.title='WXW Shaco · Thư viện bài học';
      if(!active.closing){history.replaceState(null,'',location.pathname+location.search);render();window.scrollTo(0,lastY);refreshCopy()}
    }});
- }catch(err){view=null;$('reader').hidden=true;$('library').hidden=false;notice('Chưa mở được bài. Hãy thử cập nhật hoặc tải bản HTML bên dưới.')}
+ }catch(err){view=null;$('reader').hidden=true;$('library').hidden=false;notice('Chưa mở được bài. Hãy thử cập nhật rồi mở lại.')}
 }
 const webBuild=377;
 async function refreshCopy(){
