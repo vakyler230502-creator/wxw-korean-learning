@@ -147,3 +147,12 @@ body{background:#f5f8f7}
 .shelf-title h2{margin-right:auto}
 #wxw-local{font-size:14px;padding:8px 14px}
 .shelf-title [hidden]{display:none}
+
+/* Keep the full name legible next to the account buttons on small screens. */
+@media(max-width:740px){
+  .bar .wrap strong span{display:inline;font-size:14px}
+}
+@media(max-width:410px){
+  .bar .wrap strong{font-size:15px;line-height:1.05;letter-spacing:-.35px}
+  .bar .wrap strong span{display:block;font-size:12px;line-height:1.15;letter-spacing:0;color:#16635e}
+}
