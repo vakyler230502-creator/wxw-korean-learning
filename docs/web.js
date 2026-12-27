@@ -10,6 +10,40 @@ function path(i){return (i.demo?'sample/':'data/')+i.id}
 function route(i){return '#bai/'+i.id}
 function link(title,url,cls){const a=make('a',title,cls);a.href=url;return a}
 function notice(t=''){$('status').textContent=t;$('status').hidden=!t}
+// Keep the document in fullscreen when switching between the shelf and a lesson.
+const screenToggle=(()=>{
+ const page=document.documentElement;
+ const enter=page.requestFullscreen||page.webkitRequestFullscreen;
+ const exit=document.exitFullscreen||document.webkitExitFullscreen;
+ if(!(document.fullscreenEnabled??document.webkitFullscreenEnabled)||!enter||!exit)return null;
+ const control=button('',toggle);
+ control.id='screen-toggle';
+ control.innerHTML='<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg>';
+ const active=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ let busy=false;
+ function update(){
+   const full=active();
+   control.title=full?'Thoát toàn màn hình':'Toàn màn hình';
+   control.setAttribute('aria-label',control.title);
+   control.classList.toggle('expanded',full);
+ }
+ async function toggle(){
+   if(busy)return;
+   busy=true;
+   try{
+     if(active())await exit.call(document);
+     else await enter.call(page);
+   }catch{
+     const msg=make('div','Trình duyệt chưa cho phép đổi chế độ toàn màn hình.','screen-note');
+     msg.setAttribute('role','status');document.body.append(msg);
+     setTimeout(()=>msg.remove(),3200);
+   }finally{busy=false;update()}
+ }
+ document.addEventListener('fullscreenchange',update);
+ document.addEventListener('webkitfullscreenchange',update);
+ update();$('share').after(control);
+ return control;
+})();
 const glyphs=Array.from('가나다라마바사아자차카타파하');
 const fmt=n=>n.toLocaleString('vi');
 let preview=null,jump=null,savedVersion=0;
@@ -244,12 +278,14 @@ async function browse(){
    notice();$('library').hidden=true;window.scrollTo(0,0);
    document.title=item.title+' · WXW';
    read(item,rows,{scope:'web/',leave:()=>{
+     if(screenToggle)$('share').after(screenToggle);
      view=null;$('library').hidden=false;document.title='WXW Shaco · Thư viện bài học';
      if(!active.closing){history.replaceState(null,'',location.pathname+location.search);render();window.scrollTo(0,lastY);refreshCopy()}
    }});
+   if(screenToggle)$('wxw-lesson-tools').append(screenToggle);
  }catch(err){view=null;$('reader').hidden=true;$('library').hidden=false;notice('Chưa mở được bài. Hãy thử cập nhật rồi mở lại.')}
 }
-const webBuild=377;
+const webBuild=388;
 async function refreshCopy(){
   const data=await window.WXW.loadCopy();
   if(!data || data.webBuild<=webBuild || document.hidden || location.search || location.hash ||
