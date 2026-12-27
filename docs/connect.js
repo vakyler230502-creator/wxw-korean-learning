@@ -47,7 +47,7 @@
     $('merge-line').hidden=approved||!preview.length;
     stop.textContent=approved?'Ngắt kết nối':'Hủy';
     status.textContent=!ready?'Đang chờ kết nối…':!allowed.length&&!shareFormats?'Không tìm thấy bài khớp trong thư viện này.':
-      !info.signed?'Đăng nhập Google để tiếp tục.':info.status==='error'?'Lỗi đồng bộ. Kiểm tra tài khoản.':
+      !info.signed?'Đăng nhập WXW hoặc Google để tiếp tục.':info.status==='error'?'Lỗi đồng bộ. Kiểm tra tài khoản.':
       info.status==='busy'?'Đang lưu…':info.status!=='ok'?'Đang chờ mạng…':approved?'Đã đồng bộ':'Đã đăng nhập. Xác nhận để kết nối.';
     if(approved){document.title='Đồng bộ · '+(mode==='file'?'HTML':'Tiện ích')+' · WXW';report()}
   }

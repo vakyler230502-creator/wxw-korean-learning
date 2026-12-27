@@ -175,13 +175,13 @@ const formats=(()=>{
   let data=local(),cloud=null,status='',mountPoint,dialog,editor,showAccount,scope=0,memory=false;
   const rows=()=>core.list(data),selected=()=>rows().find(v=>v.id===data.selected)||rows()[0];
   const title=v=>(v.number||v.id)+' · '+v.name;
-  const localStatus=()=>memory?'Chỉ lưu tạm trong tab này':cloud?status==='ok'?'Đã đồng bộ Google':status==='busy'?'Đang lưu…':status==='error'?'Chưa đồng bộ · Kiểm tra kết nối':'Đang kết nối…':'Lưu trên máy';
+  const localStatus=()=>memory?'Chỉ lưu tạm trong tab này':cloud?status==='ok'?'Đã đồng bộ':status==='busy'?'Đang lưu…':status==='error'?'Chưa đồng bộ · Kiểm tra kết nối':'Đang kết nối…':'Lưu trên máy';
   const uid=()=>'f'+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
   function draw(){
     if(mountPoint){
       const {picker}=mountPoint;
       const opts=rows().map(v=>new Option(title(v),v.id));
-      opts.push(new Option(rows().length===7?'08 · Tùy chỉnh…':'＋ Thêm format…','add'),new Option('Quản lý format…','edit'),new Option(cloud?'Đồng bộ Google…':'Đăng nhập & đồng bộ…','connect'));
+      opts.push(new Option(rows().length===7?'08 · Tùy chỉnh…':'＋ Thêm format…','add'),new Option('Quản lý format…','edit'),new Option(cloud?'Tài khoản & đồng bộ…':'Đăng nhập & đồng bộ…','connect'));
       picker.replaceChildren(...opts);picker.value=data.selected;
       picker.title='Format '+title(selected())+' · '+localStatus();
       mountPoint.box.dataset.active=data.selected;
@@ -311,7 +311,7 @@ const formats=(()=>{
       commit({type:'put',id:isNew?uid():id,value:{name:n,text:t,created:record?.created??Date.now()}});
     },'wxwf-save');
     actions.append(save);
-    foot.append(status,btn(cloud?'Tài khoản':'Đồng bộ Google',()=>{if(!changed()||confirm('Bỏ các thay đổi chưa lưu?')){dialog.close();showAccount()}}));
+    foot.append(status,btn(cloud?'Tài khoản':'Đăng nhập & đồng bộ',()=>{if(!changed()||confirm('Bỏ các thay đổi chưa lưu?')){dialog.close();showAccount()}}));
     panel.append(header,nav,fields,hint,error,actions);
     const extras=el('div',null,'wxwf-extras');
     if(cloud){

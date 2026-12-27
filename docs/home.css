@@ -549,3 +549,36 @@ a.upload{background:#211c35;border-color:#554772;padding-inline:15px}
 #account-name{max-width:74px}
 #saved .saved-line strong{word-break:keep-all;overflow-wrap:anywhere}
 #reader .words small{overflow-wrap:anywhere}
+
+/* WXW credentials and Google sign-in */
+#profile{width:min(430px,94vw);overflow-y:auto}
+#profile .profile-title{flex-wrap:nowrap;margin:0 0 10px}
+#profile #dismiss{flex:none}
+#profile #login-intro{margin:0 0 12px}
+#profile form label{font-size:14px;margin-top:12px}
+#profile form input{margin-top:5px;height:43px;font-size:16px}
+#profile input::placeholder{color:#aba1c5;font-size:14px}
+#profile form .fine{font-size:12.5px;color:#bfb6d4;margin:6px 0 0;line-height:1.45}
+#profile .secret{position:relative}
+#password{padding-right:68px}
+#profile #peek{position:absolute;right:3px;top:3px;padding:0 10px;min-height:37px;font-size:13px;background:transparent;border:0;color:#d9bcff}
+#profile .submit-account{margin-top:16px;width:100%;min-height:44px;border-color:#d9baff;color:#201133;background:#d3acff;font-weight:700}
+#profile .submit-account:enabled:hover{background:#e2caff}
+#profile .alternative{display:flex;align-items:center;gap:12px;margin:11px 0;color:#bdb4d7;font-size:13px}
+#profile .alternative:before,#profile .alternative:after{content:"";height:1px;flex:1;background:#4a3e64}
+#profile #google{border-radius:10px;border-color:white;background:#fff;color:#232333;min-height:44px}
+#profile #google:enabled:hover{background:#f2edff}
+#profile #other-mode{margin-top:6px}
+#profile #login-note{text-align:center;color:#bfb6d4;margin-top:4px}
+#profile .auth-feedback{margin:12px 0 0;color:#ffbac9;line-height:1.45;font-size:14px}
+#profile .auth-feedback:empty{display:none}
+#profile #change{margin-block:8px;border-block:1px solid #504363;padding:12px 0}
+#profile #change summary{cursor:pointer;color:#ddbdff;font-weight:600}
+#profile #changed{color:#a5f1dc}
+@media(max-height:705px),(max-width:480px){
+ #profile{padding:17px;max-height:96dvh}
+ #profile form label{margin-top:9px}
+ #profile #login-intro{margin-bottom:7px}
+ #profile .alternative{margin:8px 0}
+ #profile .submit-account{margin-top:12px}
+}
