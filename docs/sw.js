@@ -1,4 +1,4 @@
-const version='wxw-library-v31';
+const version='wxw-library-v33';
 const scope=self.registration.scope;
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
@@ -10,7 +10,7 @@ self.addEventListener('fetch',e=>{
   const shared=scope==='https://wxwshaco.web.app/' && url.href.startsWith(published) && /^(?:library\.json|prompts\.json|data\/[a-f0-9]{24}\.json)$/.test(url.href.slice(published.length).split('?')[0]);
   if(!shared&&!url.href.startsWith(scope))return;
   const path=url.href.slice(shared?published.length:scope.length).split('?')[0];
-  if(!/^(?:index\.html|(?:sync|web|reader|backend|connect)\.js|(?:account|style|home)\.css|icon(?:128|192|512)\.png|(?:cloud|scene)\.svg|shaco\.jpg|manifest\.webmanifest|(?:firebase-config|library|prompts)\.json|data\/[a-f0-9]{24}\.json)?$/.test(path))return;
+  if(!/^(?:index\.html|admin\.html|(?:sync|web|reader|backend|connect|admin)\.js|(?:account|style|home)\.css|icon(?:128|192|512)\.png|(?:cloud|scene)\.svg|shaco\.jpg|manifest\.webmanifest|(?:firebase-config|library|prompts)\.json|data\/[a-f0-9]{24}\.json)?$/.test(path))return;
   if(url.searchParams.has('link'))return;
   if(path==='shaco.jpg'){e.respondWith(caches.open(version).then(async cache=>{const found=await cache.match(e.request);if(found)return found;const response=await fetch(e.request);if(response.ok)await cache.put(e.request,response.clone()).catch(()=>{});return response}));return}
   const key=['library.json','prompts.json'].includes(path)?scope+path:url.href;

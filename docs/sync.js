@@ -4,11 +4,12 @@
   const $=id=>document.getElementById(id);
   const profile=$('profile'), login=$('google'), status=$('sync-message');
   let backend,loading,user=null,problem='',settled=false,lessons=[];
+  const ADMIN_EMAIL=['vakyler230502','gmail.com'].join('@');
   let stateTag='',creating=false,authBusy=false;
   const credentials=$('credentials'), passwordChange=$('password-change');
   const username=$('username'), password=$('password'), confirmPassword=$('confirm-password');
   const feedback=$('auth-feedback'), changeFeedback=$('change-feedback');
-  let timer,resolveReady;
+  let timer,resolveReady,presenceTimer;
   const ready=new Promise(r=>resolveReady=r);
   const finish=()=>{settled=true;resolveReady()};
   const validIndex=(i,n)=>Number.isSafeInteger(i)&&i>=0&&i<n;
@@ -25,6 +26,16 @@
   function favorite(id){return guestFavs().includes(id)}
   function refresh(detail={}){
     document.dispatchEvent(new CustomEvent('wxw-study-update',{detail}));
+  }
+  async function touchPresence(){
+    if(!user||!backend||document.hidden)return;
+    try{await backend.recordPresence(user,location.pathname)}catch(e){
+      if(e?.code==='account-disabled'){problem='Tài khoản đã bị khóa truy cập web.';finish();draw()}
+    }
+  }
+  function presenceLoop(){
+    clearInterval(presenceTimer);presenceTimer=null;
+    if(user){touchPresence();presenceTimer=setInterval(touchPresence,5*60*1000)}
   }
   const fm=window.WXW.formats;
   function draw(){
@@ -68,6 +79,7 @@
     $('other-mode').textContent=creating?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Tạo tài khoản';
     $('account-name').hidden=!user;
     $('account-name').textContent=handle||user?.displayName?.trim()?.split(/\s+/).pop()||'Tài khoản';
+    const adminLink=$('admin-link');if(adminLink)adminLink.hidden=!user||(user.email||'').toLowerCase()!==ADMIN_EMAIL;
     stateTag=tag;
     fm.attach(null,null,'');
     document.dispatchEvent(new Event('wxw-sync-status'));
@@ -87,12 +99,13 @@
     if(user&&user.uid!==account?.uid)document.dispatchEvent(new Event('wxw-user-changing'));
     if(account||user)clearFields();
     user=account;state('web-signed-in',!!user);
+    presenceLoop();
     fm.attach(null,null,'');finish();draw();refresh({account:true,move:true});
     if(user&&profile.open)profile.close();
   }
   function init(){
     if(backend)return;
-    if(!loading)loading=import('./backend.js?v=387').then(m=>m.connect(accountChanged)).then(b=>{
+    if(!loading)loading=import('./backend.js?v=390').then(m=>m.connect(accountChanged)).then(b=>{
       backend=b;backend.observe();
     }).catch(e=>{loading=null;failure(e)});
     return loading;
@@ -151,6 +164,7 @@
       case 'auth/too-many-requests':return 'Bạn đã thử nhiều lần. Hãy đợi một lát rồi thử lại.';
       case 'auth/network-request-failed':return 'Kết nối bị gián đoạn. Kiểm tra mạng rồi thử lại.';
       case 'auth/user-disabled':return 'Tài khoản này đã bị vô hiệu hóa.';
+      case 'account-disabled':return 'Tài khoản đã bị khóa truy cập web.';
       default:return mode==='change'?'Chưa đổi được mật khẩu. Hãy đăng nhập lại.':mode==='create'?'Chưa tạo được tài khoản. Hãy thử lại.':'Chưa đăng nhập được. Hãy thử lại.';
     }
   }
@@ -230,6 +244,7 @@
   };
   $('retry-sync').onclick=()=>{problem='';draw();if(!backend)init()};
   window.addEventListener('online',draw);window.addEventListener('offline',draw);
+  document.addEventListener('visibilitychange',touchPresence);
   window.study={
     mark,star,starred,position,favorite,setFavorite,flush,draw,
     info:()=>({signed:!!user,status:stateTag,loaded:lessons.length>0,ready:settled}),

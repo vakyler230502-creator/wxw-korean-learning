@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/; connect-src 'self' https://www.gstatic.com/firebasejs/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://wxw-study-230502.firebaseapp.com; object-src 'none'; base-uri 'none'; img-src 'self' data:; form-action 'none'">
+<title>WXW Shaco · Quản trị tài khoản</title>
+<link rel="icon" type="image/png" href="icon128.png"><link rel="stylesheet" href="home.css?v=388">
+<style>
+.admin-shell{width:min(1180px,calc(100% - 32px));margin:28px auto 60px}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}.admin-head h1{margin:0}.admin-head p{margin:5px 0 0;color:var(--muted)}
+.admin-actions{display:flex;gap:8px;align-items:center}.admin-actions a,.admin-actions button{height:40px;display:inline-flex;align-items:center}
+.admin-card{border:1px solid var(--line);border-radius:16px;background:#211a35;padding:22px;box-shadow:0 10px 30px #05030e55}.admin-card h2{margin:0 0 8px;font-size:20px}.admin-card p{color:var(--muted);margin:8px 0 0}.admin-message{min-height:22px;margin:10px 0;color:#ffdca8}.admin-message.error{color:#ffb8c6}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.admin-stat{border:1px solid var(--line);border-radius:12px;background:#171329;padding:15px}.admin-stat strong{display:block;font-size:26px;color:var(--violet)}.admin-stat span{color:var(--muted);font-size:13px}
+.admin-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}.admin-table{width:100%;border-collapse:collapse;min-width:760px}.admin-table th,.admin-table td{padding:12px 14px;border-bottom:1px solid #33294a;text-align:left;vertical-align:middle}.admin-table th{color:#d9c8ff;font-size:13px;background:#181329}.admin-table td{color:#e8e4f9}.admin-table tr:last-child td{border-bottom:0}.admin-table small{display:block;color:var(--muted);font-size:12px}.admin-status{display:inline-flex;border-radius:999px;padding:3px 9px;font-size:12px;border:1px solid}.admin-status.active{color:#a7f1d6;border-color:#368f76;background:#153b35}.admin-status.idle{color:#ead9ae;border-color:#8c7441;background:#3a3019}.admin-status.blocked{color:#ffb8c6;border-color:#a85a6a;background:#42202a}.admin-table button{height:34px;padding:0 10px;font-size:12px}.admin-empty{text-align:center;color:var(--muted);padding:35px}.admin-note{margin-top:16px;font-size:13px;color:var(--muted)}
+@media(max-width:700px){.admin-shell{width:min(100% - 22px,1180px);margin-top:18px}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-card{padding:15px}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Điều hướng chính"><a class="brand" href="./"><svg aria-hidden="true" class="mark" viewBox="0 0 40 44"><path fill="url(#metal)" fill-rule="evenodd" d="M20 1C16 9 2 14 2 25a10 10 0 0 0 16 7l-4 9h12l-4-9a10 10 0 0 0 16-7C38 14 24 9 20 1Zm0 10c-1 8-4 10-11 12 7 1 9 3 11 9 2-6 4-8 11-9-7-2-10-4-11-12Z"/><path fill="#f6daaa" d="m20 18 2 5-2 4-2-4Z"/></svg>WXW <span>Shaco</span></a><div class="admin-actions"><a class="upload" href="./">← Thư viện</a><button id="logout" type="button" hidden>Đăng xuất</button></div></nav></header>
+<main class="admin-shell">
+<section id="access" class="admin-card"><h1>Quản trị tài khoản</h1><p>Đăng nhập bằng tài khoản quản trị để xem hoạt động của người dùng WXW.</p><p id="access-message" class="admin-message" role="status"></p><button id="login" class="cta" type="button">Đăng nhập Google</button></section>
+<section id="dashboard" hidden><div class="admin-head"><div><h1>Bảng quản trị WXW</h1><p id="admin-identity"></p></div><div class="admin-actions"><button id="refresh" type="button">Cập nhật</button><a class="upload" href="./">← Về thư viện</a></div></div>
+<div class="admin-stats" aria-label="Thống kê tài khoản"><div class="admin-stat"><strong id="total">0</strong><span>Tổng tài khoản</span></div><div class="admin-stat"><strong id="active">0</strong><span>Hoạt động trong 15 phút</span></div><div class="admin-stat"><strong id="week">0</strong><span>Hoạt động trong 7 ngày</span></div><div class="admin-stat"><strong id="blocked">0</strong><span>Đang khóa truy cập web</span></div></div>
+<div class="admin-card"><h2>Danh sách tài khoản</h2><p id="updated" class="admin-message" role="status"></p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Tài khoản</th><th>Đăng nhập bằng</th><th>Hoạt động gần nhất</th><th>Trạng thái</th><th>Kiểm soát</th></tr></thead><tbody id="accounts"><tr><td colspan="5" class="admin-empty">Đang tải…</td></tr></tbody></table></div><p class="admin-note">Bảng chỉ lưu thời điểm hoạt động và trạng thái truy cập. Tiến độ, câu đã lưu và format vẫn nằm trên thiết bị của từng người học.</p></div></section>
+</main>
+<script type="module" src="admin.js?v=1"></script>
+</body></html>
