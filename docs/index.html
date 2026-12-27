@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="icon128.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css?v=350">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon192.png">
 <link rel="stylesheet" href="account.css?v=31">
-<script defer src="reader.js?v=360"></script><script defer src="sync.js?v=31"></script><script defer src="connect.js?v=311"></script><script defer src="web.js?v=360"></script></head>
+<script defer src="reader.js?v=361"></script><script defer src="sync.js?v=31"></script><script defer src="connect.js?v=311"></script><script defer src="web.js?v=361"></script></head>
 <body>
 <main id="library">
 <nav class="bar" aria-label="Thư viện"><div class="wrap">
@@ -37,7 +37,7 @@
 <div><b id="count-stars">–</b><span>Câu đã lưu</span></div>
 <div><b id="count-audio">–</b><span>Câu có âm thanh</span></div>
 </section>
-<div class="shelf-title"><h2>Thư viện bài học</h2><a id="extension" data-for-version="3.6.0" href="https://github.com/vakyler230502-creator/wxw-korean-learning/releases/latest/download/WXW-Korean-Learning.zip">↓ Tải tiện ích</a><button id="wxw-local" type="button" hidden>Bài trên máy</button></div>
+<div class="shelf-title"><h2>Thư viện bài học</h2><a id="extension" data-for-version="3.6.1" href="https://github.com/vakyler230502-creator/wxw-korean-learning/releases/latest/download/WXW-Korean-Learning.zip">↓ Tải tiện ích</a><button id="wxw-local" type="button" hidden>Bài trên máy</button></div>
 <div class="controls"><div class="tabs" aria-label="Lọc bài học">
 <button id="all" aria-pressed="true">Tất cả</button><button id="recent" aria-pressed="false">Đã học</button><button id="favorites" aria-pressed="false">Yêu thích</button></div>
 <input id="search" type="search" placeholder="Tìm tên bài học…" aria-label="Tìm tên bài học"></div>
@@ -49,7 +49,7 @@
 <p>Nhấn biểu tượng WXW để mở trang này. Giao diện và nội dung học được cập nhật trực tuyến. Chọn <b>Bài trên máy</b> để dùng tệp đã nhập. Bạn chỉ cần cập nhật gói tiện ích khi tính năng trình duyệt thay đổi. <a href="https://github.com/vakyler230502-creator/wxw-korean-learning#readme" target="_blank" rel="noreferrer">Hướng dẫn cài đặt</a></p>
 <p>Khi học với tư cách khách, tiến độ và câu đã lưu nằm trong trình duyệt này. Khi đăng nhập Google, WXW dùng Firebase Authentication và Cloud Firestore để đồng bộ số câu đang học, thời gian cập nhật và dấu sao theo tài khoản. Tốc độ nghe và lựa chọn ChatGPT vẫn ở từng máy. Chỉ đăng nhập trên thiết bị tin cậy. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Quyền riêng tư của Google</a>.</p>
 <p>GitHub phục vụ trang, bài học và bản tải. Để đồng bộ bài tải về hoặc tiện ích, bấm “Đăng nhập &amp; đồng bộ” trong bài rồi xác nhận trên tab WXW. Chỉ cho phép tệp bạn tin cậy. Giữ tab này mở khi học. Khi ngắt kết nối, tiến độ trên máy được lưu riêng. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Quyền riêng tư của GitHub</a>.</p>
-<p>WXW nhận diện từ vựng, mẫu ngữ pháp và câu hoàn chỉnh. Với từ, bạn sẽ thấy nghĩa, từ loại, cách dùng và một ví dụ có bản dịch. Với mẫu ngữ pháp, bạn sẽ thấy cách chia và ví dụ theo ngữ cảnh. Với câu, WXW chỉ đề nghị sửa khi dưới 9,5/10 và lỗi làm lệch hẳn ý. Các câu còn lại chỉ hiện từ vựng.</p>
+<p>Dòng đầu cho biết từ, mẫu hoặc câu thường dùng trong văn nói, văn viết, cả hai hay văn cổ. Nếu chưa đủ ngữ cảnh, ChatGPT sẽ ghi rõ. WXW nhận diện từ vựng, mẫu ngữ pháp và câu hoàn chỉnh. Với từ, bạn sẽ thấy nghĩa, từ loại, cách dùng và một ví dụ có bản dịch. Với mẫu ngữ pháp, bạn sẽ thấy cách chia và ví dụ theo ngữ cảnh. Câu tiếng Hàn dưới 9,5/10 được sửa cho tự nhiên. Từ 9,5/10 trở lên, câu được giữ nguyên. Bản dịch tiếng Việt chỉ sửa khi sai nghĩa, kể cả khi câu tiếng Hàn đã đạt ngưỡng. Đảo trật tự hay diễn đạt hơi gượng vẫn được giữ nếu đúng nghĩa. Với câu đúng, sau dòng cách dùng chỉ có danh sách từ vựng.</p>
 <p>Bấm Hỏi ChatGPT sẽ chuyển câu, kèm bản dịch nếu có kể cả khi đang ẩn, tới OpenAI qua liên kết có thể lưu trong lịch sử. Mẫu câu hỏi trên trang được cập nhật từ GitHub Pages. Xem gợi ý trên nút Hỏi ChatGPT để biết tiêu chí hiện tại. Tiện ích WXW điền câu hỏi vào cửa sổ ChatGPT do WXW mở và bấm Gửi một lần khi nội dung khớp. Nếu chưa gửi, bạn có thể bấm Gửi. Hãy tránh gửi thông tin riêng. <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">Quyền riêng tư của OpenAI</a>.</p>
 <p>Alt + 1 bật hoặc tắt ChatGPT từ bài học. Nếu muốn dùng phím này cả khi đang ở cửa sổ ChatGPT, hãy dùng <a href="https://github.com/vakyler230502-creator/wxw-korean-learning/releases/latest/download/WXW-Korean-Learning.zip">tiện ích WXW Korean Learning cho Edge và Chrome</a>. Sau khi cập nhật tiện ích, tải lại bài học và mở ChatGPT từ bài.</p>
 <button class="primary" id="ok">Đã hiểu</button></dialog>

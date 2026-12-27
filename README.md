@@ -23,7 +23,7 @@ Trang lấy giao diện, danh mục, âm thanh và mẫu câu hỏi từ GitHub 
 
 ## ChatGPT và quyền riêng tư
 
-WXW nhận diện từ vựng, mẫu ngữ pháp và câu hoàn chỉnh. Với từ, bạn sẽ thấy nghĩa, từ loại, cách dùng và một ví dụ có bản dịch. Với mẫu ngữ pháp, bạn sẽ thấy cách chia và ví dụ theo ngữ cảnh. Với câu, WXW chỉ đề nghị sửa khi dưới 9,5/10 và lỗi làm lệch hẳn ý. Các câu còn lại chỉ hiện từ vựng.
+Dòng đầu cho biết từ, mẫu hoặc câu thường dùng trong văn nói, văn viết, cả hai hay văn cổ. Nếu chưa đủ ngữ cảnh, ChatGPT sẽ ghi rõ. WXW nhận diện từ vựng, mẫu ngữ pháp và câu hoàn chỉnh. Với từ, bạn sẽ thấy nghĩa, từ loại, cách dùng và một ví dụ có bản dịch. Với mẫu ngữ pháp, bạn sẽ thấy cách chia và ví dụ theo ngữ cảnh. Câu tiếng Hàn dưới 9,5/10 được sửa cho tự nhiên. Từ 9,5/10 trở lên, câu được giữ nguyên. Bản dịch tiếng Việt chỉ sửa khi sai nghĩa, kể cả khi câu tiếng Hàn đã đạt ngưỡng. Đảo trật tự hay diễn đạt hơi gượng vẫn được giữ nếu đúng nghĩa. Với câu đúng, sau dòng cách dùng chỉ có danh sách từ vựng.
 
 **Alt + 1** hiện hoặc thu nhỏ cửa sổ ChatGPT của WXW. Phím này không gửi câu hỏi. Bấm **Hỏi ChatGPT** để gửi câu đang chọn và bản dịch nếu có, kể cả khi đang ẩn. Trên trang học, tiện ích dùng mẫu văn bản do WXW cung cấp. Trong cửa sổ do WXW mở, tiện ích kiểm tra ô soạn và bấm Gửi tối đa một lần khi nội dung khớp. Nếu có bản nháp khác, bạn có thể giữ hoặc thay. Khi tiện ích không hoạt động, trình duyệt có thể mở liên kết điền sẵn và bạn cần bấm Gửi. Tránh gửi thông tin riêng tư.
 
