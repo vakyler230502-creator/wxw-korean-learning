@@ -450,8 +450,8 @@ const formats=(()=>{
       const a=make('a','Mở ChatGPT ↗');a.target='_blank';a.rel='noreferrer noopener';a.href=url.href;msg.append(a);
     }
     function keys(e){
-      if(!meta.chat||!e.altKey||e.ctrlKey||e.shiftKey||e.metaKey||e.repeat)return;
-      if(e.code==='Digit1'||e.code==='Numpad1'||e.key==='1'){e.preventDefault();openChat()}
+      if(!meta.chat||e.altKey||!e.ctrlKey||e.shiftKey||e.metaKey||e.repeat||e.isComposing||e.target?.closest?.('input,textarea,[contenteditable]'))return;
+      if(e.code==='Space'||e.key===' '||e.key==='Spacebar'){e.preventDefault();openChat()}
     }
     window.addEventListener('keydown',keys,true);
     function exit(){
@@ -466,8 +466,8 @@ const formats=(()=>{
     tools.append(title);
     if(download)tools.append(button('↓ Tải HTML',download));
     if(meta.chat){
-      chat=button('ChatGPT',()=>openChat(),'primary');chat.id='wxw-chat-open';chat.dataset.wxwChat='1';chat.dataset.wxwPrompt='95';chat.append(make('kbd','Alt + 1'));
-      chat.title='Alt + 1 để hiện hoặc ẩn ChatGPT.';
+      chat=button('ChatGPT',()=>openChat(),'primary');chat.id='wxw-chat-open';chat.dataset.wxwChat='1';chat.dataset.wxwPrompt='95';chat.append(make('kbd','Ctrl + Space'));
+      chat.title='Ctrl + Space để hiện hoặc ẩn ChatGPT.';
       chat.addEventListener('wxw-chat-unavailable',e=>{
         if(!dead&&typeof e.detail==='string'&&navigator.userActivation.isActive)openChat(e.detail,true);
       });
