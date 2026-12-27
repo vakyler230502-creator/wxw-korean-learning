@@ -105,7 +105,205 @@
   function onlineQuestion(source,meaning=''){
     return studyPrompt(source,meaning,lessonCopy);
   }
-  function question([ko,vi]){return onlineQuestion(ko,vi)}
+// Shared between the packaged reader, the web reader and WXW exports.
+function wxwFormatCore(){
+  const defaults=[
+    ['Kiểm tra câu','Tự nhận diện từ vựng, mẫu ngữ pháp và câu hoàn chỉnh. Nêu văn nói, văn viết hay văn cổ. Sửa câu gốc dưới 9,5/10 cho tự nhiên, chỉ sửa bản dịch khi sai nghĩa.'],
+    ['Ngữ pháp','Phân tích ngữ pháp tiếng Hàn bằng tiếng Việt. Tách các thành phần chính, nêu nghĩa, chức năng và cách chia của cấu trúc trong ngữ cảnh. Nếu là một mẫu, giữ nguyên ký hiệu. Cho một ví dụ tự nhiên kèm bản dịch.'],
+    ['Từ vựng','Liệt kê từ và cụm từ đáng học bằng tiếng Việt. Ghi dạng gốc, từ loại và nghĩa trong ngữ cảnh. Với từ Hán Hàn, chỉ ghi chữ Hán nếu chắc chắn. Thêm từ gần nghĩa hoặc trái nghĩa khi hữu ích.'],
+    ['Cách dùng','Người Hàn có thực sự dùng cách diễn đạt này không? Trả lời ngắn bằng tiếng Việt. Phân biệt văn nói, văn viết, cả hai hoặc văn cổ, mức lịch sự và tình huống dùng. Cho một ví dụ tự nhiên kèm bản dịch.'],
+    ['Đặt câu','Đặt 5 câu tiếng Hàn tự nhiên trong các tình huống khác nhau, dùng từ hoặc mẫu ngữ pháp chính của mục sau. Ngay dưới mỗi câu ghi bản dịch tiếng Việt.'],
+    ['Phân tích dịch','Phân tích cách dịch từ tiếng Hàn sang tiếng Việt theo từng cụm. Giải thích ngắn cách nối ý và trật tự từ. Nếu có bản dịch, chỉ sửa khi sai nghĩa. Nếu chưa có, đề xuất một bản dịch tự nhiên.'],
+    ['So sánh','So sánh từ hoặc cấu trúc chính với một cách diễn đạt gần nghĩa mà người học hay nhầm. Giải thích bằng tiếng Việt sự khác nhau về sắc thái, ngữ cảnh và khả năng thay thế. Cho mỗi cách một ví dụ tiếng Hàn kèm bản dịch.']
+  ];
+  const preset=id=>typeof id==='string'&&/^0[1-7]$/.test(id);
+  const custom=id=>typeof id==='string'&&/^f[a-f0-9]{24}$/.test(id);
+  const valid=(s,n)=>typeof s==='string'&&s.length<=n&&!!s.trim()&&!/[\x00-\x08\x0b-\x1f\u202a-\u202e\u2066-\u2069]/.test(s);
+  function entry(id,x){
+    if(!custom(id)||!x)return null;
+    if(!valid(x.name,30)||/[\n\t]/.test(x.name)||!valid(x.text,2000)||!Number.isSafeInteger(x.created)||x.created<0)return null;
+    return {name:x.name.trim(),text:x.text.trim(),created:x.created};
+  }
+  function clean(data){
+    const items={};
+    for(const [id,raw] of Object.entries(data?.items||{})){
+      const v=entry(id,raw);if(v)items[id]=v;
+    }
+    return {items,selected:preset(data?.selected)||custom(data?.selected)&&items[data.selected]?data.selected:'01'};
+  }
+  function list(data){
+    const rows=defaults.map(([name,text],i)=>{
+      return {id:'0'+(i+1),name,text,created:0};
+    });
+    const extra=Object.entries(data.items).filter(([k])=>custom(k)).map(([id,v])=>({id,...v})).sort((a,b)=>a.created-b.created||a.id.localeCompare(b.id));
+    extra.forEach((row,i)=>{row.number=String(i+8).padStart(2,'0')});
+    return rows.concat(extra);
+  }
+  function apply(data,raw){
+    const id=raw?.id,type=raw?.type;
+    if(!custom(id)&&!(preset(id)&&type==='select'))return null;
+    const items={...data.items};
+    let selected=data.selected,value=null;
+    if(type==='select'){
+      if(!list(data).some(x=>x.id===id))return null;
+      selected=id;
+    }else if(type==='put'){
+      value=entry(id,raw.value);
+      if(!value)return null;
+      items[id]=value;selected=id;
+    }else if(type==='remove'){
+      if(!items[id])return null;
+      delete items[id];
+      if(id===selected)selected='01';
+    }else return null;
+    return {next:{items,selected},op:{type,id,value},selection:selected!==data.selected||type==='select'||type==='put'?selected:null};
+  }
+  function suffix(source,vi){
+    const ko=source.trim(),meaning=vi?.trim()||'';
+    return '\n\n'+(/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(ko)?'Tiếng Hàn: ':'Nguyên văn: ')+ko+(meaning?'\nTiếng Việt: '+meaning:'');
+  }
+  return {defaults,preset,custom,valid,entry,clean,list,apply,suffix};
+}
+
+
+const formats=(()=>{
+  const core=wxwFormatCore(),key='wxw-study-formats-v1';
+  const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x};
+  const btn=(label,fn,css)=>{const b=el('button',label,css);b.type='button';b.onclick=fn;return b};
+  function local(){
+    try{return core.clean(JSON.parse(localStorage.getItem(key)))}catch{return core.clean()}
+  }
+  let data=local(),cloud=null,status='',mountPoint,dialog,editor,showAccount,scope=0,memory=false;
+  const rows=()=>core.list(data),selected=()=>rows().find(v=>v.id===data.selected)||rows()[0];
+  const title=v=>(v.number||v.id)+' · '+v.name;
+  const localStatus=()=>memory?'Chỉ lưu tạm trong tab này':cloud?status==='ok'?'Đã đồng bộ Google':status==='busy'?'Đang lưu…':status==='error'?'Chưa đồng bộ · Kiểm tra kết nối':'Đang kết nối…':'Lưu trên máy';
+  const uid=()=>'f'+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+  function draw(){
+    if(mountPoint){
+      const {picker}=mountPoint;
+      const opts=rows().map(v=>new Option(title(v),v.id));
+      opts.push(new Option(rows().length===7?'08 · Tùy chỉnh…':'＋ Thêm format…','add'),new Option('Quản lý format…','edit'),new Option(cloud?'Đồng bộ Google…':'Đăng nhập & đồng bộ…','connect'));
+      picker.replaceChildren(...opts);picker.value=data.selected;
+      picker.title='Format '+title(selected())+' · '+localStatus();
+      mountPoint.box.dataset.active=data.selected;
+    }
+    if(editor)editor.status.textContent=localStatus();
+  }
+  function refresh(){
+    draw();
+    document.dispatchEvent(new Event('wxw-formats-changed'));
+  }
+  function edit(raw){
+    const change=core.apply(data,raw);if(!change)return false;
+    if(cloud){
+      const prev=data,save=cloud;
+      data=change.next;
+      try{if(save(change)===false){data=prev;return false}}catch{data=prev;return false}
+    }else{
+      data=change.next;
+      try{localStorage.setItem(key,JSON.stringify(data));memory=false}catch{memory=true}
+    }
+    refresh();return true;
+  }
+  function attach(values,send,tag){
+    const changed=!!send!==!!cloud;
+    if(changed){
+      scope++;if(dialog?.open)dialog.close();dialog?.replaceChildren();editor=null;
+    }
+    status=tag||'';cloud=send||null;
+    if(cloud)memory=false;
+    const next=cloud?core.clean(values):local();
+    if(changed||JSON.stringify(next)!==JSON.stringify(data)){data=next;refresh()}
+    else if(mountPoint){mountPoint.picker.title='Format '+title(selected())+' · '+localStatus();if(editor)editor.status.textContent=localStatus()}
+  }
+  function openEditor(id){
+    if(!dialog){
+      dialog=el('dialog',null,'wxwf-dialog');dialog.lang='vi';dialog.setAttribute('aria-labelledby','wxwf-title');
+      document.body.append(dialog);
+    }
+    const startScope=scope,locked=core.preset(id),old=data.items[id],isNew=id==='add',record=rows().find(x=>x.id===id);
+    const panel=el('div',null,'wxwf-panel'),header=el('div',null,'wxwf-head'),heading=el('h2','Format ChatGPT');
+    heading.id='wxwf-title';
+    const close=btn('×',()=>{if(!changed()||confirm('Bỏ các thay đổi chưa lưu?'))dialog.close()},'wxwf-x');close.setAttribute('aria-label','Đóng');
+    header.append(heading,close);
+    const nav=el('div',null,'wxwf-nav'),choose=el('select');choose.setAttribute('aria-label','Chọn format để sửa');
+    for(const r of rows())choose.add(new Option(title(r),r.id));
+    if(isNew)choose.add(new Option(String(rows().length+1).padStart(2,'0')+' · Tùy chỉnh','add'));
+    choose.value=id;
+    const next=btn('＋ Thêm',()=>go('add'),'wxwf-add');
+    next.disabled=isNew;
+    nav.append(choose,next);
+    const name=el('input'),text=el('textarea'),fields=el('div',null,'wxwf-fields');
+    name.placeholder='Ví dụ, Luyện phỏng vấn';text.placeholder='Bạn muốn ChatGPT trả lời thế nào?';
+    name.maxLength=30;text.maxLength=2000;name.value=record?.name||'';text.value=record?.text||'';
+    name.readOnly=locked;text.readOnly=locked;text.rows=5;
+    const field=(title,input)=>{const l=el('label',title);l.append(input);return l};
+    fields.append(field('Tên ngắn',name),field(locked?'Quy tắc cố định':'Lệnh cho ChatGPT',text));
+    const hint=el('p',locked?'Mẫu 01–07 được cố định. Bấm ＋ Thêm để tạo mẫu riêng từ số 08.':'WXW tự thêm câu gốc và bản dịch nếu có, kể cả khi đang ẩn.','wxwf-note');
+    const error=el('p','','wxwf-error');error.setAttribute('role','alert');
+    const actions=el('div',null,'wxwf-actions'),foot=el('div',null,'wxwf-footer'),status=el('span',localStatus());
+    editor={status};
+    const changed=()=>!locked&&(name.value!==(record?.name||'')||text.value!==(record?.text||''));
+    function go(to){if(changed()&&!confirm('Bỏ các thay đổi chưa lưu?')){choose.value=id;return}openEditor(to)}
+    dialog.oncancel=e=>{if(changed()&&!confirm('Bỏ các thay đổi chưa lưu?'))e.preventDefault()};
+    choose.onchange=()=>go(choose.value);
+    function commit(op){
+      if(startScope!==scope||JSON.stringify(old)!==JSON.stringify(data.items[id])){error.textContent='Mẫu đã thay đổi trên thiết bị khác. Mở lại để xem bản mới.';return}
+      if(!edit(op)){error.textContent='Chưa lưu được. Kiểm tra kết nối và thử lại.';return}
+      dialog.close();mountPoint?.picker.focus({preventScroll:true});
+    }
+    if(!isNew&&!locked)actions.append(btn('Xóa',()=>{
+      if(confirm('Xóa format “'+record.name+'”?'+(cloud?' Thay đổi áp dụng trên các thiết bị đã đồng bộ.':'')))commit({type:'remove',id});
+    },'wxwf-danger'));
+    const save=btn(locked?'Dùng '+id:'Lưu và dùng',()=>{
+      if(locked){commit({type:'select',id});return}
+      const n=name.value.trim(),t=text.value.trim();
+      if(!core.valid(n,30)||!core.valid(t,2000)){error.textContent='Nhập tên và câu lệnh hợp lệ.';(!n?name:text).focus();return}
+      if(rows().some(v=>v.id!==id&&v.name.toLowerCase()===n.toLowerCase())){error.textContent='Tên format này đã có. Hãy đặt tên khác.';name.focus();return}
+      commit({type:'put',id:isNew?uid():id,value:{name:n,text:t,created:record?.created??Date.now()}});
+    },'wxwf-save');
+    actions.append(save);
+    foot.append(status,btn(cloud?'Tài khoản':'Đồng bộ Google',()=>{if(!changed()||confirm('Bỏ các thay đổi chưa lưu?')){dialog.close();showAccount()}}));
+    panel.append(header,nav,fields,hint,error,actions);
+    const extras=el('div',null,'wxwf-extras');
+    if(cloud){
+      const guests=core.list(local()).filter(x=>core.custom(x.id)&&!rows().some(y=>y.text===x.text));
+      if(guests.length)extras.append(btn('Nhập mẫu trên máy ('+guests.length+')',()=>{
+        if(!confirm('Thêm '+guests.length+' mẫu trên máy vào tài khoản này dưới dạng bản sao?'))return;
+        for(const [i,r] of guests.entries())edit({type:'put',id:uid(),value:{name:r.name,text:r.text,created:Date.now()+i}});
+        dialog.close();
+      }));
+    }
+    panel.append(extras,foot);
+    dialog.replaceChildren(panel);
+    if(!dialog.open)dialog.showModal();
+    if(isNew)name.focus();else choose.focus();
+  }
+  function mount(tools,chat,account){
+    if(!tools||!chat||tools.querySelector('.wxwf'))return;
+    showAccount=account;
+    const box=el('div',null,'wxwf'),picker=el('select');picker.id='wxw-format';picker.setAttribute('aria-label','Format ChatGPT');
+    const pencil=btn('✎',()=>openEditor(data.selected),'wxwf-pencil');
+    pencil.title='Thêm, sửa hoặc xóa format';pencil.setAttribute('aria-label',pencil.title);
+    box.append(picker,pencil);tools.insertBefore(box,chat);mountPoint={picker,box};draw();
+    picker.onchange=()=>{
+      const id=picker.value;picker.value=data.selected;
+      if(id==='add'||id==='edit')return openEditor(id==='add'?'add':data.selected);
+      if(id==='connect')return showAccount();
+      if(!edit({type:'select',id}))draw();
+    };
+  }
+  window.addEventListener('storage',event=>{if(!cloud&&event.key===key)attach(null,null,'')});
+  function question(source,vi,original){
+    const row=selected();
+    return row.id==='01'?original():row.text+core.suffix(source,vi);
+  }
+  return {mount,attach,edit,core,snapshot:()=>data,active:()=>data.selected,question,
+    legacy:()=>data.selected!=='01'&&document.documentElement.dataset.wxwFormats!=='1'};
+})();
+
+
+  function question([ko,vi]){return formats.question(ko,vi,()=>onlineQuestion(ko,vi))}
   // Fixed and sticky bars normally follow the layout viewport. On pinch
   // zoom the part the learner sees can move independently of that viewport.
   function pinLessonBar(bar){
@@ -184,11 +382,11 @@
     function openChat(text='',direct=false){
       msg.hidden=true;
       if(text && !state('chatNotice')){
-        if(!confirm('Gửi câu và bản dịch nếu có (kể cả khi đang ẩn) tới ChatGPT của OpenAI? Liên kết có thể lưu trong lịch sử. Tiện ích WXW điền câu hỏi và bấm Gửi khi nội dung khớp. Nếu còn bản nháp, bạn có thể bấm Gửi. Bạn có thể đặt lại trong Cách học & quyền riêng tư.'))return;
+        if(!confirm('Gửi lệnh của format đã chọn, câu và bản dịch nếu có (kể cả khi đang ẩn) tới ChatGPT của OpenAI? Liên kết có thể lưu trong lịch sử. Tiện ích WXW điền câu hỏi và bấm Gửi khi nội dung khớp. Nếu còn bản nháp, bạn có thể bấm Gửi. Bạn có thể đặt lại trong Cách học & quyền riêng tư.'))return;
         state('chatNotice',true);
       }
       const rootData=document.documentElement.dataset;
-      if(text&&!direct&&rootData.wxwWebKeys&&!rootData.wxwHybrid)direct=true;
+      if(text&&!direct&&rootData.wxwWebKeys&&(!rootData.wxwHybrid||formats.legacy()))direct=true;
       if(!direct&&!chat.dispatchEvent(new CustomEvent('wxw-open-chat',{detail:text,cancelable:true})))return;
       if(!text&&popup&&!popup.closed){try{popup.close()}catch{}popup=null;return}
       const url=new URL('https://chatgpt.com/');if(text)url.searchParams.set('q',text);
@@ -223,6 +421,7 @@
         if(!dead&&typeof e.detail==='string'&&navigator.userActivation.isActive)openChat(e.detail,true);
       });
       tools.append(chat);
+      formats.mount(tools,chat,()=>account.click());
     }
     const filters=make('div','','filterbar');filters.append(search,all,starred);
     const control=make('div','','listen-tools');control.hidden=true;
@@ -279,7 +478,7 @@
           mark(i);get('line-'+active)?.classList.remove('asked');active=i;a.classList.add('asked');
           openChat(question(rows[i]));
         },'ask');
-        ask.title=studyTip(ko,vi);side.append(ask);
+        ask.title='Hỏi theo format đang chọn ở đầu bài. Kèm bản dịch nếu có, kể cả khi đang ẩn.';side.append(ask);
       }
       a.append(count,body,side);return a;
     }
@@ -353,6 +552,6 @@
     window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('pagehide',onHide);
     sync.opened(meta.id);restore();
   }
-  window.WXW={read,fold,state,make,button,loadCopy};
+  window.WXW={formats,read,fold,state,make,button,loadCopy};
 })();
 

@@ -1,7 +1,7 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut}
   from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,setDoc,waitForPendingWrites}
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,setDoc,writeBatch,waitForPendingWrites}
   from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 export async function connect(callback) {
@@ -27,6 +27,26 @@ export async function connect(callback) {
         }));
         received(changes,snap.metadata);
       },failed);
+    },
+    watchFormats(uid,receive,fail){
+      return onSnapshot(collection(db,'users',uid,'formats'),{includeMetadataChanges:true},snap=>{
+        const items={};let selected='01';
+        for(const d of snap.docs){
+          if(d.id==='selected')selected=d.data().id;
+          else if(/^f[a-f0-9]{24}$/.test(d.id))items[d.id]=d.data();
+        }
+        receive({items,selected},snap.metadata);
+      },fail);
+    },
+    saveFormat(uid,{op,selection}){
+      if(auth.currentUser?.uid!==uid)return Promise.reject(Error('user changed'));
+      const ref=id=>doc(db,'users',uid,'formats',id),batch=writeBatch(db);
+      if(op.type!=='select'){
+        if(op.value)batch.set(ref(op.id),op.value);
+        else batch.delete(ref(op.id));
+      }
+      if(selection)batch.set(ref('selected'),{id:selection});
+      return batch.commit();
     },
     save(uid,id,fields){
       if(auth.currentUser?.uid!==uid)return Promise.reject(Error('user changed'));

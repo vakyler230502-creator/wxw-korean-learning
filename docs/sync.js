@@ -28,9 +28,18 @@
   function refresh(detail={}){
     document.dispatchEvent(new CustomEvent('wxw-study-update',{detail}));
   }
+  const fm=window.WXW.formats;
+  let stopFormats,formatReady=false,formatBusy=false,formatOnline=false;
+  function storeFormat(change){
+    if(!user||!formatReady)return false;
+    const epoch=version;
+    formatBusy=true;draw();
+    backend.saveFormat(user.uid,change).catch(e=>{if(epoch===version){formatBusy=false;failure(e)}});
+    return true;
+  }
   function draw(){
-    const offline=!navigator.onLine||!connected;
-    const busy=pending||buffered.size>0;
+    const offline=!navigator.onLine||!connected||!formatOnline;
+    const busy=pending||formatBusy||buffered.size>0;
     const label=problem?'Thử lại':!user?'Đăng nhập':offline?'Chờ mạng':busy?'Đang lưu':'Đã đồng bộ';
     const tag=problem?'error':!user?'':offline||busy?'busy':'ok';
     for(const btn of document.querySelectorAll('.account')){
@@ -48,7 +57,7 @@
     status.classList.toggle('error',!!problem);
     status.textContent=problem||(!user?(backend?'':'Đang kết nối Google…'):offline?
       'Đang chờ kết nối. Mở lại trang trên máy này khi có mạng để đồng bộ.':busy?
-      'Đang lưu thay đổi…':'Đã đồng bộ vị trí học, câu đã lưu và bài yêu thích.');
+      'Đang lưu thay đổi…':'Đã đồng bộ format, vị trí học, câu đã lưu và bài yêu thích.');
     login.disabled=!backend||!settled||!navigator.onLine;
     $('signup').hidden=!!user;
     $('profile-title').textContent=user?'Tài khoản của bạn':creating?'Tạo tài khoản WXW':'Đăng nhập WXW';
@@ -56,7 +65,9 @@
     $('other-mode').textContent=creating?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Tạo tài khoản';
     $('account-name').hidden=!user;
     $('account-name').textContent=user?.displayName?.trim()?.split(/\s+/).pop()||'Tài khoản';
-    stateTag=tag;document.dispatchEvent(new Event('wxw-sync-status'));
+    stateTag=tag;
+    if(user&&formatReady)fm.attach(fm.snapshot(),storeFormat,tag);
+    document.dispatchEvent(new Event('wxw-sync-status'));
   }
   function failure(e){
     problem=({'auth/popup-blocked':'Hãy cho phép cửa sổ bật lên của WXW và thử lại.',
@@ -70,7 +81,19 @@
   }
   function watch(){
     const epoch=++version;
-    unsubscribe?.();connected=false;pending=false;problem='';
+    unsubscribe?.();stopFormats?.();connected=false;pending=false;problem='';
+    formatReady=false;formatOnline=false;formatBusy=false;
+    if(!user)fm.attach(null,null,'');
+    else{
+      fm.attach(null,storeFormat,'busy');
+      stopFormats=backend.watchFormats(user.uid,(data,meta)=>{
+        if(epoch!==version)return;
+        formatReady=true;formatOnline=!meta.fromCache;formatBusy=meta.hasPendingWrites;
+        fm.attach(data,storeFormat,'busy');
+        if(formatOnline&&connected)finish();
+        draw();
+      },e=>{if(epoch===version)failure(e)});
+    }
     if(!user){finish();draw();return}
     unsubscribe=backend.watch(user.uid,(changes,metadata)=>{
       if(epoch!==version)return;
@@ -90,13 +113,16 @@
         }
         if(item(id))refresh({id,move:old?.position?.at!==records.get(id)?.position?.at&&!change.pending});
       }
-      if(connected||!navigator.onLine)finish();
+      if(connected&&formatOnline||!navigator.onLine)finish();
       draw();
     },e=>{if(epoch===version)failure(e)});
     draw();
   }
   function accountChanged(account){
     if(account?.uid===user?.uid&&settled){draw();return}
+    if(user&&user.uid!==account?.uid){
+      document.dispatchEvent(new Event('wxw-user-changing'));fm.attach(null,null,'');
+    }
     clearTimeout(timer);buffered.clear();records.clear();
     user=account;state('web-signed-in',!!user);
     watch();refresh({account:true,move:true});
@@ -104,7 +130,7 @@
   }
   function init(){
     if(backend)return;
-    if(!loading)loading=import('./backend.js?v=3').then(m=>m.connect(accountChanged)).then(b=>{
+    if(!loading)loading=import('./backend.js?v=370').then(m=>m.connect(accountChanged)).then(b=>{
       backend=b;backend.observe();
     }).catch(e=>{loading=null;failure(e)});
     return loading;
@@ -184,9 +210,9 @@
   $('logout').onclick=async()=>{
     if(!user)return;
     flush();
-    if(pending&&(!navigator.onLine||!connected)) {status.textContent='Hãy kết nối mạng để lưu xong thay đổi trước khi đăng xuất.';return}
+    if((pending||formatBusy)&&(!navigator.onLine||!connected||!formatOnline)) {status.textContent='Hãy kết nối mạng để lưu xong thay đổi trước khi đăng xuất.';return}
     try{
-      if(pending)await backend.wait();
+      if(pending||formatBusy)await backend.wait();
       await backend.logout();profile.close();
     }catch(e){failure(e)}
   };
@@ -198,6 +224,8 @@
     mark,star,starred,position,favorite,setFavorite,flush,draw,
     info:()=>({signed:!!user,status:stateTag,loaded:lessons.length>0}),
     lookup:item,
+    format(op){if(user&&formatReady&&op&&['select','put','remove'].includes(op.type))return fm.edit(op);return false},
+    formats(){return user&&formatReady?fm.snapshot():null},
     combine(rows){
       if(!user||!connected)return;
       for(const v of rows){

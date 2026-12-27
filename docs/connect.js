@@ -10,7 +10,7 @@
   box.hidden=false;
   const sync=window.study;
   let send,approved=false,allowed=[],waiting=false,preview=[],previous='',ready=false,ended=false;
-  let last=0;
+  let last=0,shareFormats=false;
   const byID=id=>allowed.find(i=>i.id===id);
   const valid=(i,count)=>Number.isSafeInteger(i)&&i>=0&&i<count;
   function transmit(msg){if(send&&!ended)send(msg)}
@@ -28,6 +28,7 @@
     if(!info.signed){end();return}
     const records=allowed.map(({id,count})=>({id,count,position:sync.position(id),stars:sync.starred(id),favorite:sync.favorite(id)}));
     const message={type:'snapshot',records,status:info.status};
+    if(shareFormats)message.formats=sync.formats();
     const body=JSON.stringify(message);
     if(previous!==body){previous=body;transmit(message)}
   }
@@ -38,13 +39,14 @@
     $('pair-title').textContent=approved?'Đã kết nối với '+name:'Đồng bộ với '+name;
     description.textContent=approved?'Giữ tab WXW này mở trong khi học. Nếu trình duyệt không tự quay lại, hãy chọn tab bài học bên cạnh.':
       'Chỉ kết nối nếu bạn vừa mở '+name+' từ WXW. Phiên này có thể đọc và thay đổi vị trí học, dấu sao của '+(mode==='file'?'bài được chọn.':'các bài WXW trong danh sách bên dưới.');
+    if(shareFormats&&!approved)description.textContent='Chỉ cho phép nếu bạn vừa mở '+name+' đáng tin cậy. Trong phiên này, '+name+' có thể đọc, thêm, sửa và xóa các format cá nhân, đồng bộ mẫu đang chọn'+(allowed.length?', vị trí và dấu sao của các bài bên dưới.':'. Nội dung bài học không được gửi khi đồng bộ format.');
     login.hidden=info.signed;
-    allow.hidden=!info.signed||approved||!ready||!allowed.length;
+    allow.hidden=!info.signed||approved||!ready||(!allowed.length&&!shareFormats);
     allow.disabled=waiting||info.status!=='ok';
     back.hidden=!approved;
     $('merge-line').hidden=approved||!preview.length;
     stop.textContent=approved?'Ngắt kết nối':'Hủy';
-    status.textContent=!ready?'Đang chờ kết nối…':!allowed.length?'Không tìm thấy bài khớp trong thư viện này.':
+    status.textContent=!ready?'Đang chờ kết nối…':!allowed.length&&!shareFormats?'Không tìm thấy bài khớp trong thư viện này.':
       !info.signed?'Đăng nhập Google để tiếp tục.':info.status==='error'?'Lỗi đồng bộ. Kiểm tra tài khoản.':
       info.status==='busy'?'Đang lưu…':info.status!=='ok'?'Đang chờ mạng…':approved?'Đã đồng bộ':'Đã đăng nhập. Xác nhận để kết nối.';
     if(approved){document.title='Đồng bộ · '+(mode==='file'?'HTML':'Tiện ích')+' · WXW';report()}
@@ -60,11 +62,15 @@
         const known=sync.lookup(v.id);
         if(known&&known.count===v.count)selection.set(v.id,known);
       }
-      allowed=[...selection.values()];ready=true;preview=m.hasLocal?[true]:[];
+      shareFormats=m.formats===1;allowed=[...selection.values()];ready=true;preview=m.hasLocal?[true]:[];
       $('pair-list').replaceChildren(...allowed.map(i=>window.WXW.make('li',i.title+' · '+i.count.toLocaleString('vi')+' câu')));
       transmit({type:'received'});display();return;
     }
     if(!ready||!approved||!sync.info().signed)return;
+    if(m.type==='format'){
+      if(shareFormats&&!sync.format(m.op)){previous='';report()}
+      return;
+    }
     const item=byID(m.id);
     if(m.type==='import'&&Array.isArray(m.items)){
       if(!waiting)return;
@@ -104,17 +110,19 @@
     if(mode==='file'){
       try{window.opener?.focus()}catch{}
       setTimeout(()=>{
-        if(!ended&&!document.hidden)description.textContent='Chọn tab “'+allowed[0].title+'” trên thanh tab để tiếp tục học. Giữ tab đồng bộ này mở.';
+        if(!ended&&!document.hidden)description.textContent='Chọn tab bài học để tiếp tục. Giữ tab đồng bộ này mở.';
       },500);
     }else transmit({type:'back'});
   };
   allow.onclick=()=>{
-    if(!ready||!allowed.length||sync.info().status!=='ok'||!sync.info().signed)return;
+    if(!ready||(!allowed.length&&!shareFormats)||sync.info().status!=='ok'||!sync.info().signed)return;
     approved=true;
-    if(merge.checked){waiting=true;transmit({type:'import-request'})}
+    if(merge.checked&&preview.length){waiting=true;transmit({type:'import-request'})}
     display();
   };
   document.addEventListener('wxw-sync-status',display);
+  document.addEventListener('wxw-user-changing',()=>{if(approved)end()});
+  document.addEventListener('wxw-formats-changed',()=>{if(approved&&shareFormats)report()});
   document.addEventListener('wxw-study-update',()=>{if(approved)report()});
   window.addEventListener('pagehide',end);
   display();

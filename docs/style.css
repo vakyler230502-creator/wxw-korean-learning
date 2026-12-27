@@ -57,3 +57,70 @@ dialog p,.offline p{line-height:1.7;margin:14px 0}dialog p.warn{padding:10px}
  .korean{font-size:18px}.vi{font-size:14px}.offline li{flex-wrap:wrap}.offline li small{display:none}
 }
 
+
+/* One selector per lesson, with the editor outside the pinned toolbar. */
+#wxw-lesson-tools .wxwf{display:inline-flex;min-width:0;flex:0 1 214px;align-items:stretch;box-sizing:border-box;border-radius:10px;border:1px solid #a7cac4;background:#f3faf8;color:#075e55;overflow:hidden;font:600 14px/1.4 "Segoe UI",Arial,sans-serif}
+#wxw-lesson-tools .wxwf select,#wxw-lesson-tools .wxwf .wxwf-pencil{color:inherit;background:transparent;font:inherit;cursor:pointer;padding:9px 8px;box-sizing:border-box;border:0;border-radius:0;min-width:0;margin:0;width:auto}
+#wxw-lesson-tools .wxwf select{flex:1;text-overflow:ellipsis}
+#wxw-lesson-tools .wxwf option{background:#fff;color:#142b39;font:500 15px "Segoe UI",sans-serif}
+#wxw-lesson-tools .wxwf .wxwf-pencil{flex:none;border-inline-start:1px solid #7caba76b;font:20px/1 "Segoe UI Symbol",sans-serif;padding:4px 9px}
+#wxw-lesson-tools .wxwf .wxwf-pencil:hover{background:#77bbb633}
+#wxw-lesson-tools .wxwf:focus-within{outline:2px solid #35ab98;outline-offset:2px}
+header#wxw-lesson-tools .wxwf{background:#1c394d;color:#f0fffc;border-color:#578586}
+dialog.wxwf-dialog{padding:0;margin:auto;position:fixed;inset:0;box-sizing:border-box;width:min(460px,94vw);max-height:92vh;max-height:92dvh;overflow:auto;border:1px solid #cedddf;border-radius:19px;background:white;color:#162e3d;box-shadow:0 25px 85px #081f3640;color-scheme:light;font:14px/1.45 "Segoe UI",Arial,sans-serif;text-align:left}
+dialog.wxwf-dialog::backdrop{background:#061b2f80}
+.wxwf-dialog .wxwf-panel{display:grid;padding:21px;gap:14px}
+.wxwf-dialog .wxwf-panel>*{min-width:0}
+.wxwf-dialog :is(.wxwf-head,.wxwf-nav,.wxwf-actions,.wxwf-footer){display:flex;align-items:center;gap:9px;justify-content:space-between}
+.wxwf-dialog .wxwf-head h2{font:700 20px/1.3 "Segoe UI",sans-serif;margin:0;color:#142f3b}
+.wxwf-dialog :is(input,textarea,select,button){font:500 14px/1.45 "Segoe UI",Arial,sans-serif;min-width:0;border:1px solid #cad7da;border-radius:9px;box-sizing:border-box;padding:9px 11px;margin:0;color:#122f3c;background:white}
+.wxwf-dialog :is(input,textarea,select,button):focus-visible{outline:2px solid #159683;outline-offset:1px}
+.wxwf-dialog button{cursor:pointer;font-weight:600;white-space:nowrap}
+.wxwf-dialog button:hover{filter:brightness(.96)}
+.wxwf-dialog .wxwf-x{font:24px/1 Arial;border:0;background:#edf4f5;padding:4px 8px}
+.wxwf-dialog select{flex:1;font-weight:600}
+.wxwf-dialog .wxwf-add{color:#04695d;background:#eef8f6;border-color:#c1e0d8}
+.wxwf-dialog button:disabled{opacity:.52;cursor:default}
+.wxwf-dialog .wxwf-fields{display:grid;gap:13px}
+.wxwf-dialog label{display:block;font-weight:650}
+.wxwf-dialog :is(input,textarea){display:block;width:100%;font-weight:400;margin-top:6px}
+.wxwf-dialog textarea{resize:vertical;font-size:15px}
+.wxwf-dialog :is(input,textarea):read-only{background:#f5f8fa;color:#455e6a}
+.wxwf-dialog .wxwf-note,.wxwf-dialog .wxwf-error{font:14px/1.45 "Segoe UI",Arial,sans-serif;margin:0;color:#526572}
+.wxwf-dialog .wxwf-error{color:#b72737}
+.wxwf-dialog .wxwf-error:empty,.wxwf-dialog .wxwf-extras:empty{display:none}
+.wxwf-dialog .wxwf-save{background:#076c5c;color:#fff;border-color:#076c5c;margin-left:auto}
+.wxwf-dialog .wxwf-danger{color:#b22037;border-color:#eac3c8}
+.wxwf-dialog .wxwf-footer{border-top:1px solid #dce6e8;padding-top:12px;font-size:13px;color:#526572}
+.wxwf-dialog :is(.wxwf-extras,.wxwf-footer) button{border:0;color:#076c5c;padding:4px 0;display:block;white-space:normal}
+@media(max-width:760px){
+ #wxw-lesson-tools.readtools .wxwf{flex:1 1 170px;max-width:235px}
+ #wxw-lesson-tools.readtools:has(.wxwf) h2{flex-basis:45%;min-width:0}
+ #wxw-lesson-tools .wxwf select{font-size:13px;padding:7px 5px}
+ header#wxw-lesson-tools:has(.wxwf){gap:5px;padding:7px 5px}
+ header#wxw-lesson-tools:has(.wxwf) .wxw-filename{display:none}
+ header#wxw-lesson-tools:has(.wxwf)>button{font-size:12px;padding:8px 5px}
+ header#wxw-lesson-tools:has(.wxwf) kbd{display:none}
+ header#wxw-lesson-tools .wxwf{flex:1}
+ #wxw-lesson-tools .wxwf .wxwf-pencil{padding:4px 7px}
+}
+@media(max-width:520px){
+ #wxw-lesson-tools.readtools:has(.wxwf) h2{flex:1 1 0;min-width:0;font-size:14px}
+ #wxw-lesson-tools.readtools:has(.wxwf):has(button:first-child) .wxwf{flex-basis:68%}
+ #wxw-lesson-tools.readtools:has(.wxwf) h2:first-child{flex-basis:100%}
+ #wxw-lesson-tools.readtools .wxwf{order:4;flex:1 0 64%;max-width:100%}
+ #wxw-lesson-tools.readtools .wxwf+button{order:5}
+ header#wxw-lesson-tools:has(.wxwf)>button:not(#wxw-chat-open){max-width:68px;white-space:normal;padding:3px}
+ .wxwf-dialog .wxwf-panel{padding:15px;gap:12px}
+ .wxwf-dialog .wxwf-actions{flex-wrap:wrap}
+}
+
+
+@media(max-width:760px){
+ #wxw-lesson-tools.readtools:has(.wxwf){padding-top:8px;padding-bottom:8px}
+ #wxw-lesson-tools.readtools .wxwf+button{min-height:34px}
+}
+@media(max-width:350px){
+ header#wxw-lesson-tools .wxwf select{font-size:12px;padding-inline:2px}
+ header#wxw-lesson-tools .wxwf .wxwf-pencil{padding-inline:4px}
+}
