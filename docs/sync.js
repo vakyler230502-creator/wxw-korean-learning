@@ -231,8 +231,6 @@
   };
   $('retry-sync').onclick=()=>{problem='';draw();if(!backend)init()};
   window.addEventListener('online',draw);window.addEventListener('offline',draw);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
-  window.addEventListener('pagehide',flush);
   window.study={
     mark,star,starred,position,favorite,setFavorite,flush,draw,
     info:()=>({signed:!!user,status:stateTag,loaded:lessons.length>0,ready:settled}),

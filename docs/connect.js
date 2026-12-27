@@ -8,6 +8,14 @@
   const box=$('pair'), description=$('pair-description'), status=$('pair-status');
   const allow=$('pair-allow'),login=$('pair-login'),stop=$('pair-stop'),back=$('pair-back'),merge=$('pair-merge');
   box.hidden=false;
+  $('pair-title').textContent='Đã tắt đồng bộ';
+  description.textContent='Trang web chỉ dùng để đăng nhập. Tiến độ, câu đã lưu và format không truyền giữa tệp HTML, tiện ích hoặc thiết bị.';
+  status.textContent='Hãy học trực tiếp trên trang này.';
+  allow.hidden=login.hidden=back.hidden=true;
+  $('merge-line').hidden=true;
+  stop.textContent='Đóng';
+  stop.onclick=()=>{box.hidden=true;history.replaceState(null,'',location.pathname)};
+  return;
   const sync=window.study;
   let send,approved=false,allowed=[],waiting=false,preview=[],previous='',ready=false,ended=false;
   let last=0,shareFormats=false;
