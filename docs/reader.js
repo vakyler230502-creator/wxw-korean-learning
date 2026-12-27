@@ -449,8 +449,8 @@ const formats=(()=>{
       const a=make('a','Mở ChatGPT ↗');a.target='_blank';a.rel='noreferrer noopener';a.href=url.href;msg.append(a);
     }
     function keys(e){
-      if(!meta.chat||e.altKey||!e.ctrlKey||e.shiftKey||e.metaKey||e.repeat||e.isComposing||e.target?.closest?.('input,textarea,[contenteditable]'))return;
-      if(e.code==='Space'||e.key===' '||e.key==='Spacebar'){e.preventDefault();openChat()}
+      if(!meta.chat||document.documentElement.dataset.wxwExtension==='1'||e.altKey||!e.ctrlKey||e.shiftKey||e.metaKey||e.repeat||e.isComposing)return;
+      if(e.code==='Space'||e.key===' '||e.key==='Spacebar'){e.preventDefault();e.stopPropagation();openChat()}
     }
     window.addEventListener('keydown',keys,true);
     function exit(){
