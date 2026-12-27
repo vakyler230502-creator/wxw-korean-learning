@@ -95,7 +95,7 @@
   }
   function init(){
     if(backend)return;
-    if(!loading)loading=import('./backend.js?v=382').then(m=>m.connect(accountChanged)).then(b=>{
+    if(!loading)loading=import('./backend.js?v=384').then(m=>m.connect(accountChanged)).then(b=>{
       backend=b;backend.observe();
     }).catch(e=>{loading=null;failure(e)});
     return loading;
@@ -241,8 +241,7 @@
     opened(id){if(!position(id))mark(id,0);},
     async start(list){
       lessons=list;draw();
-      init();
-      if(state('web-signed-in'))await Promise.race([ready,new Promise(res=>setTimeout(res,2500))]);
+      if(state('web-signed-in')){init();await Promise.race([ready,new Promise(res=>setTimeout(res,2500))]);}
       else finish();
     }
   };
