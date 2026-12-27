@@ -20,7 +20,7 @@ function save(item){
   const a=link('Tải HTML',href(item));a.download=item.id+'.html';document.body.append(a);a.click();a.remove();
 }
 function notice(t=''){$('status').textContent=t;$('status').hidden=!t}
-function tile(i,n){
+function tile(i,n,grouped){
   const box=make('article','','card'),idx=i.demo?['coffee','travel','routine'].indexOf(i.id):n%3;
   const cover=make('div','','cover t'+idx);
   const image=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -40,12 +40,64 @@ function tile(i,n){
   if(resume){const bar=make('progress');bar.max=i.count;bar.value=Math.min(i.count,resume.index+1);bar.setAttribute('aria-label','Tiến độ');box.append(bar)}
   const bottom=make('div','','card-footer'),a=link('↓ Tải HTML',href(i),'download');a.download=i.id+'.html';
   bottom.append(link(resume?'Tiếp tục →':'Học ngay →',route(i),'primary'),a);
-  box.append(bottom);return box;
+  box.append(bottom);
+  if(grouped){
+    const text=make('div','','group-lesson-label');
+    text.append(h,box.querySelector('p'));
+    if(resume)text.append(box.querySelector('progress'));
+    box.className='group-row';
+    box.replaceChildren(make('span',String(n+1).padStart(2,'0'),'group-order'),text,star,bottom);
+  }
+  return box;
 }
+const openedGroups=new Map(),byTitle=new Intl.Collator('vi',{numeric:true,sensitivity:'base'});
+const folderName=i=>typeof i.group==='string'?i.group.trim().normalize('NFC').slice(0,80):'';
+function ordered(list){
+ const groups=new Map(),plain=[];
+ for(const i of list){
+   const name=folderName(i);
+   if(!name){plain.push(i);continue}
+   if(!groups.has(name))groups.set(name,[]);
+   groups.get(name).push(i);
+ }
+ return [...Array.from(groups.values(),part=>part.sort((a,b)=>byTitle.compare(a.title,b.title))).flat(),...plain];
+}
+function groupCards(matches,all,draw,q,recent){
+ if(recent)return matches.map(i=>draw(i,all.indexOf(i),false));
+ const result=[],groups=new Map(),plain=[];
+ for(const i of matches){
+   const name=folderName(i);
+   if(!name){plain.push(i);continue}
+   if(!groups.has(name))groups.set(name,[]);
+   groups.get(name).push(i);
+ }
+ for(const [name,rows] of groups){
+   const section=make('details','','lesson-group'),head=make('summary'),text=make('span','','folder-copy');
+   const art=make('span','','folder-icon');
+   art.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0 4h18"/></svg>';
+   const count=rows.reduce((n,i)=>n+i.count,0).toLocaleString('vi-VN');
+   text.append(make('strong',name),make('small',rows.length+' bài học · '+count+' câu'));
+   const toggle=make('span','','folder-toggle');
+   toggle.append(make('span','Mở nhóm','expand'),make('span','Thu gọn','collapse'));
+   head.append(art,text,toggle);
+   const inner=make('div','','group-lessons'),members=all.filter(i=>folderName(i)===name);
+   section.open=!!q||(openedGroups.get(name)??(groups.size===1&&plain.length===0));
+   section.append(head,inner);
+   function fill(){
+     if(section.open&&!inner.childElementCount)inner.replaceChildren(...rows.map(i=>draw(i,members.indexOf(i),true)));
+   }
+   fill();
+   head.addEventListener('click',()=>{if(!q)openedGroups.set(name,!section.open)});
+   section.ontoggle=fill;
+   result.push(section);
+ }
+ return result.concat(plain.map(i=>draw(i,all.indexOf(i),false)));
+}
+
 function render(){
   const q=fold($('search').value.trim());
   const recent=lessons.filter(seen).sort((a,b)=>seen(b).at-seen(a).at);
-  const items=(filter==='recent'?recent:lessons).filter(i=>(filter!=='favorites'||study.favorite(i.id))&&fold(i.title+' '+(i.topic||'')).includes(q));
+  const items=(filter==='recent'?recent:lessons).filter(i=>(filter!=='favorites'||study.favorite(i.id))&&fold(i.title+' '+(i.topic||'')+' '+folderName(i)).includes(q));
   const first=recent[0]||lessons[0];
   $('count-total').textContent=lessons.length;
   $('count-active').textContent=recent.length;
@@ -54,7 +106,7 @@ function render(){
   $('subtitle').textContent=recent.length?'Đang học · '+first.title+' · Câu '+(seen(first).index+1):'Đọc song ngữ, luyện nghe và lưu lại những câu bạn thích.';
   $('resume').hidden=!first;
   if(first){$('resume').href=route(first);$('resume').textContent=recent.length?'Tiếp tục học →':'Bắt đầu học →'}
-  $('shelf').replaceChildren(...items.map(i=>tile(i,lessons.indexOf(i))));
+  $('shelf').replaceChildren(...groupCards(items,lessons,tile,q,filter==='recent'));
   if(!items.length)$('shelf').append(make('p',q?'Không có bài phù hợp. Thử từ khóa khác.':filter==='favorites'?'Bấm ☆ trên một bài để lưu vào đây.':'Bài đã mở sẽ xuất hiện ở đây.','empty'));
 }
 async function get(url){
@@ -104,7 +156,7 @@ async function browse(){
    }});
  }catch(err){view=null;$('reader').hidden=true;$('library').hidden=false;notice('Chưa mở được bài. Hãy thử cập nhật hoặc tải bản HTML bên dưới.')}
 }
-const webBuild=373;
+const webBuild=374;
 async function refreshCopy(){
   const data=await window.WXW.loadCopy();
   if(!data || data.webBuild<=webBuild || document.hidden || location.search || location.hash ||
@@ -130,7 +182,7 @@ async function load(){
     if(!listed.length)listed.push(...(await get('sample/list.json')).filter(valid));
     if(!listed.length)throw Error('empty');
     await study.start(listed);
-    lessons=listed;
+    lessons=ordered(listed);
     $('collection').textContent=data.name||'Tiếng Hàn cùng WXW';
     notice();render();if(!view && location.hash)await browse();
   }catch{notice('Chưa kết nối được thư viện. Kiểm tra mạng rồi bấm Cập nhật.')}
