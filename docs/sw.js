@@ -1,4 +1,4 @@
-const version='wxw-library-v37';
+const version='wxw-library-v38';
 const scope=self.registration.scope;
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
