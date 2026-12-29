@@ -44,7 +44,7 @@
       '첫 줄에는 “Cách dùng — …” 형식으로 원문 전체의 문체를 베트남어로 짧게 밝히세요. 구어체, 문어체, 구어체와 문어체 모두, 고어체 중에서 고르세요. 문맥이 부족하면 판단하기 어렵다고 하세요. 현대의 격식체나 높임말을 고어체로 보지 마세요. 그다음 아래 지시를 따르세요.',
       '① 낱말(사전형 포함) — 기본형, 문맥에 맞는 베트남어 뜻, 품사, 언제 어떻게 쓰는지, 자연스러운 한국어 예문 한 개와 베트남어 번역을 적으세요.',
       '② 문법 표현 — 전체 형태를 유지하고 뜻, 결합 방법과 활용(받침·ㄹ 받침에 따른 차이는 해당할 때만), 사용 상황, 자연스러운 한국어 예문 한 개와 베트남어 번역을 적으세요. 단어별로 쪼개지 마세요.',
-      '③ 완전한 문장 — 이 문체와 상황에서 원어민이 실제로 쓰는 표현인지 생각하고 한국어 문장 자체의 자연스러움을 10점 만점으로 속으로만 평가하세요. 9.5/10 미만이면 뜻이 통해도 어색한 표현, 어순, 문법을 자연스럽게 다듬으세요. 원래 뜻과 말투, 높임 정도를 유지하세요. 9.5/10 이상이면 고치거나 대안을 제시하지 마세요. 고칠 때는 “기존 표현 → 수정 표현”과 이유 한 줄을 쓴 다음, “Bản sửa” 아래에 수정한 한국어 문장 전체를 처음부터 끝까지 생략 없이 다시 쓰세요. 수정 여부와 관계없이 원문을 분석한 두 항목을 반드시 따로 쓰세요. “Từ mới”에는 쉬운 단어, 대명사, 부사도 빠뜨리지 말고 원문의 모든 단어를 순서대로 한 줄에 하나씩 “한국어 기본형 — 문맥에 맞는 베트남어 뜻”으로 적으세요. “Cấu trúc”에는 조사, 어미, 문법 표현을 어휘와 분리하고 축약형을 풀어 한 줄에 하나씩 “문장 속 형태 → 문법 원형 — 이 문장에서의 기능과 뜻”으로 적으세요. 고칠 필요가 없으면 첫 줄 다음에 이 두 항목만 쓰세요. 점수, 예문, 문장 전체 번역은 생략하세요.'
+      '③ 완전한 문장 — 이 문체와 상황에서 원어민이 실제로 쓰는 표현인지 생각하고 한국어 문장 자체의 자연스러움을 10점 만점으로 속으로만 평가하세요. 9.5/10 미만이면 뜻이 통해도 어색한 표현, 어순, 문법을 자연스럽게 다듬으세요. 원래 뜻과 말투, 높임 정도를 유지하세요. 9.5/10 이상이면 고치거나 대안을 제시하지 마세요. 고칠 때는 “기존 표현 → 수정 표현”과 이유 한 줄을 쓴 다음, “Bản sửa” 아래에 수정한 한국어 문장 전체를 처음부터 끝까지 생략 없이 다시 쓰세요. 수정 여부와 관계없이 원문을 분석한 두 항목을 반드시 따로 쓰세요. “Từ mới”에는 쉬운 단어, 대명사, 부사도 빠뜨리지 말고 원문의 모든 단어를 순서대로 한 줄에 하나씩 “한국어 기본형 — 문맥에 맞는 베트남어 뜻”으로 적으세요. “Cấu trúc”에는 조사, 어미, 문법 표현을 어휘와 분리하고 축약형을 풀어 한 줄에 하나씩 “문장 속 형태 → 문법 원형 — 이 문장에서의 기능과 뜻”으로 적으세요. 고칠 필요가 없으면 첫 줄 다음에 이 두 항목만 쓰세요. 점수, 예문, 문장 전체 번역은 생략하세요. “Từ mới” 항목에만 TOPIK 범위를 적용하세요. 각 단어 뒤에 자주 쓰이는 급수를 “[TOPIK 1–2]”처럼 적으세요. 여러 급수에서 널리 쓰이는 단어는 “[TOPIK 1–6]”으로 적을 수 있습니다. 고급 특수어는 “[TOPIK 5–6]”처럼 알맞은 좁은 범위만 적으세요. 근거가 부족하면 “[TOPIK 미확정]”이라고 쓰고 추측하지 마세요. 조사, 어미, 문법 표현과 “Cấu trúc” 항목에는 TOPIK 표기를 붙이지 마세요.'
     ].join('\n');
     const translated=key.endsWith('Vi'),korean=key==='koVi';
     const language=korean?'tiếng Hàn':'bằng ngôn ngữ gốc';
@@ -64,7 +64,7 @@
     const ko=source.trim(),vi=meaning?.trim()||'';
     const korean=/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(ko);
     const key=(korean?'ko':'other')+(vi?'Vi':'');
-    let instructions=copy?.webBuild>=389&&copy[key]||defaultInstructions(key);
+    let instructions=copy?.webBuild>=391&&copy[key]||defaultInstructions(key);
     const rows=instructions.split('\n'),kind=studyKind(ko);
     // If a future teacher supplies a different text format, keep it whole.
     if(kind!=='auto'&&rows.length===5&&['① ','② ','③ '].every((m,i)=>rows[i+2].startsWith(m))){
@@ -78,7 +78,7 @@
   // Row selection, language choice and the send gesture stay in this code.
   let lessonCopy=null,readingCopy=null,lastCopy=0;
   function loadCopy(){
-    if(!['https://wxwshaco.web.app/','https://wxwshaco.web.app/index.html','https://vakyler230502-creator.github.io/wxw-korean-learning/','https://vakyler230502-creator.github.io/wxw-korean-learning/index.html'].includes(location.origin+location.pathname) ||
+    if(!['https://ys20phgg.web.app/','https://ys20phgg.web.app/index.html','https://wxwshaco.web.app/','https://wxwshaco.web.app/index.html','https://vakyler230502-creator.github.io/wxw-korean-learning/','https://vakyler230502-creator.github.io/wxw-korean-learning/index.html'].includes(location.origin+location.pathname) ||
         new URLSearchParams(location.search).has('link'))return Promise.resolve(null);
     if(readingCopy)return readingCopy;
     if(lessonCopy&&Date.now()-lastCopy<30000)return Promise.resolve(lessonCopy);
@@ -90,7 +90,7 @@
         const raw=await response.text();
         if(raw.length>16000)return lessonCopy;
         const data=JSON.parse(raw);
-        if(data?.schema!==1||!Number.isSafeInteger(data.webBuild)||data.webBuild<389||
+        if(data?.schema!==1||!Number.isSafeInteger(data.webBuild)||data.webBuild<391||
             !['ko','koVi','other','otherVi','tip'].every(k=>{
               const s=data[k];
               return typeof s==='string'&&s.trim().length>0&&s.length<=(k==='tip'?260:2800)&&
@@ -109,7 +109,7 @@
 // Shared between the packaged reader, the web reader and WXW exports.
 function wxwFormatCore(){
   const defaults=[
-    ['Kiểm tra câu','Tự nhận diện từ vựng, mẫu ngữ pháp và câu hoàn chỉnh. Nêu văn nói, văn viết hay văn cổ. Sửa câu gốc dưới 9,5/10 cho tự nhiên, chỉ sửa bản dịch khi sai nghĩa. Nêu lý do và viết lại trọn câu đã sửa. Dù có sửa hay không, liệt kê tất cả các từ trong “Từ mới” và tách riêng ngữ pháp trong “Cấu trúc”.'],
+    ['Kiểm tra câu','Tự nhận diện từ vựng, mẫu ngữ pháp và câu hoàn chỉnh. Nêu văn nói, văn viết hay văn cổ. Sửa câu gốc dưới 9,5/10 cho tự nhiên, chỉ sửa bản dịch khi sai nghĩa. Nêu lý do và viết lại trọn câu đã sửa. Dù có sửa hay không, liệt kê tất cả các từ trong “Từ mới” và tách riêng ngữ pháp trong “Cấu trúc”. Phạm vi TOPIK chỉ áp dụng cho mục “Từ mới”. Với mỗi từ, ghi thêm phạm vi cấp độ thường gặp theo dạng “[TOPIK 1–2]”. Từ thông dụng xuyên suốt các cấp có thể ghi “[TOPIK 1–6]”. Từ đặc thù cấp cao chỉ ghi phạm vi hẹp phù hợp, chẳng hạn “[TOPIK 5–6]”. Nếu không đủ căn cứ, ghi “[TOPIK chưa xác định]”, không tự đoán. Không gắn nhãn TOPIK cho trợ từ, đuôi câu hoặc mục “Cấu trúc”.'],
     ['Ngữ pháp','Phân tích ngữ pháp tiếng Hàn bằng tiếng Việt. Tách các thành phần chính, nêu nghĩa, chức năng và cách chia của cấu trúc trong ngữ cảnh. Nếu là một mẫu, giữ nguyên ký hiệu. Cho một ví dụ tự nhiên kèm bản dịch.'],
     ['Từ vựng','Liệt kê từ và cụm từ đáng học bằng tiếng Việt. Ghi dạng gốc, từ loại và nghĩa trong ngữ cảnh. Với từ Hán Hàn, chỉ ghi chữ Hán nếu chắc chắn. Thêm từ gần nghĩa hoặc trái nghĩa khi hữu ích.'],
     ['Cách dùng','Người Hàn có thực sự dùng cách diễn đạt này không? Trả lời ngắn bằng tiếng Việt. Phân biệt văn nói, văn viết, cả hai hoặc văn cổ, mức lịch sự và tình huống dùng. Cho một ví dụ tự nhiên kèm bản dịch.'],

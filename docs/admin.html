@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/; connect-src 'self' https://www.gstatic.com/firebasejs/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://wxw-study-230502.firebaseapp.com; object-src 'none'; base-uri 'none'; img-src 'self' data:; form-action 'none'">
-<title>WXW Shaco · Quản trị tài khoản</title>
+<title>WXW Yasuo · Quản trị tài khoản</title>
 <link rel="icon" type="image/png" href="icon128.png"><link rel="stylesheet" href="home.css?v=388">
 <style>
 .admin-shell{width:min(1180px,calc(100% - 32px));margin:28px auto 60px}
@@ -17,7 +17,7 @@
 </style>
 </head>
 <body>
-<header><nav class="nav" aria-label="Điều hướng chính"><a class="brand" href="./"><svg aria-hidden="true" class="mark" viewBox="0 0 40 44"><path fill="url(#metal)" fill-rule="evenodd" d="M20 1C16 9 2 14 2 25a10 10 0 0 0 16 7l-4 9h12l-4-9a10 10 0 0 0 16-7C38 14 24 9 20 1Zm0 10c-1 8-4 10-11 12 7 1 9 3 11 9 2-6 4-8 11-9-7-2-10-4-11-12Z"/><path fill="#f6daaa" d="m20 18 2 5-2 4-2-4Z"/></svg>WXW <span>Shaco</span></a><div class="admin-actions"><a class="upload" href="./">← Thư viện</a><button id="logout" type="button" hidden>Đăng xuất</button></div></nav></header>
+<header><nav class="nav" aria-label="Điều hướng chính"><a class="brand" href="./"><svg aria-hidden="true" class="mark" viewBox="0 0 40 44"><path fill="url(#metal)" fill-rule="evenodd" d="M20 1C16 9 2 14 2 25a10 10 0 0 0 16 7l-4 9h12l-4-9a10 10 0 0 0 16-7C38 14 24 9 20 1Zm0 10c-1 8-4 10-11 12 7 1 9 3 11 9 2-6 4-8 11-9-7-2-10-4-11-12Z"/><path fill="#f6daaa" d="m20 18 2 5-2 4-2-4Z"/></svg>WXW <span>Yasuo</span></a><div class="admin-actions"><a class="upload" href="./">← Thư viện</a><button id="logout" type="button" hidden>Đăng xuất</button></div></nav></header>
 <main class="admin-shell">
 <section id="access" class="admin-card"><h1>Quản trị tài khoản</h1><p>Đăng nhập bằng tài khoản quản trị để xem hoạt động của người dùng WXW.</p><p id="access-message" class="admin-message" role="status"></p><button id="login" class="cta" type="button">Đăng nhập Google</button></section>
 <section id="dashboard" hidden><div class="admin-head"><div><h1>Bảng quản trị WXW</h1><p id="admin-identity"></p></div><div class="admin-actions"><button id="refresh" type="button">Cập nhật</button><a class="upload" href="./">← Về thư viện</a></div></div>

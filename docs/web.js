@@ -237,7 +237,7 @@ function render(){
 }
 async function get(url){
   // The publisher keeps a single public catalogue and audio store on Pages.
-  const source=location.origin==='https://wxwshaco.web.app' && (url.startsWith('data/')||url.startsWith('library.json?'))
+  const source=['https://ys20phgg.web.app','https://wxwshaco.web.app'].includes(location.origin) && (url.startsWith('data/')||url.startsWith('library.json?'))
       ? 'https://vakyler230502-creator.github.io/wxw-korean-learning/'+url : url;
   const r=await fetch(source,{cache:url.startsWith('data/')?'default':'no-store',credentials:'omit'});
   if(!r.ok)throw Error('HTTP '+r.status);
@@ -279,13 +279,13 @@ async function browse(){
    document.title=item.title+' · WXW';
    read(item,rows,{scope:'web/',leave:()=>{
      if(screenToggle)$('share').after(screenToggle);
-     view=null;$('library').hidden=false;document.title='WXW Shaco · Thư viện bài học';
+     view=null;$('library').hidden=false;document.title='WXW Yasuo · Thư viện bài học';
      if(!active.closing){history.replaceState(null,'',location.pathname+location.search);render();window.scrollTo(0,lastY);refreshCopy()}
    }});
    if(screenToggle)$('wxw-lesson-tools').append(screenToggle);
  }catch(err){view=null;$('reader').hidden=true;$('library').hidden=false;notice('Chưa mở được bài. Hãy thử cập nhật rồi mở lại.')}
 }
-const webBuild=389;
+const webBuild=392;
 async function refreshCopy(){
   const data=await window.WXW.loadCopy();
   if(!data || data.webBuild<=webBuild || document.hidden || location.search || location.hash ||
@@ -318,7 +318,7 @@ async function load(){
   finally{$('refresh').disabled=false}
 }
 $('share').onclick=async()=>{
- const url='https://wxwshaco.web.app/';
+ const url='https://ys20phgg.web.app/';
  try{await navigator.clipboard.writeText(url);$('share').classList.add('copied');$('share').setAttribute('aria-label','Đã sao chép');$('share').querySelector('span').textContent='Đã sao chép';
  setTimeout(()=>{$('share').classList.remove('copied');$('share').setAttribute('aria-label','Chia sẻ thư viện');$('share').querySelector('span').textContent='Chia sẻ'},2200)}
  catch{prompt('Sao chép liên kết trang học',url)}
