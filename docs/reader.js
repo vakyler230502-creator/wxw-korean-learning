@@ -65,12 +65,9 @@
     const korean=/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(ko);
     const key=(korean?'ko':'other')+(vi?'Vi':'');
     let instructions=copy?.webBuild>=391&&copy[key]||defaultInstructions(key);
-    const rows=instructions.split('\n'),kind=studyKind(ko);
-    // If a future teacher supplies a different text format, keep it whole.
-    if(kind!=='auto'&&rows.length===5&&['① ','② ','③ '].every((m,i)=>rows[i+2].startsWith(m))){
-      const rule=rows[{word:2,grammar:3,sentence:4}[kind]].slice(2);
-      instructions=(key==='ko'?'베트남어로 간결하게 답하세요. ':'Trả lời ngắn bằng tiếng Việt. ')+rows[1]+'\n'+rule;
-    }
+    // Keep the complete Format 01 rubric. Do not shorten it by detected item type,
+    // because the response must always contain both Từ mới and Cấu trúc,
+    // including TOPIK ranges for both sections.
     const label=korean?(vi?'Tiếng Hàn: ':''):'Nguyên văn: ';
     return instructions+'\n\n'+label+ko+(vi?'\nTiếng Việt: '+vi:'');
   }
