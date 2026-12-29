@@ -445,6 +445,13 @@ const formats=(()=>{
       if(!direct&&!chat.dispatchEvent(new CustomEvent('wxw-open-chat',{detail:text,cancelable:true})))return;
       if(!text&&popup&&!popup.closed){try{popup.close()}catch{}popup=null;return}
       const url=new URL('https://chatgpt.com/');if(text)url.searchParams.set('q',text);
+      // Mobile browsers do not reliably support desktop popup features. Open a normal tab,
+      // then fall back to the current tab if the browser blocks it.
+      const mobile=matchMedia('(max-width:740px)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+      if(mobile){
+        try{popup=window.open(url.href,'_blank');if(popup){popup.focus?.();return}}catch{popup=null}
+        location.assign(url.href);return;
+      }
       try{
         if(popup&&!popup.closed){if(text)popup.location.href=url.href;popup.focus();return}
       }catch{popup=null}
