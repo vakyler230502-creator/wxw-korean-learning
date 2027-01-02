@@ -1,0 +1,20 @@
+.brand{color:white;text-decoration:none}.brand:hover span{text-decoration:underline}
+dialog{width:min(920px,96vw);max-height:94dvh;line-height:1.62}
+dialog header{z-index:1}#resultBody p{margin:.55em 0;white-space:pre-line}
+.refs,.filters,.question-head,.nums{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.refs{gap:20px}.filters select{background:#f6f9fc;border-color:#cdd9e2;color:#1d3951;max-width:100%}
+.nums{margin:14px 0;gap:6px}.nums button{height:33px;min-width:36px;padding:0 6px}
+button.empty,button.written{background:#f3f6f9;color:#1e374f;border-color:#d7e1e9}
+button.ok,.right{background:#e1f7f0;color:#085d4c;border-color:#a2dbcf}
+button.wrong,.failed{background:#fff0ee;color:#902c26;border-color:#f0c2b9}
+button.pending,.warn{background:#fff4d8;color:#7a4815;border-color:#dfbc77}
+.warn,.check{padding:12px 16px;border-radius:8px}.check{background:#f2f6fa;margin-bottom:16px}
+.nums [aria-pressed=true]{outline:2px solid #193e5a;outline-offset:1px}
+.question-head{justify-content:space-between;border-top:1px solid var(--line);margin-top:16px}
+h3,h4{margin:14px 0 4px}.korean{font:16px/1.8 "Malgun Gothic","Segoe UI",sans-serif;white-space:pre-line}
+blockquote{margin:10px 0;padding:10px 16px;border-left:4px solid #159783;background:#f0f9f7}
+details,.choice{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:650;color:#13596b}small{font-size:14px}article{padding-bottom:20px}
+.trapRow{display:flex;gap:12px;margin:10px 0;align-items:baseline}
+.trapRow button{padding:0 8px;height:30px}.shortlist summary{margin-bottom:6px}
+@media(max-width:580px){#resultBody{padding:0 12px}.refs{gap:10px}.filters select{flex:1;min-width:0}.nums button{min-width:30px}.brand{margin:0}}

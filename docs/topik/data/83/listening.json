@@ -1,0 +1,3074 @@
+{
+ "section": "listening",
+ "titles": [
+  "Dạng bài",
+  "Yêu cầu cụ thể",
+  "Bối cảnh và chủ đề",
+  "Mạch thông tin",
+  "Điểm phải nghe hoặc đọc",
+  "Diễn giải từng ý",
+  "Ý chính",
+  "Chi tiết phụ",
+  "Từ khóa và cách diễn đạt lại",
+  "Tín hiệu ngôn ngữ",
+  "Bằng chứng gốc",
+  "Vì sao đáp án đúng",
+  "Đối chiếu bốn lựa chọn",
+  "Phương án gần đúng",
+  "Lý do loại trừ",
+  "Bẫy của câu",
+  "Vì sao dễ nhầm",
+  "Mức độ rủi ro",
+  "Câu tự kiểm",
+  "Điều kiện loại bẫy",
+  "Các bước giải",
+  "Cách xử lý nhanh",
+  "Từ chưa biết",
+  "So sánh chủ thể hành động phạm vi",
+  "Lỗi cần tránh",
+  "Bài học chính",
+  "Quy tắc áp dụng lại",
+  "Câu tương tự",
+  "Ngoại lệ",
+  "Tóm tắt ôn tập"
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "source": "여자: 지금 전시장에 들어갈 수 있어요? 남자: 잠시만 기다려 주세요. 곧 입장 시작합니다. 여자: 네, 알겠습니다.",
+   "choices": [
+    "Chờ vào phòng triển lãm, nhân viên giơ tay ra hiệu đợi",
+    "Giao dịch ở quầy bán hàng",
+    "Xem sách với nhân viên",
+    "Đang xem đồ trưng bày"
+   ],
+   "correct": 1,
+   "shared": [],
+   "items": [
+    "Dạng bài chọn hình khớp với hội thoại ở nơi triển lãm.",
+    "Cần nhận ra họ đang chờ để được vào bên trong.",
+    "Hai người trao đổi tại lối vào khu triển lãm.",
+    "Người nữ hỏi có thể vào chưa, người nam bảo chờ một lát.",
+    "Nghe câu hỏi về thời điểm vào và lời yêu cầu chờ.",
+    "Người nữ hỏi giờ có thể vào triển lãm, nhân viên đáp sắp bắt đầu.",
+    "Ý chính là khách đang đợi đến lượt vào triển lãm.",
+    "Chi tiết phụ là việc bắt đầu cho khách vào sẽ diễn ra sớm.",
+    "잠시만 기다려 주세요 nghĩa là xin vui lòng chờ một lát.",
+    "곧 입장 시작합니다 báo hiệu việc vào cửa sắp bắt đầu.",
+    "잠시만 기다려 주세요. Nghĩa là xin vui lòng chờ một lát.",
+    "Chọn cảnh chờ vào vì người nam yêu cầu đợi trước khi vào.",
+    "Lựa chọn một khớp lời nghe, ba lựa chọn còn lại không có tình tiết chờ vào.",
+    "Không có lựa chọn gần đúng khác vì hội thoại nêu rõ việc vào cửa.",
+    "Giao dịch, xem sách và xem vật trưng bày đều không được nhắc đến.",
+    "Bẫy là chọn cảnh đang xem triển lãm thay vì còn chờ vào.",
+    "Dễ nhầm vì chủ đề đều liên quan đến khu triển lãm.",
+    "Rủi ro nhầm thấp nếu chú ý lời yêu cầu chờ.",
+    "Tự hỏi khách đã vào trong hay vẫn đang đợi.",
+    "Loại cảnh xem đồ bên trong vì chưa bắt đầu cho vào.",
+    "Nghe câu hỏi, xác định lời đáp, rồi đối chiếu hành động trong hình.",
+    "Bắt từ 기다려 주세요 để nhận ra cảnh chờ.",
+    "입장 là vào cửa, 곧 là sắp sửa.",
+    "Người nữ hỏi, người nam trả lời với vai trò hướng dẫn chờ.",
+    "Đừng suy ra họ đã bước vào khu triển lãm.",
+    "Lời yêu cầu chờ xác định thời điểm chưa được vào.",
+    "Khi nghe xin chờ và sắp bắt đầu, chọn cảnh đang đợi vào.",
+    "Một khách hỏi giờ vào, nhân viên đề nghị chờ một lát.",
+    "Hội thoại không cho biết có hàng người hay nhân viên giơ tay.",
+    "Chọn cảnh chờ ở lối vào trước khi bắt đầu tiếp khách."
+   ],
+   "options": [
+    "Chờ vào phòng triển lãm. Khớp yêu cầu chờ và sắp bắt đầu vào, nhưng động tác giơ tay không có trong lời nghe.",
+    "Giao dịch ở quầy bán hàng. Hội thoại không nhắc mua bán.",
+    "Xem sách với nhân viên. Hội thoại không nhắc sách.",
+    "Đang xem đồ trưng bày. Họ còn chờ vào nên chưa ở trong phòng."
+   ],
+   "traps": [
+    "",
+    "Sai bối cảnh mua bán",
+    "Sai vật thể được nhắc",
+    "Nhầm chờ vào với đang xem"
+   ],
+   "evidence": "잠시만 기다려 주세요"
+  },
+  {
+   "n": 2,
+   "source": "남자: 아, 무거워. 이 화분은 어디에 놓을까? 여자: 여기 창문 앞은 어때? 남자: 그래. 거기가 좋겠다.",
+   "choices": [
+    "Nam bưng chậu cây, nữ chỉ vị trí gần cửa sổ",
+    "Cả hai ngồi bên chậu cây",
+    "Mỗi người mang một chậu cây",
+    "Cả hai đứng nói chuyện giữa các chậu cây"
+   ],
+   "correct": 1,
+   "shared": [],
+   "items": [
+    "Dạng bài chọn hình khớp với cuộc trò chuyện về chậu cây.",
+    "Cần xác định ai đang bưng chậu và họ định đặt ở đâu.",
+    "Hai người cùng bàn chỗ đặt một chậu cây.",
+    "Người nam hỏi vị trí, người nữ gợi ý trước cửa sổ và anh đồng ý.",
+    "Chú ý câu hỏi 어디에 놓을까 và đề xuất 여기 창문 앞.",
+    "Người nam nói chậu nặng, người nữ đề nghị đặt trước cửa sổ.",
+    "Ý chính là chọn vị trí đặt chậu cây trước cửa sổ.",
+    "Chi tiết phụ là người nam nhận xét chậu cây nặng.",
+    "어디에 놓을까 nghĩa là đặt ở đâu nhỉ.",
+    "창문 앞은 어때 là trước cửa sổ thì sao.",
+    "여기 창문 앞은 어때? Nghĩa là chỗ này trước cửa sổ thì sao?",
+    "Chọn cảnh đặt một chậu cây trước cửa sổ. Lời nghe xác nhận vị trí này, không xác nhận ai đang bưng chậu.",
+    "① khớp vị trí được nêu, nhưng chi tiết người nam bưng chậu là suy luận từ câu 무거워, không phải thông tin chắc chắn.",
+    "②, ③ và ④ thêm tư thế ngồi hoặc số lượng chậu không có trong lời nghe.",
+    "Không có chi tiết họ ngồi, mang hai chậu, hoặc đứng giữa nhiều chậu.",
+    "Bẫy là suy ra có nhiều chậu từ một chậu được nhắc đến.",
+    "Dễ nhầm vì các hình đều có thể đặt chậu cây trong cảnh.",
+    "Rủi ro nhầm thấp nếu nghe rõ một chậu và vị trí cửa sổ.",
+    "Tự hỏi ai đang mang chậu và vị trí nào được đề xuất.",
+    "Loại hình có hai chậu vì hội thoại chỉ nhắc một chậu.",
+    "Nghe câu hỏi vị trí, bắt lời gợi ý rồi đối chiếu hình.",
+    "Bắt từ 화분 và 창문 앞 để chọn nhanh.",
+    "놓다 là đặt, 화분 là chậu cây.",
+    "Người nam hỏi chỗ đặt, người nữ đề xuất trước cửa sổ.",
+    "Đừng đổi người mang chậu hoặc thêm số lượng chậu.",
+    "Lời đồng ý 그래 xác nhận vị trí người nữ vừa gợi ý.",
+    "Khi nghe đề xuất nơi đặt và lời đồng ý, tìm cảnh đang bố trí chậu.",
+    "Một người hỏi chỗ đặt đồ, người kia chỉ ra vị trí thích hợp.",
+    "Không có thông tin về việc họ ngồi hay có thêm chậu cây.",
+    "Một chậu được mang và dự định đặt trước cửa sổ."
+   ],
+   "options": [
+    "Nam bưng chậu cây, nữ chỉ vị trí gần cửa sổ. Vị trí khớp lời nghe, nhưng hành động bưng không được xác nhận.",
+    "Cả hai ngồi bên chậu cây. Hội thoại không nói họ ngồi.",
+    "Mỗi người mang một chậu cây. Chỉ có một chậu được nhắc đến.",
+    "Cả hai đứng nói chuyện giữa các chậu cây. Không có thông tin về nhiều chậu."
+   ],
+   "traps": [
+    "",
+    "Thêm tư thế ngồi",
+    "Tăng số lượng chậu",
+    "Thêm nhiều chậu không có trong lời nghe"
+   ],
+   "evidence": "여기 창문 앞은 어때?"
+  },
+  {
+   "n": 3,
+   "source": "남자: 외국인 관광객들이 한국을 방문하는 목적은 '휴가'가 가장 많았습니다. 다음으로 '사업'과 '친척 방문'이 뒤를 이었는데요. 그렇다면 외국인 관광객들은 누구와 함께 한국에 올까요? '가족이나 친구'가 54%로 가장 많았고, '혼자'가 33%, '동료'가 10%로 나타났습니다.",
+   "choices": [
+    "Công việc trước nghỉ phép",
+    "Nghỉ phép rồi thăm thân rồi công việc",
+    "Gia đình hoặc bạn bè 54%, một mình 33%, đồng nghiệp 10%",
+    "Gia đình hoặc bạn bè 54%, đồng nghiệp 33%, một mình 10%"
+   ],
+   "correct": 3,
+   "shared": [],
+   "items": [
+    "Thông tin được trình bày bằng lời nghe và các tỷ lệ.",
+    "Chọn thứ tự tỷ lệ người đi cùng khách du lịch.",
+    "Chủ đề là người nước ngoài đến Hàn Quốc cùng ai.",
+    "Lời nghe nêu gia đình hoặc bạn bè, một mình, đồng nghiệp.",
+    "Cần ghép đúng từng nhóm người với phần trăm tương ứng.",
+    "Gia đình hoặc bạn bè đứng đầu với 54 phần trăm.",
+    "Nhóm đi cùng gia đình hoặc bạn bè chiếm tỷ lệ cao nhất.",
+    "Người đi một mình chiếm 33 phần trăm, đồng nghiệp 10 phần trăm.",
+    "가족이나 친구 là gia đình hoặc bạn bè, 혼자 là một mình.",
+    "가장 많았고 báo hiệu nhóm có tỷ lệ lớn nhất.",
+    "가족이나 친구가 54%로 가장 많았고 — gia đình hoặc bạn bè chiếm nhiều nhất với 54%.",
+    "Đáp án ③ khớp cả ba nhóm và tỷ lệ được nêu.",
+    "① sai thứ tự mục đích, không trả lời tỷ lệ người đi cùng. ② cũng nói về mục đích chuyến đi. ③ khớp lời nghe. ④ đổi tỷ lệ của một mình và đồng nghiệp.",
+    "④ gần đúng vì giữ 54% cho gia đình hoặc bạn bè.",
+    "① và ② nhầm mục đích chuyến đi với người đi cùng. ④ gán sai tỷ lệ cho hai nhóm còn lại.",
+    "Bẫy là tráo tỷ lệ 33% và 10% giữa hai nhóm.",
+    "Các lựa chọn dễ lẫn vì đều nhắc đến những thông tin trong bài nghe.",
+    "Rủi ro vừa phải nếu chỉ nhớ số mà quên nhóm tương ứng.",
+    "Tự kiểm tra xem 33% thuộc nhóm nào và 10% thuộc nhóm nào.",
+    "Giữ nguyên thứ tự nhóm đi cùng và tỷ lệ trong câu nghe.",
+    "Nghe tên nhóm, ghi tỷ lệ cạnh nhóm, rồi đối chiếu lựa chọn.",
+    "Chú ý cụm chỉ người đi cùng sau câu hỏi 누구와 함께.",
+    "뒤를 이었는데요 nghĩa là theo sau trong thứ tự được nhắc đến.",
+    "Phân biệt người đi cùng với mục đích đến Hàn Quốc.",
+    "Đừng lấy thông tin về nghỉ phép, kinh doanh làm tỷ lệ đi cùng.",
+    "Ghi nhớ gia đình hoặc bạn bè 54%, một mình 33%, đồng nghiệp 10%.",
+    "Khi nghe thống kê, ghép mỗi danh từ với con số ngay sau đó.",
+    "Một câu tương tự có thể hỏi tỷ lệ khách đi cùng gia đình.",
+    "Không suy thêm nhóm khác ngoài các nhóm được lời nghe nêu.",
+    "Chọn gia đình hoặc bạn bè 54%, một mình 33%, đồng nghiệp 10%."
+   ],
+   "options": [
+    "Công việc đứng trước nghỉ phép. Sai vì nói về mục đích, không phải người đi cùng.",
+    "Nghỉ phép, rồi thăm thân, rồi công việc. Sai vì đây không phải thứ tự tỷ lệ người đi cùng.",
+    "Gia đình hoặc bạn bè 54%, một mình 33%, đồng nghiệp 10%. Đúng theo lời nghe.",
+    "Gia đình hoặc bạn bè 54%, đồng nghiệp 33%, một mình 10%. Sai vì tráo tỷ lệ của đồng nghiệp và người đi một mình."
+   ],
+   "traps": [
+    "Nhầm mục đích với người đi cùng",
+    "Nhầm thứ tự mục đích",
+    "",
+    "Tráo tỷ lệ 33% và 10%"
+   ],
+   "evidence": "가족이나 친구'가 54%로 가장 많았고"
+  },
+  {
+   "n": 4,
+   "source": "여자: 민수야, 내가 빌려 준 책 읽고 있어? 재미있지? 남자: 응. 재미있어. 근데 언제까지 돌려주면 돼? 여자: ____________________________________________________",
+   "choices": [
+    "어제 다 읽었어.",
+    "천천히 읽고 돌려줘.",
+    "책 읽을 시간이 없었어.",
+    "재미있는 책 좀 추천해 줘."
+   ],
+   "correct": 2,
+   "shared": [],
+   "items": [
+    "Dạng bài hỏi đáp về hạn trả sách đã mượn.",
+    "Người nam hỏi cần trả sách vào lúc nào.",
+    "Hai người nói về cuốn sách người nữ cho mượn.",
+    "Người nữ hỏi sách có thú vị không, nam nói có rồi hỏi hạn trả.",
+    "Cần nghe câu đáp nói khi nào hoặc cách nào trả sách.",
+    "Người nữ hỏi sách đã đọc chưa. Người nam hỏi hạn trả.",
+    "Ý chính là người nữ cho biết cách trả sách.",
+    "Chi tiết phụ là người nam thấy cuốn sách thú vị.",
+    "언제까지 nghĩa là đến khi nào, 돌려주다 là trả lại.",
+    "Câu hỏi trực tiếp về thời hạn cần câu đáp chỉ dẫn lúc trả.",
+    "“천천히 읽고 돌려줘.” nghĩa là “Cứ đọc thong thả rồi trả lại nhé.”",
+    "Chọn câu này vì bảo người nam đọc từ từ rồi trả sách.",
+    "① nói đã đọc xong hôm qua, không trả lời cách trả. ② bảo đọc thong thả rồi trả. ③ nói không có thời gian đọc. ④ xin giới thiệu sách.",
+    "① nhắc việc đọc xong nhưng không nêu hạn trả.",
+    "③ nói về thời gian đọc, ④ yêu cầu gợi ý sách, đều lệch câu hỏi.",
+    "Bẫy là chọn câu có nhắc sách hoặc việc đọc nhưng không đáp hạn trả.",
+    "Dễ nhầm vì cả bốn lựa chọn đều liên quan đến sách hoặc đọc.",
+    "Rủi ro vừa phải nếu chỉ bắt từ khóa 책 mà bỏ qua ý hỏi.",
+    "Hãy tự hỏi lựa chọn nào chỉ dẫn việc trả cuốn sách này.",
+    "Loại câu kể việc đọc hoặc yêu cầu sách khác thay vì hướng dẫn trả.",
+    "Nhận diện câu hỏi thời hạn, rồi tìm lời đáp nêu cách trả.",
+    "Nghe 돌려주면 và chọn lời có 돌려줘.",
+    "돌려주다 nghĩa là trả lại đồ đã mượn.",
+    "Người nam là người hỏi. Người nữ là người cho mượn và đáp.",
+    "Đừng nhầm câu hỏi hạn trả với câu hỏi sách có hay không.",
+    "Một câu đáp có thể cho phép người mượn đọc thong thả.",
+    "Với câu hỏi 언제까지, tìm lời cho biết thời điểm hoặc cách thu xếp.",
+    "Nếu được hỏi khi nào trả đồ mượn, có thể đáp cứ dùng thoải mái rồi trả.",
+    "Nếu người cho mượn nêu ngày cụ thể, ưu tiên ngày đó thay lời cho phép chung.",
+    "Câu hỏi về hạn trả, đáp án cho phép đọc thong thả rồi trả."
+   ],
+   "options": [
+    "Đã đọc xong hôm qua, nhưng không trả lời cách hay hạn trả sách.",
+    "Cứ đọc thong thả rồi trả lại nhé, phù hợp với câu hỏi về hạn trả.",
+    "Không có thời gian đọc sách, chỉ nói về thời gian đọc chứ không đáp hạn trả.",
+    "Hãy giới thiệu cho tôi một cuốn sách thú vị, chuyển sang xin gợi ý sách."
+   ],
+   "traps": [
+    "Lẫn việc đọc xong với trả sách",
+    "",
+    "Lạc sang thời gian đọc",
+    "Đổi sang xin gợi ý"
+   ],
+   "evidence": "언제까지 돌려주면 돼?"
+  },
+  {
+   "n": 5,
+   "source": "남자: 아직도 아르바이트를 못 구했어요. 여자: 학교 앞 식당에서 일할 사람을 찾던데요. 남자: ____________________________________________________",
+   "choices": [
+    "그래요? 한번 가 봐야겠어요.",
+    "그럼요. 내일부터 일하기로 했어요.",
+    "정말요? 힘들면 언제든지 그만두세요.",
+    "맞아요. 좋은 곳을 구해서 기분이 좋아요."
+   ],
+   "correct": 1,
+   "shared": [],
+   "items": [
+    "Dạng bài đáp lại thông tin tuyển người làm thêm.",
+    "Người nam cần phản hồi tin có chỗ đang tìm nhân viên.",
+    "Bối cảnh là tìm việc làm thêm gần trường.",
+    "Nam nói chưa tìm được việc. Nữ báo nhà hàng trước trường đang tìm người.",
+    "Cần nghe phản hồi thể hiện quan tâm và dự định tìm hiểu.",
+    "Người nữ cung cấp tin tuyển dụng. Người nam nên phản hồi tin mới nhận.",
+    "Ý chính là người nam sẽ đến tìm hiểu cơ hội việc làm.",
+    "Nhà hàng nằm trước cổng trường và đang tìm người làm.",
+    "찾던데요 nghĩa là nghe nói đang tìm người. 한번 가 보다 là thử đến xem.",
+    "Tin tuyển người thường được đáp bằng sự ngạc nhiên và dự định ứng tuyển.",
+    "“학교 앞 식당에서 일할 사람을 찾던데요.” nghĩa là “Nghe nói nhà hàng trước trường đang tìm người làm.”",
+    "Chọn câu này vì người nam nói sẽ thử đến đó sau khi nghe tin tuyển dụng.",
+    "① ngạc nhiên và nói sẽ thử đến. ② khẳng định đã nhận việc từ ngày mai. ③ khuyên người khác nghỉ việc khi mệt. ④ nói đã tìm được chỗ tốt.",
+    "② gần chủ đề việc làm nhưng tự nhận đã chốt việc, điều chưa được nói.",
+    "③ nói với người đã làm việc. ④ khẳng định đã có chỗ làm, trái với việc vẫn chưa tìm được.",
+    "Bẫy là nhầm tin đang tuyển với việc nam đã được nhận.",
+    "Các lựa chọn đều nhắc việc làm, nên cần phân biệt thông tin mới và việc đã xảy ra.",
+    "Rủi ro cao nếu bỏ qua câu nam nói vẫn chưa tìm được việc.",
+    "Nam đã có việc chưa, hay mới nghe một tin tuyển dụng?",
+    "Loại câu khẳng định đã bắt đầu hoặc đã có việc vì chưa có căn cứ.",
+    "Xác định tình trạng chưa tìm được việc, rồi chọn phản hồi tiếp nhận tin tuyển.",
+    "Nghe 아직도 못 구했어요 và tìm câu cho thấy sẽ đi hỏi hoặc xem.",
+    "아르바이트 là việc làm thêm. 찾다 là tìm.",
+    "Người nữ báo tin tuyển. Người nam là người chưa tìm được việc và sẽ hành động.",
+    "Đừng biến tin có nơi tuyển dụng thành thông báo đã được nhận.",
+    "Phản hồi tự nhiên là bày tỏ ngạc nhiên rồi thử đến tìm hiểu.",
+    "Khi nhận tin tuyển, phân biệt dự định đi hỏi với xác nhận đã nhận việc.",
+    "Nếu nghe nói cửa hàng đang tuyển, có thể đáp sẽ đến xem thử.",
+    "Nếu người nói xác nhận đã ký nhận việc, câu nói về bắt đầu làm mới phù hợp.",
+    "Người nam chưa có việc và định thử đến nhà hàng được nhắc tới."
+   ],
+   "options": [
+    "Thật sao? Tôi phải thử đến xem, phản hồi phù hợp với tin nhà hàng đang tìm người.",
+    "Vậy à, tôi đã hẹn từ mai đi làm, tự thêm việc đã được nhận.",
+    "Thật sao? Nếu vất vả thì cứ nghỉ bất cứ lúc nào, nói với người đang làm và lệch tình huống.",
+    "Đúng vậy, tôi vui vì đã tìm được chỗ tốt, mâu thuẫn với việc vẫn chưa tìm được việc."
+   ],
+   "traps": [
+    "",
+    "Nhầm tin tuyển với đã được nhận",
+    "Nhầm vai người đang làm",
+    "Mâu thuẫn tình trạng tìm việc"
+   ],
+   "evidence": "학교 앞 식당에서 일할 사람을 찾던데요"
+  },
+  {
+   "n": 6,
+   "source": "여자: 나는 이 운동화로 할래. 너는 뭐 살 거야? 남자: 난 파란색하고 하얀색 둘 다 마음에 드는데, 뭐가 더 괜찮아? 여자: ____________________________________________________",
+   "choices": [
+    "그럼 하얀색으로 바꾸러 가자.",
+    "나는 다른 운동화도 신어 볼래.",
+    "새로 산 운동화가 마음에 들어.",
+    "파란색이 너한테 더 잘 어울려."
+   ],
+   "correct": 4,
+   "shared": [],
+   "items": [
+    "Dạng bài là chọn lời đáp phù hợp trong hội thoại.",
+    "Người nam hỏi màu nào trông ổn hơn với mình.",
+    "Hai người đang nói về việc chọn màu giày thể thao.",
+    "Nữ chọn đôi này, nam phân vân giữa xanh dương và trắng.",
+    "Cần nghe câu hỏi so sánh hai màu và lời khuyên phù hợp.",
+    "Nam thích cả hai màu, rồi hỏi màu nào hợp hơn.",
+    "Ý chính là nữ tư vấn màu giày hợp với nam.",
+    "Chi tiết nữ đã chọn đôi giày của mình, không phải màu cho nam.",
+    "뭐가 더 괜찮아? hỏi màu nào ổn hơn hoặc hợp hơn.",
+    "Câu hỏi trực tiếp yêu cầu đánh giá lựa chọn màu sắc.",
+    "뭐가 더 괜찮아? Nghĩa là màu nào ổn hơn?",
+    "Chọn màu xanh vì lời đáp nói màu đó hợp với nam hơn.",
+    "① đổi sang trắng, ② thử giày khác, ③ khen giày mới, ④ khuyên chọn xanh vì hợp.",
+    "Phương án trắng gần chủ đề nhưng không trả lời lý do hợp.",
+    "① rủ đổi màu, ② nói thử giày khác, ③ nhận xét đôi đã mua.",
+    "Bẫy là chọn theo màu được nhắc thay vì lời khuyên hợp người.",
+    "Dễ nhầm vì xanh và trắng đều được nam thích.",
+    "Rủi ro thấp nếu nhận ra câu hỏi xin ý kiến về độ hợp.",
+    "Tự hỏi câu nào đánh giá màu hợp với người nam.",
+    "Loại đáp án chuyển chủ đề sang thử giày hoặc giày đã mua.",
+    "Xác định người hỏi, tìm yêu cầu, rồi đối chiếu lời tư vấn.",
+    "Nghe nhanh cụm hỏi so sánh và từ chỉ sự phù hợp.",
+    "괜찮아 mang nghĩa ổn hoặc được trong tình huống này.",
+    "Nam hỏi về màu mình mặc, nữ cần đưa lời khuyên cho nam.",
+    "Đừng chọn phương án chỉ lặp lại màu trắng hay xanh.",
+    "Lời đáp nên nêu màu và nhận xét màu ấy hợp với người hỏi.",
+    "Gặp 뭐가 더 괜찮아 thì tìm lời đánh giá giữa các lựa chọn.",
+    "Nếu hỏi màu nào hợp, đáp có thể nói màu đó 어울려.",
+    "Lời đáp cũng có thể nêu màu khác nếu giải thích rõ sự phù hợp.",
+    "Ôn lại: nam hỏi màu hợp hơn, nữ chọn xanh dương."
+   ],
+   "options": [
+    "Rủ đi đổi sang màu trắng, không đưa nhận xét màu nào hợp hơn.",
+    "Nói sẽ thử đôi giày khác, chuyển khỏi câu hỏi chọn màu.",
+    "Khen đôi giày mới mua, không liên quan đến việc tư vấn màu.",
+    "Nói màu xanh dương hợp với người nam hơn, trả lời đúng câu hỏi."
+   ],
+   "traps": [
+    "Đổi lựa chọn thay vì tư vấn độ hợp",
+    "Chuyển sang thử sản phẩm khác",
+    "Lệch thời điểm và chủ thể",
+    ""
+   ],
+   "evidence": "파란색이 너한테 더 잘 어울려."
+  },
+  {
+   "n": 7,
+   "source": "여자: 뉴스에서 봤는데 주말부터 장마가 시작된대요. 남자: 그래요? 올해도 작년만큼 비가 많이 올까요? 여자: ____________________________________________________",
+   "choices": [
+    "비가 곧 그칠 거래요.",
+    "일기 예보를 볼 걸 그랬어요.",
+    "장마가 끝나니까 진짜 더워요.",
+    "작년하고 거의 비슷할 거래요."
+   ],
+   "correct": 4,
+   "shared": [],
+   "items": [
+    "Dạng bài là chọn lời đáp phù hợp trong hội thoại.",
+    "Nam hỏi lượng mưa năm nay có nhiều như năm ngoái không.",
+    "Chủ đề là dự báo mưa trong mùa mưa năm nay.",
+    "Nữ báo mùa mưa bắt đầu cuối tuần, nam hỏi so với năm ngoái.",
+    "Cần nghe nhận định về lượng mưa năm nay so với năm trước.",
+    "Nam nhắc năm ngoái mưa nhiều và hỏi năm nay có tương tự không.",
+    "Ý chính là dự báo lượng mưa năm nay gần bằng năm ngoái.",
+    "Mốc so sánh là năm ngoái, không phải thời tiết sau mùa mưa.",
+    "작년만큼 nghĩa là nhiều bằng năm ngoái.",
+    "Câu hỏi dùng 만큼 để nêu mức độ so sánh.",
+    "작년하고 거의 비슷할 거래요. Nghĩa là nghe nói gần giống năm ngoái.",
+    "Đáp án này trực tiếp dự báo mức mưa gần tương đương năm ngoái.",
+    "① sắp tạnh, ② đáng lẽ xem dự báo, ③ hết mùa mưa thì nóng, ④ nghe nói gần giống năm ngoái.",
+    "Phương án gần đúng phải nhắc mức mưa hoặc so sánh với năm trước.",
+    "① nói mưa tạnh, ② tiếc vì không xem dự báo, ③ nói thời tiết sau mùa mưa.",
+    "Bẫy là nhầm thông tin mùa mưa với dự báo lượng mưa.",
+    "Dễ nhầm vì cả ba lựa chọn sai đều nói về thời tiết.",
+    "Rủi ro thấp khi bám vào mốc năm ngoái và lượng mưa.",
+    "Tự hỏi lời nào trả lời trực tiếp câu hỏi so sánh lượng mưa.",
+    "Loại câu không nói lượng mưa năm nay so với năm ngoái.",
+    "Nghe câu hỏi, xác định mốc so sánh, chọn dự báo tương ứng.",
+    "Bắt từ 작년만큼 rồi tìm câu có ý gần 비슷하다.",
+    "거의 비슷하다 nghĩa là gần như tương tự.",
+    "Nam hỏi lượng mưa năm nay, đáp án phải nói về lượng mưa.",
+    "Đừng chọn câu chỉ nêu mưa tạnh hoặc trời nóng.",
+    "Cụm gần giống năm ngoái khớp với phép so sánh trong câu hỏi.",
+    "Khi nghe 만큼, đối chiếu câu trả lời với mức của mốc được nêu.",
+    "Câu hỏi về nhiệt độ có thể được đáp bằng dự báo nóng hoặc lạnh.",
+    "Dự báo có thể khác năm ngoái, miễn nói rõ lượng mưa để trả lời.",
+    "Ôn lại: câu hỏi lượng mưa so với năm ngoái, đáp là gần tương tự."
+   ],
+   "options": [
+    "Nói mưa sắp tạnh, không trả lời lượng mưa có bằng năm ngoái không.",
+    "Nói đáng lẽ đã xem dự báo, không đưa ra nhận định được hỏi.",
+    "Nói trời nóng sau khi mùa mưa kết thúc, lệch mốc và nội dung.",
+    "Nói nghe dự báo gần giống năm ngoái, trả lời đúng phép so sánh."
+   ],
+   "traps": [
+    "Nhầm thời điểm tạnh mưa với lượng mưa",
+    "Nhầm ý định với dự báo",
+    "Nhầm thời tiết sau mùa mưa",
+    ""
+   ],
+   "evidence": "작년하고 거의 비슷할 거래요."
+  },
+  {
+   "n": 8,
+   "source": "남자: 고객 센터죠? 일주일 전에 의자를 주문했는데 아직 안 와서요. 여자: 죄송합니다. 주문량이 많아서 배송이 늦어지고 있습니다. 남자: ____________________________________________________",
+   "choices": [
+    "곧 배송된다니 다행이에요.",
+    "제품에 문제가 있는 것 같아요.",
+    "언제쯤 배송될지 확인해 주시겠어요?",
+    "고객 센터 전화번호 좀 알려 주실래요?"
+   ],
+   "correct": 3,
+   "shared": [],
+   "items": [
+    "Dạng bài: Chọn lời đáp phù hợp với tình huống giao tiếp.",
+    "Cần suy ra câu người đàn ông nói tiếp sau khi nghe việc giao hàng bị chậm.",
+    "Hai người nói chuyện với trung tâm chăm sóc khách hàng về chiếc ghế đã đặt.",
+    "Người đàn ông báo đã đặt ghế một tuần trước, nhân viên xin lỗi vì đơn nhiều nên giao chậm.",
+    "Nghe lý do giao chậm và nhận ra người đàn ông cần hỏi thời điểm hàng đến.",
+    "Người đàn ông chưa nhận được ghế sau một tuần. Nhân viên cho biết lượng đơn hàng cao làm chậm giao hàng.",
+    "Ý chính là người mua muốn biết khoảng khi nào chiếc ghế được giao.",
+    "Thông tin phụ là anh ấy đã đặt chiếc ghế một tuần trước và hàng vẫn chưa đến.",
+    "늦어지고 있습니다 nghĩa là đang bị chậm. 언제쯤 hỏi khoảng thời gian dự kiến.",
+    "Câu xin lỗi cùng lý do đơn hàng nhiều báo tình trạng chậm, chưa nêu ngày giao cụ thể.",
+    "배송이 늦어지고 있습니다: Việc giao hàng đang bị chậm.",
+    "Chọn lời hỏi nhân viên xác nhận khi nào hàng sẽ được giao, đúng nhu cầu còn bỏ ngỏ.",
+    "① mừng vì sắp giao, nhưng chưa ai nói hàng sắp đến. ② đoán sản phẩm lỗi, trái với lý do đơn nhiều. ③ hỏi khi nào giao, phù hợp. ④ xin số tổng đài dù đang gọi trung tâm.",
+    "① gần chủ đề giao hàng nhưng tự thêm thông tin sắp giao mà đoạn thoại không có.",
+    "① sai vì không có hẹn giao sớm. ② sai vì nguyên nhân được nêu là đơn nhiều. ④ sai vì cuộc gọi đã kết nối trung tâm.",
+    "Bẫy chính là suy diễn thời gian giao từ lời xin lỗi về chậm trễ.",
+    "Dễ chọn câu mừng vì sắp giao do tưởng nhân viên đã hứa giao ngay.",
+    "Rủi ro nhầm vừa phải nếu bỏ qua việc nhân viên chưa nêu ngày giao.",
+    "Tự hỏi nhân viên đã cho biết ngày giao cụ thể chưa. Câu trả lời là chưa.",
+    "Loại câu tự thêm lời hứa giao sớm hoặc đổi nguyên nhân thành lỗi sản phẩm.",
+    "Xác định vấn đề là giao chậm, nhận diện điều chưa biết, rồi chọn câu hỏi thời điểm giao.",
+    "Nghe cụm giao hàng bị chậm và chọn lời hỏi khi nào hàng đến.",
+    "주문량 là lượng đơn hàng. 늦어지다 là bị chậm hoặc trì hoãn.",
+    "Người mua cần thông tin thời gian giao, còn nhân viên chỉ nêu lý do chậm.",
+    "Tránh xem lời xin lỗi là cam kết hàng sẽ đến sớm.",
+    "Khi thời hạn giao chưa được nói, lời hỏi xác nhận ngày giao là hợp lý.",
+    "Trong hội thoại dịch vụ, phân biệt nguyên nhân sự cố với thời điểm khắc phục.",
+    "Có thể hỏi nhân viên khoảng khi nào việc sửa chữa hoàn tất nếu họ chỉ nêu lý do trì hoãn.",
+    "Nếu nhân viên đã báo ngày giao rõ ràng, lời đáp phù hợp có thể xác nhận lịch đó.",
+    "Giao hàng đang chậm và chưa có lịch cụ thể, nên hỏi thời điểm dự kiến."
+   ],
+   "options": [
+    "Mừng vì nghe nói hàng sẽ sớm được giao, sai vì chưa có thông tin giao sớm.",
+    "Nghĩ rằng sản phẩm có vấn đề, sai vì nhân viên nêu lượng đơn nhiều làm chậm giao.",
+    "Hỏi có thể kiểm tra khi nào hàng sẽ được giao không, đúng vì thời điểm giao còn chưa rõ.",
+    "Xin cho biết số điện thoại trung tâm, sai vì người mua đã gọi được trung tâm."
+   ],
+   "traps": [
+    "Suy diễn lời hứa giao sớm",
+    "Nhầm nguyên nhân chậm giao",
+    "",
+    "Bỏ qua bối cảnh đang gọi"
+   ],
+   "evidence": "배송이 늦어지고 있습니다"
+  },
+  {
+   "n": 9,
+   "source": "여자: 사과는 다 씻었고. 이제 자르면 되겠다. 남자: 자르는 건 내가 할 테니까 거기 있는 냄비 좀 줄래? 여자: 여기 있어. 근데 잼 만들려면 설탕이 더 필요하겠네. 내가 찾아올까? 남자: 응. 좀 갖다 줘.",
+   "choices": [
+    "사과를 씻는다.",
+    "과일을 자른다.",
+    "설탕을 가져온다.",
+    "냄비를 찾아온다."
+   ],
+   "correct": 3,
+   "shared": [],
+   "items": [
+    "Đây là câu nghe hỏi hành động tiếp theo của người phụ nữ.",
+    "Cần chọn việc nữ sẽ làm sau khi người nam đồng ý với đề nghị của cô.",
+    "Hai người đang chuẩn bị táo để làm mứt.",
+    "Táo đã rửa xong, nam nhận cắt táo và xin nồi, nữ đưa nồi rồi hỏi có nên đi lấy thêm đường.",
+    "Nghe ai nhận việc cuối cùng và phân biệt việc đã xong với việc sắp làm.",
+    "Nữ nói đã rửa táo và đưa nồi. Cô đề nghị đi tìm thêm đường, nam đồng ý và bảo cô mang đến.",
+    "Người phụ nữ sẽ mang đường đến.",
+    "Cắt táo là việc người nam nhận làm, còn rửa táo đã hoàn tất.",
+    "“내가 찾아올까?” là “Em đi tìm mang về nhé?”. “갖다 줘” là “mang đến đây”.",
+    "Câu hỏi đề nghị của nữ được đáp lại bằng “응”, xác nhận cô đi lấy đường.",
+    "“설탕이 더 필요하겠네. 내가 찾아올까?” nghĩa là “Có vẻ cần thêm đường. Em đi tìm mang về nhé?”.",
+    "Nữ đề nghị đi lấy đường và nam đồng ý, nên cô sẽ mang đường đến.",
+    "① Rửa táo: sai vì táo đã được rửa. ② Cắt trái cây: sai vì nam nhận cắt. ③ Mang đường đến: đúng vì nữ đề nghị và nam đồng ý. ④ Đi tìm nồi: sai vì nữ đã đưa nồi.",
+    "Cắt táo gần với bước chuẩn bị tiếp theo, nhưng nam nói “내가 할 테니까”, nghĩa là anh sẽ làm.",
+    "Loại rửa táo vì đã xong. Loại cắt táo vì nam nhận làm. Loại tìm nồi vì nồi đã được đưa.",
+    "Nhầm người nói ở câu cuối khiến tưởng nam sẽ đi lấy đường.",
+    "Nam nói câu đáp cuối, nhưng đang chấp thuận đề nghị của nữ chứ không nhận việc lấy đường.",
+    "Rủi ro cao nếu chỉ bám câu cuối mà bỏ qua vai người đề nghị.",
+    "Ai đề nghị đi tìm thêm đường, và người kia chấp thuận không?",
+    "Chọn việc nữ đề nghị và được nam đồng ý, loại việc đã xong hoặc nam nhận làm.",
+    "Xác định người hỏi. Đánh dấu việc hoàn tất. Theo dõi đề nghị và lời chấp thuận.",
+    "Nghe “내가” trong lời đề nghị của nữ rồi đối chiếu câu đáp “응”.",
+    "“갖다 주다” nghĩa là mang đến cho ai đó.",
+    "Nữ đề nghị tìm đường và sẽ mang đến. Nam nhận cắt táo và yêu cầu đưa nồi.",
+    "Đừng gán việc cho người nói câu cuối nếu câu đó chỉ là lời đồng ý.",
+    "Theo dõi người đề nghị và xác nhận để xác định hành động tiếp theo.",
+    "Khi nghe “내가 … 할까?” rồi người kia đồng ý, hành động thuộc về người đề nghị.",
+    "Một người hỏi “Tôi đi mua nước nhé?” Người kia đáp “Ừ, mua giúp nhé.” Người hỏi sẽ đi mua.",
+    "Lời đồng ý không đổi chủ thể của đề nghị thành người trả lời.",
+    "Táo đã rửa, nam cắt táo, nữ mang thêm đường đến."
+   ],
+   "options": [
+    "Rửa táo — sai vì người nữ nói táo đã rửa xong.",
+    "Cắt trái cây — sai vì người nam nhận việc cắt.",
+    "Mang đường đến — đúng vì người nữ đề nghị đi lấy thêm đường và người nam đồng ý.",
+    "Đi tìm nồi — sai vì người nữ đã đưa nồi cho người nam."
+   ],
+   "traps": [
+    "Việc đã hoàn tất: táo đã được rửa.",
+    "Nhầm người thực hiện: người nam nhận cắt táo.",
+    "",
+    "Đảo việc đã xong: nồi đã được đưa rồi."
+   ],
+   "evidence": "내가 찾아올까?"
+  },
+  {
+   "n": 10,
+   "source": "남자: 손님, 놀이 기구 타실 거죠? 그러면 가방은 여기에 보관하시겠어요? 여자: 네. 여기요. 모자는 쓰고 타도 돼요? 남자: 그것도 날아갈 수 있으니까 같이 보관해 드릴게요. 여자: 알겠습니다.",
+   "choices": [
+    "모자를 벗는다.",
+    "놀이 기구에 탄다.",
+    "떨어진 물건을 줍는다.",
+    "남자에게 가방을 받는다."
+   ],
+   "correct": 1,
+   "shared": [],
+   "items": [
+    "Câu hỏi yêu cầu chọn việc người phụ nữ sắp làm.",
+    "Bối cảnh là gửi đồ trước khi chơi trò chơi.",
+    "Người nữ đã đưa túi cho nhân viên.",
+    "Cô hỏi có thể đội mũ khi chơi không.",
+    "Nhân viên nói mũ cũng có thể bay mất.",
+    "Anh đề nghị cất mũ cùng với túi.",
+    "Người nữ đáp rằng đã hiểu.",
+    "Chi tiết chính là mũ cần được cất.",
+    "‘보관하다’ nghĩa là cất giữ.",
+    "‘모자는 쓰고 타도 돼요?’ là hỏi có được đội mũ không.",
+    "“모자는 쓰고 타도 돼요?” nghĩa là “Đội mũ khi chơi được không?”",
+    "Chọn ①. Cô đã đưa túi rồi hỏi có được đội mũ khi chơi không. Nhân viên bảo mũ cũng có thể bay nên sẽ cất giúp. Cô đồng ý, vì vậy phải tháo mũ trước khi lên trò chơi.",
+    "① Cởi mũ, đúng với hành động cần làm tiếp. ② Chơi trò chơi, là bước sau. ③ Nhặt đồ rơi, không được nhắc. ④ Nhận túi, trái với việc gửi túi.",
+    "Chơi trò chơi là việc gần đúng vì đó là mục đích tiếp theo, nhưng cởi mũ diễn ra trước.",
+    "Không có vật nào rơi và người nữ đã giao túi.",
+    "Dễ chọn bước chơi vì câu đầu hỏi về việc chơi trò chơi.",
+    "Lẫn bước chuẩn bị với hoạt động diễn ra sau đó.",
+    "Rủi ro vừa vì cả cởi mũ và chơi đều liên quan trình tự.",
+    "Mũ cần được xử lý thế nào trước khi lên trò chơi?",
+    "Loại đáp án diễn ra sau khi đồ đã được cất.",
+    "Xác định người nữ, theo dõi việc đã xong rồi chọn hành động kế tiếp.",
+    "Tìm chi tiết nhân viên nói mũ có thể bay mất.",
+    "‘날아가다’ nghĩa là bay đi.",
+    "Người nữ gửi túi, nhân viên nhận và đề nghị cất mũ.",
+    "Không chọn hành động của nhân viên thay cho người nữ.",
+    "Cô cần cởi mũ để nhân viên cất giữ.",
+    "Theo dõi thứ tự giữa gửi đồ và bắt đầu chơi.",
+    "Trước khi lên trò chơi, khách hỏi có được giữ kính không và nhân viên đề nghị cất kính vì có thể rơi. Khách sẽ cất kính.",
+    "Đáp án chỉ dựa trên bước tiếp theo đã chốt, không suy ra việc nhặt đồ.",
+    "Người nữ sắp cởi mũ để gửi cùng túi."
+   ],
+   "options": [
+    "Cởi mũ, phù hợp với việc gửi mũ cùng túi trước khi chơi.",
+    "Chơi trò chơi, đúng là mục đích nhưng chưa phải bước kế tiếp.",
+    "Nhặt đồ rơi, không có vật nào được nói là đã rơi.",
+    "Nhận túi từ người nam, nhưng cô đã đưa túi để cất."
+   ],
+   "traps": [
+    "",
+    "Nhảy qua bước gửi mũ",
+    "Biến nguy cơ mũ bay thành đồ đã rơi",
+    "Đảo chiều giao nhận túi"
+   ],
+   "evidence": "그것도 날아갈 수 있으니까 같이 보관해 드릴게요"
+  },
+  {
+   "n": 11,
+   "source": "여자: 빨래방은 처음인데 먼저 코스 선택하고 세탁물 넣으면 되나? 남자: 여기 안내문 있다. 세탁물 넣은 후에 코스 선택하고, 동전 넣으래. 여자: 나 동전은 없는데. 아, 저기 동전 교환기 있네. 바꿔 올게. 남자: 응. 난 또 뭘 해야 되는지 읽어 볼게.",
+   "choices": [
+    "세탁물을 넣는다.",
+    "안내문을 읽는다.",
+    "동전을 바꾸러 간다.",
+    "세탁 코스를 선택한다."
+   ],
+   "correct": 3,
+   "shared": [],
+   "items": [
+    "Dạng bài nghe hội thoại ngắn, xác định hành động tiếp theo của người phụ nữ.",
+    "Chọn việc người phụ nữ sẽ làm ngay sau cuộc trò chuyện.",
+    "Hai người trao đổi tại tiệm giặt tự động về cách sử dụng máy.",
+    "Người nam đọc hướng dẫn: cho đồ giặt vào trước, chọn chế độ rồi bỏ xu. Người nữ phát hiện máy đổi xu và nói sẽ đi đổi.",
+    "Nghe hành động được người nữ chốt ở câu cuối của cô ấy.",
+    "Người nữ nói mình không có xu, thấy máy đổi xu và quyết định đi đổi. Người nam sẽ tiếp tục đọc hướng dẫn.",
+    "Ý chính là người nữ đi đổi xu.",
+    "Đồ giặt và chế độ giặt là các bước trong hướng dẫn, chưa phải hành động kế tiếp của người nữ.",
+    "“바꿔 올게” nghĩa là “Tôi đi đổi rồi quay lại”.",
+    "Cấu trúc “-ㄹ게” thể hiện ý định của người nói, ở đây là người nữ.",
+    "“바꿔 올게.” nghĩa là “Tôi đi đổi rồi quay lại”.",
+    "Người nữ trực tiếp nói sẽ đi đổi xu, nên chọn phương án ③.",
+    "① Cho đồ giặt vào: bước hướng dẫn, chưa được nữ chọn làm ngay. ② Đọc hướng dẫn: việc nam định làm. ③ Đi đổi xu: đúng với lời nữ. ④ Chọn chế độ: bước sau khi cho đồ vào.",
+    "Cho đồ giặt vào là việc gần nhất trong trình tự giặt, nhưng lời nữ chốt đi đổi xu trước.",
+    "① và ④ là bước sử dụng máy. ② gắn với người nam. Chỉ ③ khớp ý định của người nữ.",
+    "Bẫy đổi chủ thể: nghe câu cuối của nam rồi gán việc đọc hướng dẫn cho nữ.",
+    "Dễ nhầm vì các lựa chọn ① và ④ đều xuất hiện trong hướng dẫn của nam.",
+    "Rủi ro vừa: cần theo dõi ai nói và phân biệt quy trình với hành động sắp làm.",
+    "Ai nói “Tôi đi đổi rồi quay lại”? Người nữ.",
+    "Chỉ chọn việc người nữ tự nói sẽ làm, không chọn bước hướng dẫn chung.",
+    "Xác định người nói, tìm câu chốt ý định, rồi đối chiếu hành động với lựa chọn.",
+    "Bắt cụm “바꿔 올게” và gắn nó với người nữ.",
+    "“동전” là xu. “교환기” là máy đổi tiền.",
+    "Người nữ sẽ đi đổi xu. Người nam sẽ đọc thêm hướng dẫn.",
+    "Không lấy câu cuối của nam làm hành động tiếp theo của nữ.",
+    "Lời chốt ý định của người nói là căn cứ trực tiếp để chọn.",
+    "Khi hỏi hành động tiếp theo, ưu tiên ý định được nói rõ và kiểm tra chủ thể.",
+    "Người nói “먼저 계산하고 올게” thì chọn đi thanh toán, không chọn việc người kia đang làm.",
+    "Nếu lời nữ chỉ hỏi hoặc đề nghị mà chưa chốt việc, cần xét phản hồi và kết luận tiếp theo.",
+    "Người nữ nói sẽ đi đổi xu. Đáp án là ③."
+   ],
+   "options": [
+    "① Cho đồ giặt vào máy, sai vì đây là bước trong hướng dẫn chứ không phải việc nữ chốt làm ngay.",
+    "② Đọc hướng dẫn, sai vì người nam nói sẽ đọc tiếp.",
+    "③ Đi đổi xu, đúng vì người nữ nói rõ sẽ đi đổi rồi quay lại.",
+    "④ Chọn chế độ giặt, sai vì hướng dẫn yêu cầu làm sau khi cho đồ giặt vào."
+   ],
+   "traps": [
+    "Trình tự máy: nhầm bước cho đồ vào với hành động nữ sắp làm.",
+    "Đổi chủ thể: gán dự định đọc hướng dẫn của nam cho nữ.",
+    "",
+    "Bỏ qua ý định: chọn bước chọn chế độ trong hướng dẫn thay lời nữ."
+   ],
+   "evidence": "바꿔 올게."
+  },
+  {
+   "n": 12,
+   "source": "여자: 감독님, 촬영 준비 끝났습니다. 물건들도 제자리에 놓았고요. 남자: 그럼 카메라 화면에서 어떻게 보이는지 확인해 봅시다. 음, 저 거울이 꼭 필요할까요? 여자: 거울이 커서 그런지 사무실처럼 보이지가 않네요. 치울까요? 남자: 네. 그렇게 해 주세요.",
+   "choices": [
+    "거울을 치운다.",
+    "카메라를 설치한다.",
+    "카메라 화면을 본다.",
+    "촬영할 물건을 가져온다."
+   ],
+   "correct": 1,
+   "shared": [],
+   "items": [
+    "Dạng bài: Nghe hội thoại để xác định hành động tiếp theo của người phụ nữ.",
+    "Yêu cầu cụ thể: Chọn việc nữ sẽ làm ngay sau khi nam đồng ý.",
+    "Bối cảnh và chủ đề: Hai người chuẩn bị bối cảnh quay phim.",
+    "Mạch thông tin: Nữ báo đã chuẩn bị xong, nam xem màn hình rồi hỏi về chiếc gương.",
+    "Điểm phải nghe hoặc đọc: Lời nữ đề nghị dọn gương và lời nam chốt đồng ý.",
+    "Diễn giải từng ý: Đồ vật đã đặt đúng chỗ. Cả hai xem hình ảnh qua máy quay.",
+    "Ý chính: Người phụ nữ sẽ dọn chiếc gương.",
+    "Chi tiết phụ: Chiếc gương lớn khiến căn phòng trông không giống văn phòng.",
+    "Từ khóa và cách diễn đạt lại: 치우다 nghĩa là dọn đi hoặc cất đi.",
+    "Tín hiệu ngôn ngữ: 네. 그렇게 해 주세요 xác nhận đề nghị vừa nêu.",
+    "Bằng chứng gốc: 치울까요? nghĩa là Tôi dọn nó đi nhé?",
+    "Vì sao đáp án đúng: Nữ hỏi có nên dọn gương không và nam đồng ý.",
+    "Đối chiếu bốn lựa chọn: ① dọn gương đúng. ② lắp máy quay chưa được nói là việc tiếp theo. ③ xem màn hình là việc nam đề nghị cả hai làm. ④ đồ quay đã được đặt xong.",
+    "Phương án gần đúng: Xem màn hình vì nam vừa đề nghị kiểm tra hình ảnh.",
+    "Lý do loại trừ: Xem màn hình đã được đề nghị trước khi nữ nêu việc dọn gương.",
+    "Bẫy của câu: Chọn lời nam đề nghị trước đó thay vì hành động nữ được giao.",
+    "Vì sao dễ nhầm: Câu hỏi về màn hình xuất hiện ngay trước đề nghị dọn gương.",
+    "Mức độ rủi ro: Trung bình vì cần theo dõi đúng người sẽ hành động.",
+    "Câu tự kiểm: Việc nào nữ đề nghị và nam đã đồng ý?",
+    "Điều kiện loại bẫy: Tìm đề nghị cuối cùng của nữ và phản hồi chấp thuận.",
+    "Các bước giải: Xác định vai nữ, nghe động từ 치우다, rồi kiểm tra câu đáp 네.",
+    "Cách xử lý nhanh: Nối 치울까요 với 네, 그렇게 해 주세요.",
+    "Từ chưa biết: 제자리에 nghĩa là ở đúng chỗ.",
+    "So sánh chủ thể hành động phạm vi: Nữ sẽ dọn gương. Cả hai cùng xem hình ảnh qua máy quay.",
+    "Lỗi cần tránh: Không gán lời đề nghị xem màn hình thành hành động riêng của nữ.",
+    "Bài học chính: Câu đồng ý thường xác nhận việc người kia vừa đề nghị.",
+    "Quy tắc áp dụng lại: Theo dõi đại từ và lời đáp để xác định ai làm việc được chốt.",
+    "Câu tương tự: Người A hỏi có thể đóng cửa không, người B đồng ý. A sẽ đóng cửa.",
+    "Ngoại lệ: Không có chi tiết nào cho thấy việc dọn gương đã được thực hiện.",
+    "Tóm tắt ôn tập: Đề nghị dọn gương được chấp thuận nên chọn phương án ①."
+   ],
+   "options": [
+    "Dọn chiếc gương. Đúng vì nữ đề nghị 치울까요 và nam đồng ý.",
+    "Lắp máy quay. Sai vì hội thoại không nói nữ sẽ lắp máy quay.",
+    "Xem màn hình máy quay. Sai vì đây là việc nam đề nghị trước đó, không phải việc nữ vừa được giao.",
+    "Mang các vật dụng quay phim đến. Sai vì nữ nói chúng đã được đặt đúng chỗ."
+   ],
+   "traps": [
+    "",
+    "Nhầm việc được nhắc đến với việc phải làm tiếp theo",
+    "Nhầm bước kiểm tra trước đó thành đáp án",
+    "Bỏ qua thông tin đồ vật đã được chuẩn bị"
+   ],
+   "evidence": "네. 그렇게 해 주세요."
+  },
+  {
+   "n": 13,
+   "source": "여자: 이 사진 좀 볼래? 이게 모형이래. 실제 배하고 똑같지? 남자: 와, 정말 잘 만들었다. 근데 뭐로 만든 거야? 나무인가? 여자: 아니. 가죽으로 만든 거래. 남자: 신기하다. 가죽을 이용해서 배 모형을 만들다니. 직접 한번 보고 싶다.",
+   "choices": [
+    "두 사람은 모형 배를 만드는 중이다.",
+    "이 모형 배는 가죽으로 만들어졌다.",
+    "여자는 남자가 준 사진을 보고 있다.",
+    "남자는 이 모형 배를 직접 본 적이 있다."
+   ],
+   "correct": 2,
+   "shared": [],
+   "items": [
+    "Đây là câu hỏi kiểm tra thông tin về một mô hình con tàu.",
+    "Cần xác định mô hình được làm bằng chất liệu gì.",
+    "Hai người đang nói về bức ảnh chụp một mô hình tàu.",
+    "Người phụ nữ cho xem ảnh, người đàn ông hỏi vật liệu làm mô hình.",
+    "Nghe câu trả lời về chất liệu và phân biệt ảnh với vật thật.",
+    "Người đàn ông đoán là gỗ, người phụ nữ đính chính là da.",
+    "Ý chính là mô hình con tàu được làm bằng da.",
+    "Người đàn ông muốn được tận mắt xem mô hình đó.",
+    "“가죽으로 만든” nghĩa là “được làm bằng da”.",
+    "“아니” phủ định phỏng đoán gỗ, sau đó nêu chất liệu thật.",
+    "여자: 아니. 가죽으로 만든 거래 Nghĩa là: Không, nghe nói nó được làm bằng da.",
+    "Chọn mô hình làm bằng da vì người phụ nữ nêu trực tiếp chất liệu.",
+    "① Hai người đang làm mô hình: sai, họ chỉ xem và nói về ảnh. ② Mô hình làm bằng da: đúng, người phụ nữ nói rõ chất liệu. ③ Người phụ nữ xem ảnh do người đàn ông đưa: sai, cô ấy là người đưa ảnh. ④ Người đàn ông từng tận mắt thấy mô hình: sai, anh ấy nói muốn xem trực tiếp.",
+    "Phương án nói người đàn ông muốn xem tận mắt gần nội dung, nhưng không nói anh đã từng xem.",
+    "Không chọn phương án về việc chế tạo vì hội thoại không mô tả họ làm mô hình.",
+    "Bẫy là nhầm mong muốn xem trực tiếp với việc đã từng tận mắt xem.",
+    "Dễ nhầm vì người đàn ông nói “직접 한번 보고 싶다”, muốn xem trực tiếp.",
+    "Rủi ro vừa phải nếu bỏ qua dạng mong muốn trong lời cuối.",
+    "Tự hỏi: họ đang làm mô hình hay chỉ nói về mô hình trong ảnh?",
+    "Loại lựa chọn mâu thuẫn với người đưa ảnh và mong muốn xem sau này.",
+    "Tìm câu trả lời chất liệu sau phỏng đoán “나무인가?”.",
+    "Nghe danh từ vật liệu ngay sau từ phủ định “아니”.",
+    "“나무” là gỗ, “가죽” là da, “모형” là mô hình.",
+    "Người phụ nữ đưa ảnh, mô hình trong ảnh được nói là làm bằng da.",
+    "Đừng biến mong muốn xem thành bằng chứng đã từng xem.",
+    "Câu trả lời trực tiếp về vật liệu xác định lựa chọn đúng.",
+    "Khi một người đoán rồi người kia sửa, ưu tiên thông tin được sửa.",
+    "Nếu đoán vật làm bằng kim loại rồi nghe “아니, 나무야”, chọn gỗ.",
+    "Thông tin được thuật lại bằng “거래”, tức là nghe nói như vậy.",
+    "Mô hình tàu trong ảnh được nói là làm bằng da, không phải gỗ."
+   ],
+   "options": [
+    "Hai người đang chế tạo mô hình tàu. Sai, họ chỉ trò chuyện về mô hình trong ảnh.",
+    "Mô hình tàu này được làm bằng da. Đúng, người phụ nữ xác nhận chất liệu là da.",
+    "Người phụ nữ đang xem ảnh do người đàn ông đưa. Sai, chính cô ấy hỏi anh xem bức ảnh.",
+    "Người đàn ông đã từng tận mắt thấy mô hình tàu này. Sai, anh nói muốn được xem trực tiếp."
+   ],
+   "traps": [
+    "Nhầm xem ảnh thành đang chế tạo mô hình",
+    "",
+    "Đảo ngược người đưa ảnh và người xem",
+    "Nhầm mong muốn xem thành trải nghiệm đã có"
+   ],
+   "evidence": "가죽으로 만든 거래"
+  },
+  {
+   "n": 14,
+   "source": "여자: (딩동댕) 댄스 대회에 오신 여러분께 안내 드립니다. 잠시 후 두 시부터 개회식이 열립니다. 대기실에 계신 참가자들은 대회장으로 오시기 바랍니다. 개회식이 끝나는 대로 예선 경기가 시작되오니 그 자리에서 기다려 주십시오. 대회 중에는 촬영을 할 수 없으니 협조 부탁드립니다. (댕동딩)",
+   "choices": [
+    "개회식은 대회장에서 열린다.",
+    "대회의 장면을 찍을 수 있다.",
+    "예선 경기는 두 시에 시작된다.",
+    "개회식 후에 대기실로 가야 한다."
+   ],
+   "correct": 1,
+   "shared": [],
+   "items": [
+    "Thông báo tại cuộc thi nhảy, hướng dẫn người tham dự và thí sinh.",
+    "Cần xác định địa điểm khai mạc và thời điểm thi sơ loại.",
+    "Ban tổ chức thông báo lịch khai mạc, thi sơ loại và quy định quay phim.",
+    "Lễ khai mạc bắt đầu lúc hai giờ, sau đó vòng sơ loại bắt đầu ngay.",
+    "Nghe kỹ thời điểm hai giờ và cụm chỉ thứ tự sau lễ khai mạc.",
+    "Thí sinh đang ở phòng chờ được yêu cầu đến địa điểm thi.",
+    "Ý chính là hướng dẫn về lịch trình và quy định trong cuộc thi.",
+    "Không được quay phim trong suốt thời gian cuộc thi diễn ra.",
+    "‘두 시부터’ là từ hai giờ, ‘끝나는 대로’ là ngay sau khi kết thúc.",
+    "Cụm ‘열립니다’ cho biết khai mạc được tổ chức, không nêu địa điểm.",
+    "개회식이 끝나는 대로 예선 경기가 시작되오니 그 자리에서 기다려 주십시오. Nghĩa là vòng sơ loại bắt đầu ngay sau lễ khai mạc, xin hãy chờ tại chỗ.",
+    "Chọn ①. Người tham dự được gọi từ phòng chờ đến 대회장 ngay trước lễ khai mạc. Sau lễ, họ được yêu cầu ở nguyên chỗ đó để thi vòng loại. Hai chỉ dẫn cùng xác định địa điểm tổ chức lễ.",
+    "Lựa chọn một đúng vì lễ khai mạc diễn ra tại địa điểm thi. Lựa chọn hai sai vì cấm quay phim. Lựa chọn ba sai vì hai giờ là giờ khai mạc. Lựa chọn bốn sai vì phải chờ tại chỗ.",
+    "Lựa chọn bốn gần đúng vì nhắc việc sau khai mạc, nhưng người dự được dặn chờ tại chỗ.",
+    "Thông báo không nói phải về phòng chờ sau lễ khai mạc, mà yêu cầu chờ tại địa điểm thi.",
+    "Bẫy là gán giờ khai mạc cho vòng sơ loại và đảo hướng di chuyển của thí sinh.",
+    "Dễ nhầm vì hai sự kiện được nêu sát nhau, nhưng mốc hai giờ chỉ gắn với khai mạc.",
+    "Rủi ro vừa phải do cần phân biệt thời gian bắt đầu và trình tự hai sự kiện.",
+    "Hai giờ là giờ bắt đầu khai mạc hay vòng sơ loại?",
+    "Loại lựa chọn sai nếu nó trái với lệnh chờ tại chỗ hoặc lệnh cấm quay phim.",
+    "Tìm mốc giờ, nối mốc đó với sự kiện được nói, rồi kiểm tra chỉ dẫn sau khai mạc.",
+    "Ghép ‘두 시부터’ với ‘개회식’, sau đó nghe điều kiện bắt đầu vòng sơ loại.",
+    "‘예선’ nghĩa là vòng sơ loại, còn ‘대회장’ là địa điểm thi đấu.",
+    "Ban tổ chức nói khai mạc lúc hai giờ và vòng sơ loại bắt đầu sau đó.",
+    "Không suy ra địa điểm khai mạc chỉ từ lời mời đến địa điểm thi.",
+    "Trình tự sự kiện giúp xác định chính xác thời điểm vòng sơ loại bắt đầu.",
+    "Khi nghe ‘끝나는 대로’, hiểu hành động kế tiếp xảy ra ngay sau khi việc trước kết thúc.",
+    "Một buổi hội thao khai mạc lúc chín giờ, các trận đấu bắt đầu ngay sau lễ khai mạc.",
+    "Lời mời thí sinh đến địa điểm thi không khẳng định lễ khai mạc tổ chức ở đó.",
+    "Hai giờ là giờ khai mạc, vòng sơ loại bắt đầu ngay sau lễ và không được quay phim."
+   ],
+   "options": [
+    "Lễ khai mạc được tổ chức tại địa điểm thi. Đúng, người dự được hướng dẫn đến đó và chờ tại chỗ.",
+    "Có thể quay cảnh cuộc thi. Sai, thông báo nêu rõ không được quay phim trong cuộc thi.",
+    "Vòng sơ loại bắt đầu lúc hai giờ. Sai, hai giờ là lúc lễ khai mạc bắt đầu.",
+    "Sau lễ khai mạc phải về phòng chờ. Sai, người dự được yêu cầu chờ tại chỗ."
+   ],
+   "traps": [
+    "",
+    "Bỏ sót quy định cấm quay phim",
+    "Nhầm giờ khai mạc với giờ thi",
+    "Đảo hướng di chuyển"
+   ],
+   "evidence": "개회식이 끝나는 대로 예선 경기가 시작"
+  },
+  {
+   "n": 15,
+   "source": "남자: 어젯밤 열 시, 인주산에서 길을 잃은 등산객 네 명이 구조됐습니다. 등산객의 구조 요청을 받은 구조대원들은 곧바로 수색 작업을 시작해 두 시간 만에 등산객 모두를 발견했습니다. 등산객들은 산 정상에서 내려오던 중 날이 어두워져 길을 잃은 것으로 확인됐습니다.",
+   "choices": [
+    "이 사고는 오전에 발생했다.",
+    "등산객들은 모두 구조되었다.",
+    "사고 발생 원인을 조사할 예정이다.",
+    "산 정상에 오르다가 사고가 발생했다."
+   ],
+   "correct": 2,
+   "shared": [],
+   "items": [
+    "Bản tin cho biết bốn người đi leo núi bị lạc đã được cứu.",
+    "Cần phân biệt thời điểm được cứu, kết quả cứu hộ và nguyên nhân lạc đường.",
+    "Bốn người đi núi Inju bị lạc khi xuống từ đỉnh núi lúc trời tối.",
+    "Đội cứu hộ bắt đầu tìm kiếm ngay và tìm thấy cả bốn người sau hai giờ.",
+    "Nghe số lượng ‘네 명’, kết quả ‘모두를 발견’ và thời điểm được cứu.",
+    "Người leo núi xuống từ đỉnh thì trời tối và họ bị lạc đường.",
+    "Ý chính là cả bốn người đi leo núi đã được đội cứu hộ tìm thấy.",
+    "Thông tin phụ là họ được tìm thấy sau hai giờ tìm kiếm.",
+    "‘모두를 발견했습니다’ diễn đạt đội cứu hộ tìm thấy tất cả mọi người.",
+    "구조됐습니다 cho biết họ đã được cứu. Bản tin nêu thời điểm cứu hộ là 어젯밤 열 시, không xác định thời điểm chính xác họ bắt đầu lạc.",
+    "등산객 모두를 발견했습니다. Nghĩa là đã tìm thấy tất cả những người đi leo núi.",
+    "Lựa chọn hai đúng vì bản tin nói đội cứu hộ tìm thấy tất cả bốn người.",
+    "① Sai: bản tin nói họ được cứu lúc mười giờ tối qua, không nói tai nạn xảy ra buổi sáng. ② Đúng: đội cứu hộ tìm thấy cả 네 명. ③ Sai: nguyên nhân đã được xác nhận là trời tối khi họ đang xuống núi. ④ Sai: họ lạc khi 내려오던 중, đang đi xuống.",
+    "Lựa chọn bốn gần đúng vì nhắc đỉnh núi, nhưng họ đang đi xuống chứ không đi lên.",
+    "Bản tin nói họ được cứu tối qua và nguyên nhân lạc đường đã được xác nhận.",
+    "Bẫy là đảo chiều đi lên, đi xuống và suy ra kế hoạch điều tra chưa được nói.",
+    "Dễ nhầm vì có nhắc đỉnh núi, nhưng động tác được nêu là xuống từ đỉnh.",
+    "Cần tách thời điểm được cứu khỏi thời điểm bắt đầu sự cố, vốn không được xác định chính xác.",
+    "Đội cứu hộ tìm thấy tất cả người leo núi hay chỉ một phần?",
+    "Loại lựa chọn nào trái với chi tiết ‘cả bốn người đều được tìm thấy’.",
+    "Xác định kết quả cứu hộ, rồi đối chiếu thời gian và hướng di chuyển.",
+    "Tìm cụm chỉ toàn bộ người được tìm thấy để chọn kết quả chính xác.",
+    "‘구조 요청’ là yêu cầu cứu hộ, ‘내려오던 중’ là trong lúc đang đi xuống.",
+    "Bản tin nêu bốn người được cứu và nguyên nhân là trời tối khi họ đang xuống núi.",
+    "Không biến lời xác nhận nguyên nhân thành kế hoạch điều tra trong tương lai.",
+    "Các từ chỉ toàn bộ cho biết kết quả cứu hộ áp dụng cho cả nhóm.",
+    "Khi nghe ‘모두’, kiểm tra xem câu nói áp dụng cho tất cả người được nhắc đến.",
+    "Đội cứu hộ tìm thấy cả nhóm sau khi nhận được cuộc gọi báo lạc đường.",
+    "Không thể suy ra chính xác giờ họ bắt đầu lạc, chỉ biết họ lạc khi trời tối.",
+    "Cả bốn người được tìm thấy. Họ lạc khi đang xuống từ đỉnh và trời tối."
+   ],
+   "options": [
+    "Sự việc xảy ra vào buổi sáng. Sai, bản tin nói họ được cứu lúc mười giờ tối qua.",
+    "Tất cả người leo núi đều được cứu. Đúng, đội cứu hộ tìm thấy cả bốn người.",
+    "Sẽ điều tra nguyên nhân sự cố. Sai, nguyên nhân đã được xác nhận trong bản tin.",
+    "Tai nạn xảy ra khi họ đang leo lên đỉnh. Sai, họ lạc khi đang xuống từ đỉnh."
+   ],
+   "traps": [
+    "Đảo thời điểm tối thành sáng",
+    "",
+    "Tương lai hóa nguyên nhân",
+    "Đảo chiều đi xuống thành đi lên"
+   ],
+   "evidence": "등산객 모두를 발견했습니다"
+  },
+  {
+   "n": 16,
+   "source": "남자: 작가님의 그림이 인기를 얻고 있는 이유는 뭐라고 생각하십니까? 여자: 우리 주변의 흔하고 평범한 소재를 따뜻하게 그리기 때문이 아닐까요? 저는 행복했던 어린 시절을 기억하고 싶어서 70세가 넘어서야 그림을 그리기 시작했어요. 물론 배운 적도 없고요. 꾸미지 않은 그런 느낌을 사람들이 좋아해 주는 것 같아요.",
+   "choices": [
+    "여자는 전문적으로 그림을 배웠다.",
+    "여자의 그림은 화려한 느낌을 준다.",
+    "여자는 화가가 된 지 70년이 넘었다.",
+    "여자는 평범한 것을 그림의 소재로 삼는다."
+   ],
+   "correct": 4,
+   "shared": [],
+   "items": [
+    "Câu hỏi yêu cầu tìm lý do tranh của nữ họa sĩ được yêu thích.",
+    "Chọn điều được nữ họa sĩ nêu làm chất liệu tranh.",
+    "Hai người trò chuyện về tranh và cách tranh được yêu thích.",
+    "Người nam hỏi lý do tranh nổi tiếng. Người nữ nói về đề tài bình dị và cảm xúc chân thật.",
+    "Nghe 소재, 평범한 và lời giải thích về cảm giác trong tranh.",
+    "Cô bắt đầu vẽ sau tuổi bảy mươi để nhớ tuổi thơ hạnh phúc.",
+    "Cô nghĩ mọi người thích tranh vì vẽ những điều bình thường quanh mình.",
+    "Cô chưa từng học vẽ, tranh không được tô điểm cầu kỳ.",
+    "흔하고 평범한 소재 nghĩa là đề tài quen thuộc và bình thường.",
+    "때문이 아닐까요 nêu phỏng đoán về nguyên nhân được yêu thích.",
+    "우리 주변의 흔하고 평범한 소재를 따뜻하게 그리기 때문이 아닐까요? Nghĩa là có lẽ vì vẽ ấm áp những đề tài quen thuộc, bình thường quanh ta.",
+    "Đáp án bốn nói cô lấy những điều bình thường làm đề tài tranh.",
+    "Lựa chọn một sai vì cô nói chưa từng học vẽ. Lựa chọn hai sai vì tranh có cảm giác không tô điểm. Lựa chọn ba sai vì cô bắt đầu vẽ sau tuổi bảy mươi. Lựa chọn bốn khớp với 소재 평범한.",
+    "Lựa chọn hai gần chủ đề cảm giác nhưng đổi thành vẻ lộng lẫy.",
+    "Không suy diễn rằng tuổi bắt đầu vẽ là số năm làm họa sĩ.",
+    "Bẫy nằm ở tuổi bảy mươi và việc không học vẽ.",
+    "Dễ nhầm tuổi bắt đầu vẽ với thời gian đã làm họa sĩ.",
+    "Rủi ro nhầm chủ thể hoặc thời điểm ở mức vừa.",
+    "Cô nói tranh dùng đề tài nào và có học vẽ không?",
+    "Gạt phương án trái với 소재 bình thường và cảm giác không tô điểm.",
+    "Tìm câu hỏi về nguyên nhân. Nghe phần nữ giải thích rồi so với bốn lựa chọn.",
+    "Bắt từ 평범한 소재 để chọn ý về đề tài bình thường.",
+    "소재 là chất liệu hoặc đề tài được dùng để sáng tác.",
+    "Người nữ nói về chính tranh mình, không nói về tranh của người khác.",
+    "Đừng biến vẽ sau tuổi bảy mươi thành làm họa sĩ hơn bảy mươi năm.",
+    "Ý chính là tranh bình dị được vẽ với cảm giác ấm áp.",
+    "Khi hỏi lý do yêu thích, ghép nguyên nhân được nêu với lựa chọn diễn đạt lại.",
+    "Nếu người nói vẽ cảnh đời thường, chọn phương án nói về đề tài thường nhật.",
+    "Cô cũng nhắc tuổi thơ và chưa học vẽ, nhưng đó không phải lựa chọn đúng.",
+    "Ôn từ 평범한 소재 và phân biệt tuổi bắt đầu vẽ với số năm làm nghề."
+   ],
+   "options": [
+    "Người nữ học vẽ chuyên nghiệp. Sai vì cô nói chưa từng học.",
+    "Tranh của người nữ tạo cảm giác lộng lẫy. Sai vì cô nói tranh có cảm giác không tô điểm.",
+    "Người nữ đã làm họa sĩ hơn bảy mươi năm. Sai vì cô bắt đầu vẽ sau tuổi bảy mươi.",
+    "Người nữ lấy những điều bình thường làm đề tài tranh. Đúng với lời cô nói về 소재 평범한."
+   ],
+   "traps": [
+    "Học nghề: lời thoại nói cô chưa từng học vẽ.",
+    "Đổi sắc thái: bình dị, ấm áp bị đổi thành lộng lẫy.",
+    "Nhầm mốc: tuổi bắt đầu vẽ bị hiểu thành số năm làm nghề.",
+    ""
+   ],
+   "evidence": "흔하고 평범한 소재를 따뜻하게 그리기"
+  },
+  {
+   "n": 17,
+   "source": "남자: 수미야, 내가 보낸 메일 못 받았어? 여자: 아니. 받았어. 어떻게 쓸까 생각하느라고 아직 답장을 못 보냈어. 남자: 난 메일이 안 갔나 걱정했어. 기다렸는데 받았다는 말이라도 해 주지.",
+   "choices": [
+    "메일을 자주 확인해야 한다.",
+    "답장이 올 때까지 기다리는 게 낫다.",
+    "메일을 받은 사실을 알려 줘야 한다.",
+    "답장을 보내기 전에 확인하는 게 좋다."
+   ],
+   "correct": 3,
+   "shared": [],
+   "items": [
+    "Câu hỏi yêu cầu rút ra lời nhắc về email trong hội thoại.",
+    "Chọn việc người nữ nên làm sau khi nhận thư.",
+    "Hai người nói về email đã gửi và việc hồi âm.",
+    "Người nữ đã nhận thư nhưng chưa trả lời vì đang nghĩ cách viết.",
+    "Nghe rõ 받았어 và lời than nhận thư cũng nên báo một tiếng.",
+    "Người nam lo email không đến vì chờ mà chưa nghe tin.",
+    "Anh nói chỉ cần cho biết rằng cô đã nhận được thư.",
+    "Nội dung nhấn vào thông báo đã nhận, không đòi trả lời ngay.",
+    "받았다는 말이라도 nghĩa là ít nhất nói rằng đã nhận.",
+    "해 주지 thể hiện lời trách nhẹ rằng cô lẽ ra nên báo.",
+    "기다렸는데 받았다는 말이라도 해 주지 Nghĩa là anh đã chờ, cô cũng nên báo rằng đã nhận.",
+    "Đáp án ba khớp với yêu cầu báo cho người gửi biết thư đã đến.",
+    "Lựa chọn một sai vì không nói cần kiểm tra thư thường xuyên. Lựa chọn hai sai vì người nam đã chờ và muốn được báo. Lựa chọn ba đúng vì cần thông báo đã nhận. Lựa chọn bốn sai vì không nói phải kiểm tra trước khi gửi hồi âm.",
+    "Lựa chọn hai gần ý chờ đợi nhưng đảo lời nhắc thành tiếp tục chờ.",
+    "Không nhầm báo đã nhận với gửi câu trả lời đầy đủ.",
+    "Bẫy là người nữ chưa hồi âm, dễ tưởng trọng tâm là viết thư trả lời.",
+    "Dễ nhầm vì người nữ giải thích đang nghĩ cách trả lời.",
+    "Rủi ro vừa nếu bỏ qua câu cuối của người nam.",
+    "Người nam muốn nhận nội dung trả lời hay chỉ một tin xác nhận?",
+    "Chọn phương án nói báo đã nhận, không chọn việc chờ hồi âm.",
+    "Xác định điều người nam lo. Đối chiếu lời đề nghị cuối với lựa chọn.",
+    "Bắt cụm 받았다는 말이라도 để nhận ra thông báo xác nhận.",
+    "답장 là thư trả lời, khác với tin báo đã nhận.",
+    "Người nữ nhận thư; người nam là người gửi đang chờ xác nhận.",
+    "Đừng biến lời nhắc xác nhận thành yêu cầu trả lời nội dung thư.",
+    "Nhận email thì nên báo người gửi biết đã nhận.",
+    "Khi người gửi nói lo thư chưa đến, tìm lựa chọn về xác nhận đã nhận.",
+    "Nếu bạn nhận thư mà chưa thể trả lời, báo ngắn rằng thư đã đến.",
+    "Người nữ nói sẽ trả lời sau, nhưng lời nhắc trực tiếp là báo đã nhận.",
+    "Ôn phân biệt xác nhận đã nhận thư với gửi thư trả lời."
+   ],
+   "options": [
+    "Nên kiểm tra email thường xuyên. Sai vì hội thoại không nhắc tần suất kiểm tra.",
+    "Tốt hơn là chờ đến khi có thư trả lời. Sai vì người nam đã chờ và muốn được báo.",
+    "Nên báo cho người gửi biết đã nhận thư. Đúng với lời nhắc của người nam.",
+    "Nên kiểm tra trước khi gửi thư trả lời. Sai vì không có yêu cầu kiểm tra nội dung trước khi gửi."
+   ],
+   "traps": [
+    "Lệch hành động: không có lời nhắc kiểm tra thường xuyên.",
+    "Đảo ý chờ: người nam không khuyên tiếp tục đợi.",
+    "",
+    "Thêm thao tác: kiểm tra trước khi hồi âm không được đề cập."
+   ],
+   "evidence": "받았다는 말이라도 해 주지"
+  },
+  {
+   "n": 18,
+   "source": "남자: 요즘 새벽에 일어나서 공부하는데 집중이 잘되더라. 여자: 그래? 난 새벽에 일어나면 많이 피곤할 것 같은데. 남자: 처음엔 나도 좀 피곤했는데 이제는 공부가 잘돼서 좋아.",
+   "choices": [
+    "공부는 매일 하는 것이 중요하다.",
+    "공부하는 장소를 바꿀 필요가 있다.",
+    "새벽에 일어나서 공부하는 게 좋다.",
+    "피곤할 때는 적당한 휴식도 필요하다."
+   ],
+   "correct": 3,
+   "shared": [],
+   "items": [
+    "Đây là câu hỏi về lợi ích của việc học vào sáng sớm mà người đàn ông nêu ở cuối cuộc trò chuyện.",
+    "Chọn suy nghĩ về việc học sáng sớm được nhấn mạnh trong lời cuối của người đàn ông.",
+    "Hai người nói về trải nghiệm thức dậy học sớm và khả năng tập trung.",
+    "Người đàn ông nói ban đầu anh ấy mệt, nhưng giờ học khá hiệu quả.",
+    "Cần nêu lý do người đàn ông thích học sáng sớm trong lời cuối.",
+    "Người phụ nữ nói chắc sẽ mệt, còn người đàn ông đáp rằng giờ học khá hiệu quả.",
+    "Điểm chính là ý kiến của người đàn ông rằng thức dậy học sáng sớm rất tốt.",
+    "Lời nói ban đầu thấy mệt bổ sung cho đánh giá tích cực hiện nay.",
+    "“공부가 잘돼서 좋아” nghĩa là anh ấy thích vì việc học tiến triển tốt.",
+    "“처음엔” và “이제는” thể hiện sự thay đổi giữa quá khứ và hiện tại.",
+    "Giờ học khá hiệu quả nên tôi thích. Giờ học khá hiệu quả nên tôi thích.",
+    "Người đàn ông cho biết hiện tập trung tốt khi học sáng sớm, nên đáp án ③ đúng.",
+    "① Không nói học mỗi ngày quan trọng, ② cũng không nhắc đổi địa điểm, ④ không nói cần nghỉ ngơi.",
+    "④ có vẻ gần vì nhắc đến mệt mỏi, nhưng không khuyên nghỉ ngơi.",
+    "① nói về tần suất, ② về địa điểm, ④ về nghỉ ngơi, đều khác kết luận cuộc trò chuyện.",
+    "Nghe nói ban đầu mệt, có thể nhầm thành lời khuyên nên nghỉ ngơi.",
+    "Mải chú ý đến chuyện mệt mỏi, người nghe dễ bỏ lỡ đánh giá tích cực cuối cùng.",
+    "Nhầm ý kiến hiện tại với tình trạng trong quá khứ có thể khiến chọn sai đáp án.",
+    "Hãy kiểm tra xem người đàn ông có trực tiếp nói hiện anh ấy thích học sáng sớm không.",
+    "Ưu tiên kết luận rằng hiện việc học tiến triển tốt hơn chuyện trước đây anh ấy mệt.",
+    "Xác định người nói và đánh giá trong câu cuối, rồi đối chiếu với chủ đề lựa chọn.",
+    "Tìm lựa chọn phù hợp bằng cách chú ý câu cuối “공부가 잘돼서 좋아”.",
+    "“집중” được dùng với nghĩa tập trung tinh thần vào việc học và học hiệu quả.",
+    "Người đàn ông kể trải nghiệm học sáng sớm của mình, còn người phụ nữ dự đoán sẽ mệt.",
+    "Đừng suy rộng chuyện người đàn ông từng mệt thành khẳng định rằng cần nghỉ ngơi.",
+    "Chọn đáp án dựa trên đánh giá tích cực hiện tại trong kết luận.",
+    "Chọn lựa chọn cùng chiều với đánh giá ở cuối cuộc trò chuyện.",
+    "Ban đầu thấy vất vả, nhưng giờ học buổi sáng hiệu quả nên anh ấy hài lòng.",
+    "Trải nghiệm cá nhân của người đàn ông không có nghĩa anh ấy khuyên mọi người học sáng sớm.",
+    "Vì ý kiến là hiện việc học sáng sớm rất tốt, đáp án đúng là ③."
+   ],
+   "options": [
+    "Học mỗi ngày là điều quan trọng. Sai vì không có lời nào nói về tần suất.",
+    "Cần thay đổi địa điểm học. Sai vì cuộc trò chuyện không nhắc đến việc đổi chỗ.",
+    "Thức dậy học vào sáng sớm rất tốt. Đúng vì người đàn ông nói việc học tiến triển hiệu quả.",
+    "Khi mệt cũng cần nghỉ ngơi vừa đủ. Sai vì mệt mỏi chỉ được nhắc đến trong quá khứ và không có lời khuyên nghỉ ngơi."
+   ],
+   "traps": [
+    "Thêm ý về tần suất",
+    "Cần thay đổi địa điểm học. Sai vì cuộc trò chuyện không nhắc đến việc đổi chỗ.",
+    "",
+    "Bị kéo theo chuyện mệt mỏi trước đây"
+   ],
+   "evidence": "이제는 공부가 잘돼서 좋아"
+  },
+  {
+   "n": 19,
+   "source": "여자: 지난번에 갔던 직업인들과의 만남 프로그램, 진짜 좋았지? 남자: 응. 다양한 직업을 가진 사람들의 이야기를 들으니까 참 좋았어. 여자: 맞아. 진로를 결정하는 데에도 꽤 도움이 됐어. 남자: 여러 분야의 사람들을 만나면 배울 것도 많은 것 같아.",
+   "choices": [
+    "다양한 분야의 사람을 만나야 한다.",
+    "직업을 자주 바꾸는 것은 좋지 않다.",
+    "같이 일하는 사람과 잘 지내야 한다.",
+    "진로에 대해 충분히 고민할 필요가 있다."
+   ],
+   "correct": 1,
+   "shared": [],
+   "items": [
+    "Câu hỏi yêu cầu xác định quan điểm của người đàn ông qua nhận xét cuối về việc gặp gỡ người thuộc nhiều lĩnh vực.",
+    "Chọn phương án phù hợp nhất với ý kiến cuối cùng của người đàn ông.",
+    "Nội dung nói về những câu chuyện nghe được và sự giúp ích cho định hướng nghề nghiệp qua chương trình gặp gỡ người đi làm.",
+    "Hai người cho rằng câu chuyện của người thuộc nhiều nghề rất hữu ích và giúp ích khi chọn nghề.",
+    "Nắm bắt kết luận rằng gặp người thuộc nhiều lĩnh vực giúp ta học hỏi được nhiều điều.",
+    "Người phụ nữ nói chương trình giúp ích cho định hướng nghề nghiệp, còn người đàn ông nhấn mạnh việc học hỏi qua gặp gỡ.",
+    "Ý chính là suy nghĩ rằng gặp người thuộc nhiều lĩnh vực giúp ta học hỏi được nhiều điều.",
+    "Cuộc trò chuyện cũng nhắc đến việc chương trình gặp người đi làm giúp ích cho quyết định nghề nghiệp.",
+    "“Người thuộc nhiều lĩnh vực” tương ứng với “người thuộc các lĩnh vực đa dạng” trong phương án.",
+    "“Có vẻ cũng học được nhiều điều” là nhận xét rằng ta thu nhận được nhiều qua những cuộc gặp.",
+    "“Gặp người thuộc nhiều lĩnh vực thì có vẻ cũng học được nhiều điều.” Câu này được lặp lại trong lời giải.",
+    "Người đàn ông nói gặp người thuộc nhiều lĩnh vực giúp học hỏi nhiều, nên đáp án ① đúng.",
+    "① Nên gặp người thuộc nhiều lĩnh vực. ② Không nên đổi nghề thường xuyên. ③ Nên hòa thuận với đồng nghiệp. ④ Cần suy nghĩ kỹ về định hướng nghề nghiệp. Chỉ ① phù hợp với nhận xét cuối của người đàn ông.",
+    "④ có vẻ gần vì nhắc đến nghề nghiệp, nhưng kết luận của người đàn ông là học hỏi qua gặp gỡ.",
+    "② không được nhắc đến vì không ai nói về việc đổi nghề. ③ sai vì hội thoại không bàn về quan hệ đồng nghiệp. ④ sai vì không ai khuyên phải suy nghĩ kỹ về định hướng nghề nghiệp.",
+    "Nếu chỉ chú ý đến việc chương trình giúp chọn nghề, người nghe dễ chọn nhầm ④, tức là cần suy nghĩ kỹ về định hướng nghề nghiệp.",
+    "Vì cùng có từ nghề nghiệp và định hướng nghề nghiệp, phương án ④ có thể trông khá hợp lý.",
+    "Nếu bỏ lỡ ý chính ở câu cuối, người học có thể chọn nhầm một lợi ích khác của chương trình.",
+    "Theo lời cuối của người đàn ông, gặp người thuộc nhiều lĩnh vực có ích gì?",
+    "Phân biệt thông tin phụ về ích lợi nghề nghiệp với ý kiến cuối cùng.",
+    "Tìm chủ đề chính trong phát biểu cuối rồi đối chiếu với nội dung của bốn phương án.",
+    "Nối “nhiều lĩnh vực” với “điều học được” để chọn đáp án.",
+    "“Lĩnh vực” chỉ phạm vi nghề nghiệp, còn “điều học được” là kiến thức hoặc kinh nghiệm thu nhận.",
+    "Người đàn ông nói về việc học hỏi qua gặp gỡ nhiều người, còn người phụ nữ nói chương trình giúp ích cho nghề nghiệp.",
+    "Không biến thông tin chương trình giúp ích cho quyết định nghề nghiệp thành luận điểm chính của người đàn ông.",
+    "Ý chính là gặp người thuộc nhiều lĩnh vực giúp học hỏi được nhiều điều.",
+    "Chọn phương án phản ánh đúng chủ thể và nội dung của ý kiến cuối cùng.",
+    "Người phụ nữ nói chương trình giúp cô chọn nghề, còn người đàn ông cho rằng gặp người thuộc nhiều lĩnh vực giúp học hỏi thêm.",
+    "Ý kiến nên gặp nhiều người là phương án tóm tắt lời người đàn ông trong cuộc trò chuyện.",
+    "Ý nói gặp người thuộc nhiều lĩnh vực giúp học hỏi nhiều điều, nên đáp án là ①."
+   ],
+   "options": [
+    "Nên gặp người thuộc nhiều lĩnh vực. Phương án đúng vì người đàn ông nói có nhiều điều để học hỏi từ họ.",
+    "Đổi nghề thường xuyên không tốt. Phương án sai vì không có nội dung nào nói về việc đổi nghề hay tần suất.",
+    "Nên hòa thuận với người làm việc cùng. Phương án sai vì cuộc trò chuyện không nói về quan hệ với đồng nghiệp.",
+    "Cần suy nghĩ kỹ về định hướng nghề nghiệp. Phương án sai vì có nhắc đến ích lợi cho quyết định nghề nghiệp nhưng không khuyên nên băn khoăn."
+   ],
+   "traps": [
+    "",
+    "Đổi thành chuyện đổi nghề",
+    "Đổi thành quan hệ đồng nghiệp",
+    "Bị đánh lạc hướng bởi ý nghề nghiệp"
+   ],
+   "evidence": "여러 분야의 사람들을 만나면 배울 것도 많은 것 같아"
+  },
+  {
+   "n": 20,
+   "source": "여자: 선생님, 마을 이름에 대한 책을 내신 특별한 계기가 있으신가요? 남자: 네. 지명에는 지금은 안 쓰는 옛날 말이 많이 남아 있습니다. 특히 마을의 문화나 자연을 가리키는 말들 중에 무척 아름다운 표현들이 많은데요. 그런 표현들이 다시 우리의 일상으로 들어와 삶의 곳곳에서 사용됐으면 하는 마음으로 책을 쓰게 됐어요.",
+   "choices": [
+    "오래된 지명을 새롭게 바꿀 필요가 있다.",
+    "지명은 많은 사람이 알기 쉽게 만들어야 한다.",
+    "지명에 쓰인 아름다운 옛말이 사용되면 좋겠다.",
+    "지명을 만들 때는 마을의 문화를 반영해야 한다."
+   ],
+   "correct": 3,
+   "shared": [],
+   "items": [
+    "Dạng bài hỏi lý do người đàn ông viết sách về tên làng.",
+    "Cần tìm mong muốn khiến ông bắt đầu viết cuốn sách.",
+    "Hai người nói về sách ghi chép tên gọi các ngôi làng.",
+    "Ông nêu lời cổ còn trong địa danh và mong chúng được dùng lại.",
+    "Nghe chi tiết về các cách nói xưa và mong muốn của ông.",
+    "Từ ngữ cổ chỉ văn hóa, thiên nhiên được nhận xét là đẹp.",
+    "Ý chính là mong lời cổ đẹp trong địa danh trở lại đời sống.",
+    "Ông nói nhiều từ xưa không còn được dùng hiện nay.",
+    "‘다시 사용됐으면’ diễn đạt mong muốn được sử dụng trở lại.",
+    "‘마음으로 책을 쓰게 됐어요’ nêu động cơ viết sách.",
+    "‘삶의 곳곳에서 사용됐으면 하는 마음’ nghĩa là mong chúng được dùng khắp đời sống.",
+    "Chọn phương án nói lời cổ đẹp trong địa danh nên được dùng lại.",
+    "① muốn đổi tên cũ, ② muốn dễ hiểu, ③ muốn dùng lại lời cổ đẹp, ④ muốn phản ánh văn hóa khi đặt tên.",
+    "Phương án gần nhất là ý về tên gọi, nhưng đổi tên không được nhắc đến.",
+    "Không có đề nghị sửa địa danh hay quy tắc đặt tên mới.",
+    "Bẫy là nhầm nội dung cuốn sách với lý do viết sách.",
+    "Nhắc đến tên làng và văn hóa có thể khiến người nghe chọn ý đặt tên.",
+    "Rủi ro thấp nếu bám vào câu nêu mong muốn cuối lời thoại.",
+    "Tự hỏi ông muốn tên làng đổi đi hay lời cổ được dùng lại.",
+    "Loại phương án không nêu mong muốn sử dụng lại các cách nói xưa.",
+    "Xác định câu hỏi, rồi nghe phần trả lời nêu động cơ.",
+    "Nghe cụm ‘다시’ và ‘사용됐으면 하는 마음’ để chọn nhanh.",
+    "‘지명’ là địa danh, ‘표현’ là cách diễn đạt hoặc lời nói.",
+    "Chủ thể là những cách nói đẹp, phạm vi là đời sống thường ngày.",
+    "Tránh biến mong muốn dùng lời cổ thành yêu cầu đổi địa danh.",
+    "Lý do viết sách là khơi lại cách dùng những từ cổ đẹp.",
+    "Khi nghe ‘다시 사용되다’, tìm lựa chọn nói dùng trở lại.",
+    "Người đàn ông mong những cách diễn đạt cổ đẹp còn lưu trong địa danh được dùng lại trong đời sống hằng ngày.",
+    "Ông không nói mọi từ cổ đều phải được đưa vào sử dụng.",
+    "Ôn ý cuối: lời cổ đẹp trong địa danh nên trở lại đời sống."
+   ],
+   "options": [
+    "Muốn thay đổi các địa danh cũ, nhưng lời thoại không đề cập việc đổi tên.",
+    "Địa danh nên được tạo dễ hiểu với nhiều người, điều này không được nêu.",
+    "Mong những lời cổ đẹp trong địa danh được dùng trở lại, đúng với động cơ viết sách.",
+    "Khi đặt địa danh cần phản ánh văn hóa làng, nhưng đây không phải yêu cầu được nói ra."
+   ],
+   "traps": [
+    "Đổi tên thay vì dùng lại từ ngữ",
+    "Dễ hiểu không có trong lời thoại",
+    "",
+    "Lẫn nội dung với tiêu chí đặt tên"
+   ],
+   "evidence": "삶의 곳곳에서 사용됐으면 하는 마음"
+  },
+  {
+   "n": 21,
+   "source": "여자: 교수님, 제 연구 계획서인데요. 한번 봐 주시겠어요? 남자: '성격과 여행지'라, 성격이 여행지 결정에 미치는 영향을 알아보겠다는 거군요? 주제가 아주 새롭고 좋아요. 연구 방법으로는 설문 조사를 선택했는데 계획이 거의 없네요. 설문 조사는 조사하려는 내용이 분명해야 하니까 조사 대상과 내용을 잘 계획할 필요가 있어요. 여자: 네. 그런데 무엇부터 시작을 하면 좋을지 모르겠어요. 남자: 그럼 성격과 여행지의 유형을 나누는 것부터 시작해 보세요.",
+   "choices": [
+    "설문 조사의 주제를 바꿔야 한다.",
+    "설문 조사는 결과 분석이 중요하다.",
+    "설문 조사의 계획을 잘 세워야 한다.",
+    "설문 조사는 응답자 수가 많을수록 좋다."
+   ],
+   "correct": 3,
+   "shared": [
+    22
+   ],
+   "items": [
+    "Dạng bài hỏi nhận xét của giáo sư về kế hoạch khảo sát.",
+    "Cần xác định điều sinh viên nên chuẩn bị cho khảo sát.",
+    "Bối cảnh là góp ý kế hoạch nghiên cứu về tính cách và điểm du lịch.",
+    "Giáo sư khen chủ đề, rồi chỉ ra kế hoạch khảo sát còn thiếu.",
+    "Nghe yêu cầu về đối tượng khảo sát và nội dung câu hỏi.",
+    "Khảo sát cần nội dung rõ, đồng thời phải lên kế hoạch tốt.",
+    "Ý chính là cần hoạch định kỹ đối tượng và nội dung khảo sát.",
+    "Giáo sư gợi ý bắt đầu bằng phân loại tính cách và kiểu điểm đến.",
+    "‘잘 계획할 필요가 있어요’ là cần lên kế hoạch cẩn thận.",
+    "‘분명해야 하니까’ nêu lý do cần xác định nội dung khảo sát.",
+    "‘조사 대상과 내용을 잘 계획할 필요가 있어요’ nghĩa là cần lên kế hoạch kỹ đối tượng và nội dung khảo sát.",
+    "Chọn phương án nói cần lập kế hoạch khảo sát thật tốt.",
+    "① đổi chủ đề, ② phân tích kết quả, ③ lập kế hoạch tốt, ④ tăng số người trả lời.",
+    "Ý phân tích kết quả có liên quan nghiên cứu nhưng không phải góp ý chính.",
+    "Giáo sư khen chủ đề và không yêu cầu đổi chủ đề nghiên cứu.",
+    "Bẫy là chọn kết quả hoặc số người dù lời thoại nhấn mạnh khâu lập kế hoạch.",
+    "Nhắc đến số lượng đối tượng có thể khiến người nghe suy ra cần nhiều đáp viên.",
+    "Rủi ro vừa phải vì nhiều phương án đều nghe hợp lý với khảo sát.",
+    "Tự hỏi giáo sư yêu cầu sửa phần nào trong kế hoạch hiện tại.",
+    "Loại lựa chọn không nêu việc chuẩn bị đối tượng và nội dung khảo sát.",
+    "Tìm góp ý trực tiếp sau nhận xét rằng kế hoạch gần như chưa có.",
+    "Chọn nhanh phương án nhắc ‘계획’, tức kế hoạch khảo sát.",
+    "‘조사 대상’ là người hoặc nhóm được khảo sát, ‘내용’ là nội dung hỏi.",
+    "Hành động cần làm là hoạch định cả đối tượng lẫn nội dung khảo sát.",
+    "Tránh coi phân tích kết quả là điều giáo sư đang yêu cầu trước tiên.",
+    "Khảo sát cần câu hỏi rõ và kế hoạch xác định đối tượng phù hợp.",
+    "Khi nghe ‘대상과 내용을 계획’, chọn ý lập kế hoạch khảo sát.",
+    "Một nghiên cứu khảo sát cần xác định trước ai được hỏi và hỏi gì.",
+    "Giáo sư còn gợi ý phân loại, nhưng đó là bước bắt đầu cụ thể.",
+    "Ôn trọng tâm: lên kế hoạch rõ cho đối tượng và nội dung khảo sát."
+   ],
+   "options": [
+    "Cần đổi chủ đề khảo sát, nhưng giáo sư khen chủ đề là mới và hay.",
+    "Phân tích kết quả khảo sát là quan trọng, nhưng giáo sư tập trung vào khâu lập kế hoạch.",
+    "Cần lập kế hoạch khảo sát tốt, nhất là đối tượng và nội dung, đúng lời góp ý.",
+    "Càng có nhiều người trả lời càng tốt, nhưng số lượng đáp viên không được đề cập."
+   ],
+   "traps": [
+    "Bỏ qua lời khen chủ đề",
+    "Nhầm bước sau với góp ý hiện tại",
+    "",
+    "Tự suy ra số lượng đáp viên"
+   ],
+   "evidence": "조사 대상과 내용을 잘 계획할 필요가 있어요"
+  },
+  {
+   "n": 22,
+   "source": "여자: 교수님, 제 연구 계획서인데요. 한번 봐 주시겠어요? 남자: '성격과 여행지'라, 성격이 여행지 결정에 미치는 영향을 알아보겠다는 거군요? 주제가 아주 새롭고 좋아요. 연구 방법으로는 설문 조사를 선택했는데 계획이 거의 없네요. 설문 조사는 조사하려는 내용이 분명해야 하니까 조사 대상과 내용을 잘 계획할 필요가 있어요. 여자: 네. 그런데 무엇부터 시작을 하면 좋을지 모르겠어요. 남자: 그럼 성격과 여행지의 유형을 나누는 것부터 시작해 보세요.",
+   "choices": [
+    "남자는 연구 계획서를 작성하고 있다.",
+    "남자는 성격에 대한 연구를 하려고 한다.",
+    "남자는 연구 방법을 아직 결정하지 못했다.",
+    "남자는 여자의 연구 주제가 새롭다고 생각한다."
+   ],
+   "correct": 4,
+   "shared": [
+    21
+   ],
+   "items": [
+    "Đây là cuộc trò chuyện xin ý kiến về đề cương nghiên cứu, trong đó nữ sinh đưa đề cương cho giáo sư.",
+    "Giáo sư phân biệt ưu điểm của đề tài với điểm còn thiếu trong kế hoạch phương pháp.",
+    "Đề tài nghiên cứu là ảnh hưởng của tính cách đến việc lựa chọn điểm du lịch.",
+    "Sau khi khen đề tài, giáo sư khuyên lập kế hoạch về đối tượng và nội dung khảo sát.",
+    "Cần chú ý lời khen đề tài mới mẻ và nhận xét kế hoạch khảo sát còn sơ sài.",
+    "Nữ sinh nhờ xem đề cương, còn giáo sư nhận xét đề tài và phương pháp nghiên cứu.",
+    "Điểm chính là giáo sư đánh giá đề tài nghiên cứu mới mẻ và hay.",
+    "Cuộc trò chuyện cũng đề cập việc gần như chưa có kế hoạch cụ thể cho khảo sát.",
+    "Lời nhận xét mới mẻ và hay thể hiện ý kiến tích cực về đề tài nghiên cứu.",
+    "Cụm “ảnh hưởng đến quyết định” cho thấy mục đích của nghiên cứu.",
+    "“주제가 아주 새롭고 좋아요” nghĩa là “Đề tài rất mới mẻ và hay”.",
+    "Đáp án ④ đúng vì giáo sư trực tiếp đánh giá đề tài nghiên cứu của nữ sinh mới mẻ và hay.",
+    "① Không nói nam giới đang viết. ② Đề cương thuộc về nữ sinh. ③ Phương pháp khảo sát đã được chọn. ④ Có lời khen đề tài.",
+    "Có nhận xét về phương pháp, nhưng điều đó không có nghĩa nam giới chưa quyết định phương pháp.",
+    "① Nữ sinh mang đề cương đến. ② Đây là đề tài nghiên cứu của nữ sinh. ③ Cô đã chọn khảo sát.",
+    "Cần tránh nhầm chủ thể hoặc hiểu sai rằng phương pháp khảo sát đã chọn vẫn chưa được quyết định.",
+    "Nhầm người sở hữu đề cương hoặc đối tượng giáo sư đánh giá sẽ khiến bạn chọn sai đáp án.",
+    "Câu hỏi này cần kiểm tra đồng thời việc nhầm chủ thể và tình trạng lựa chọn phương pháp.",
+    "Lời đánh giá về đề tài đang nói đến nghiên cứu nào của ai?",
+    "Hãy dựa vào “제 연구 계획서” và “설문 조사를 선택했는데” để loại đáp án sai.",
+    "Trước tiên xác định chủ nhân đề cương, sau đó xem giáo sư đánh giá đề tài hay phương pháp.",
+    "Chọn đề tài, đối tượng được đánh giá trực tiếp qua cụm “새롭고 좋아요”.",
+    "Cụm “영향을 미치다” nghĩa là “có ảnh hưởng” hoặc “tác động”. Trong bài, tính cách ảnh hưởng đến việc chọn điểm du lịch.",
+    "Người viết đề cương và tiến hành nghiên cứu là nữ sinh, còn giáo sư đưa ra lời khuyên.",
+    "Đừng kết luận rằng phương pháp chưa được chọn chỉ vì kế hoạch phương pháp còn thiếu.",
+    "Xác định đối tượng được khen sẽ giúp bạn chọn đáp án rõ ràng.",
+    "Hãy nối danh từ ngay trước hoặc sau lời đánh giá với đối tượng được nhận xét.",
+    "Nhận xét “발표 주제가 참 흥미롭네요” thể hiện ý kiến tích cực về chủ đề.",
+    "Dù phương pháp đã được quyết định, kế hoạch chi tiết vẫn có thể còn thiếu.",
+    "Giáo sư nói đề tài nghiên cứu của nữ sinh mới mẻ và hay."
+   ],
+   "options": [
+    "Diễn đạt rằng nam giới viết đề cương nghiên cứu, nhưng đề cương thuộc về nữ sinh.",
+    "Diễn đạt rằng nam giới định nghiên cứu tính cách, nhưng chủ thể nghiên cứu là nữ sinh.",
+    "Người đàn ông chưa quyết định phương pháp nghiên cứu. Phương án sai vì nữ sinh đã chọn khảo sát làm phương pháp.",
+    "Diễn đạt rằng nam giới thấy đề tài nghiên cứu của nữ sinh mới mẻ và hay, phù hợp với cuộc trò chuyện."
+   ],
+   "traps": [
+    "Nhầm người sở hữu",
+    "Nhầm chủ thể nghiên cứu",
+    "Hiểu sai việc lựa chọn",
+    ""
+   ],
+   "evidence": "주제가 아주 새롭고 좋아요"
+  },
+  {
+   "n": 23,
+   "source": "남자: 안녕하십니까, 인주 상사입니다. 합격자 분들에게 건강 검진과 신입 사원 연수 일정을 문자로 보내 드렸는데 확인하셨나요? 여자: 네. 확인했습니다. 그런데 건강 검진은 정해진 병원에서만 해야 하나요? 남자: 아닙니다. 집 근처 보건소나 병원에 가서 받으셔도 됩니다. 검진 결과는 연수 끝나고 출근 전까지 내시면 되고요. 신입 사원 연수 때는 문자로 안내 드린 증명서만 제출하시면 됩니다. 여자: 감사합니다. 그럼 연수 때 뵙겠습니다.",
+   "choices": [
+    "취업에 성공한 방법을 소개하고 있다.",
+    "신입 사원 연수 일정을 변경하고 있다.",
+    "신입 사원 채용 절차를 설명하고 있다.",
+    "입사 전에 해야 할 일을 안내하고 있다."
+   ],
+   "correct": 4,
+   "shared": [
+    24
+   ],
+   "items": [
+    "Đây là cuộc gọi hướng dẫn việc cần chuẩn bị trước khi vào làm, trong đó nhân viên công ty báo quy trình cho người trúng tuyển.",
+    "Cần xác định nơi khám sức khỏe, thời hạn nộp kết quả và giấy tờ phải nộp trong buổi tập huấn.",
+    "Chủ đề là việc khám sức khỏe và nộp giấy tờ mà người trúng tuyển cần hoàn tất trước khi vào làm.",
+    "Công ty cho phép khám ở nhiều nơi, còn kết quả được nộp sau tập huấn nhưng trước ngày đi làm.",
+    "Có thể khám ở trạm y tế hoặc bệnh viện, nộp kết quả trước ngày đi làm và nộp giấy chứng nhận trong buổi tập huấn.",
+    "Công ty đã nhắn lịch khám và tập huấn, người phụ nữ trả lời rằng mình đã xem.",
+    "Ý chính là hướng dẫn khám sức khỏe và nộp giấy tờ cần thiết trước khi vào làm.",
+    "Người phụ nữ hỏi có phải khám ở bệnh viện được chỉ định không, nhưng trạm y tế hoặc bệnh viện gần nhà cũng được.",
+    "Cụm “trước ngày đi làm” cho biết hạn cuối nộp kết quả.",
+    "Khoảng thời gian nộp kết quả khám là sau khi tập huấn kết thúc và trước ngày đi làm.",
+    "Câu “검진 결과는 연수 끝나고 출근 전까지 내시면 되고요” nghĩa là “Kết quả khám có thể nộp sau tập huấn và trước ngày đi làm”.",
+    "Đáp án ④ đúng vì cuộc trò chuyện hướng dẫn việc khám trước khi vào làm, giấy tờ cần nộp và thời hạn.",
+    "① Không nói về bí quyết thành công. ② Không đổi lịch. ③ Trọng tâm là chuẩn bị sau khi trúng tuyển. ④ Nói về việc cần làm trước khi vào làm.",
+    "Có thể hiểu rộng là quy trình tuyển dụng, nhưng cuộc trò chuyện tập trung vào việc chuẩn bị sau khi trúng tuyển.",
+    "① Không giải thích cách trúng tuyển. ② Không đổi lịch. ③ Không nói toàn bộ tuyển dụng mà hướng dẫn khám sức khỏe và nộp giấy tờ.",
+    "Đừng nhầm việc công ty đã nhắn lịch qua tin nhắn với nội dung thay đổi lịch.",
+    "Dễ nhầm nếu gộp thời hạn nộp kết quả khám với giấy tờ phải nộp trong buổi tập huấn.",
+    "Có hai thời điểm nộp khác nhau nên cần chú ý khi nghe thông tin về thời gian.",
+    "Khi nào cần nộp kết quả khám sức khỏe và giấy chứng nhận?",
+    "Cần phân biệt kết quả nộp sau tập huấn, trước ngày đi làm và giấy chứng nhận nộp trong buổi tập huấn.",
+    "Trước tiên xác nhận việc trúng tuyển, sau đó sắp xếp các việc cần làm và thời hạn nộp.",
+    "Chọn mục đích chung là hướng dẫn chuẩn bị trước khi vào làm, rồi đối chiếu với các nội dung cụ thể.",
+    "“합격자” nghĩa là người đã trúng tuyển.",
+    "Công ty là bên hướng dẫn, còn người phụ nữ trúng tuyển là người khám sức khỏe và nộp giấy tờ.",
+    "Đừng hiểu nhầm việc đã gửi tin nhắn về lịch tập huấn là nội dung thay đổi lịch.",
+    "Điều quan trọng là ghi nhớ riêng các việc cần chuẩn bị và thời hạn nộp.",
+    "Cụm chỉ thời gian như “trước ngày đi làm” cần được hiểu là hạn chót nộp.",
+    "Câu “입사 전에 신체검사를 받고 결과를 제출하세요” cũng là hướng dẫn việc cần chuẩn bị.",
+    "Giấy chứng nhận nộp trong buổi tập huấn và thời điểm nộp kết quả khám là khác nhau.",
+    "Công ty hướng dẫn người trúng tuyển cách khám sức khỏe và nộp giấy tờ trước khi vào làm."
+   ],
+   "options": [
+    "Đang giới thiệu cách tìm được việc làm. Phương án sai vì công ty đang hướng dẫn người đã trúng tuyển chuẩn bị trước khi vào làm, không chia sẻ cách tìm việc.",
+    "Nghĩa là đổi lịch tập huấn cho nhân viên mới, nhưng không có nội dung nào về đổi ngày.",
+    "Có thể hiểu rộng là giải thích quy trình tuyển dụng, nhưng trọng tâm là hướng dẫn chuẩn bị sau khi trúng tuyển.",
+    "Nghĩa là hướng dẫn khám sức khỏe và các giấy tờ cần nộp trước khi vào làm, đúng với trọng tâm cuộc trò chuyện."
+   ],
+   "traps": [
+    "Nhầm với bí quyết thành công",
+    "Hiểu nhầm là đổi lịch",
+    "Diễn giải phạm vi quá rộng",
+    ""
+   ],
+   "evidence": "검진 결과는 연수 끝나고 출근 전까지 내시면 되고요"
+  },
+  {
+   "n": 24,
+   "source": "남자: 안녕하십니까, 인주 상사입니다. 합격자 분들에게 건강 검진과 신입 사원 연수 일정을 문자로 보내 드렸는데 확인하셨나요? 여자: 네. 확인했습니다. 그런데 건강 검진은 정해진 병원에서만 해야 하나요? 남자: 아닙니다. 집 근처 보건소나 병원에 가서 받으셔도 됩니다. 검진 결과는 연수 끝나고 출근 전까지 내시면 되고요. 신입 사원 연수 때는 문자로 안내 드린 증명서만 제출하시면 됩니다. 여자: 감사합니다. 그럼 연수 때 뵙겠습니다.",
+   "choices": [
+    "이 회사의 신입 사원 연수가 끝났다.",
+    "신입 사원 연수 일정을 문자로 공지했다.",
+    "건강 검진은 정해진 병원에서 받아야 한다.",
+    "건강 검진 결과는 출근 후에 제출하면 된다."
+   ],
+   "correct": 2,
+   "shared": [
+    23
+   ],
+   "items": [
+    "Đây là câu hỏi đối chiếu nội dung hội thoại và chọn phương án phù hợp với thông tin đã nghe.",
+    "Đáp án đúng là thông tin lịch trình đã được gửi qua tin nhắn.",
+    "Công ty thông báo lịch khám sức khỏe và đào tạo nhân viên mới cho người trúng tuyển.",
+    "Người phụ nữ hỏi có phải khám ở bệnh viện được chỉ định không. Người đàn ông giải thích nơi có thể khám và nói thêm về hạn nộp kết quả.",
+    "Cần phân biệt việc thông báo lịch trình, địa điểm khám và thời hạn nộp.",
+    "Lịch trình được thông báo qua tin nhắn, còn khám tại trung tâm y tế hoặc bệnh viện gần đó.",
+    "Công ty đã thông báo lịch đào tạo nhân viên mới qua tin nhắn.",
+    "Có thể nộp kết quả khám sau đợt đào tạo, trước khi đi làm.",
+    "Cụm “문자로 보내 드렸는데” có nghĩa là đã gửi thông tin qua tin nhắn.",
+    "Sau “아닙니다” là thông tin về những nơi có thể khám.",
+    "Câu “문자로 보내 드렸는데 확인하셨나요?” có nghĩa là đã gửi tin nhắn, anh/chị đã xem chưa?",
+    "Người đàn ông nói đã gửi thông tin lịch trình qua tin nhắn nên đáp án ② đúng.",
+    "① Sai vì chưa nói đợt đào tạo đã kết thúc. ② Đúng vì lịch được báo qua tin nhắn. ③ Sai vì không giới hạn bệnh viện. ④ Sai vì phải nộp trước khi đi làm.",
+    "① có thể gây nhầm lẫn vì cho rằng đợt đào tạo đã kết thúc.",
+    "① chưa xác nhận đợt đào tạo kết thúc, ③ nói ngược về giới hạn địa điểm, còn ④ lùi thời hạn nộp.",
+    "Có thể chọn sai nếu bỏ qua cách diễn đạt phủ định về địa điểm và thời hạn nộp.",
+    "Dễ nhầm thời hạn nộp kết quả khám với lịch thông báo đợt đào tạo.",
+    "Khả năng nhầm về việc thông báo qua tin nhắn thấp vì thông tin được nói rõ.",
+    "Người đàn ông đã thông báo lịch đào tạo bằng cách nào?",
+    "Nếu xác định được “문자로 보내 드렸는데” thì đáp án là thông báo qua tin nhắn.",
+    "Trước tiên, xem câu hỏi hỏi về sự việc nào rồi tìm lời thoại nói về cách thông báo.",
+    "Nghe thấy “문자로 보내 드렸는데” thì hiểu rằng lịch trình đã được báo qua tin nhắn.",
+    "“연수” chỉ chương trình đào tạo nhân viên mới.",
+    "Công ty báo lịch qua tin nhắn, còn việc khám không giới hạn ở bệnh viện được chỉ định.",
+    "Không được khẳng định đợt đào tạo đã kết thúc hoặc đổi thành nộp sau khi đi làm.",
+    "Khi cách thông báo được nói trực tiếp, hãy đối chiếu thông tin đó với các lựa chọn.",
+    "Cách nói đã gửi thông tin qua tin nhắn nghĩa là lịch được thông báo bằng tin nhắn.",
+    "Công ty cho biết đã gửi lịch khám sức khỏe và lịch tập huấn nhân viên mới qua tin nhắn, không phải lịch phỏng vấn.",
+    "Đã xác nhận có gửi tin nhắn, nhưng việc người phụ nữ thực sự xem chưa là thông tin riêng.",
+    "Việc thông báo qua tin nhắn là sự thật, còn có thể khám tại trung tâm y tế hoặc bệnh viện gần đó."
+   ],
+   "options": [
+    "Đợt đào tạo đã kết thúc. Lựa chọn này sai vì hội thoại không nói có kết thúc hay không.",
+    "Lịch đào tạo nhân viên mới đã được báo qua tin nhắn. Người đàn ông nói rõ điều này nên lựa chọn đúng.",
+    "Phải khám tại bệnh viện được chỉ định. Người đàn ông phủ nhận điều này nên lựa chọn sai.",
+    "Có thể nộp kết quả khám sau khi đi làm. Lựa chọn này sai vì phải nộp trước khi đi làm."
+   ],
+   "traps": [
+    "Khẳng định sai về thời điểm",
+    "",
+    "Giới hạn sai về địa điểm",
+    "Đảo ngược thời hạn nộp"
+   ],
+   "evidence": "건강 검진과 신입 사원 연수 일정을 문자로 보내 드렸는데"
+  },
+  {
+   "n": 25,
+   "source": "여자: 이번에 설계하신 타이어의 판매를 곧 시작한다고 들었는데요. 기존의 타이어와는 어떤 점에서 다른 건가요? 남자: 저는 환경 보호를 위해서는 성능만 강조하는 기존의 타이어 설계에 변화가 필요하다고 생각했습니다. 타이어에서 생기는 작은 플라스틱들이 대기 오염의 가장 큰 원인이 되고 있거든요. 이걸 해결하기 위해 미세 플라스틱 조각이 공기 중으로 날아가지 않고 타이어 안쪽의 캡슐 장치에 모여 저장되도록 설계했습니다. 캡슐이 가득 차면 타이어 옆면의 색이 바뀌어서 운전자가 알 수 있게 했고요.",
+   "choices": [
+    "타이어를 설계할 때는 환경을 생각해야 한다.",
+    "생산된 타이어의 저장 공간을 마련해야 한다.",
+    "운전자의 의견을 타이어 디자인에 반영해야 한다.",
+    "타이어의 재료로 쓸 새로운 소재를 연구해야 한다."
+   ],
+   "correct": 1,
+   "shared": [
+    26
+   ],
+   "items": [
+    "Đây là câu hỏi xác định ý chính của cuộc hội thoại (대화의 핵심 생각).",
+    "Người đàn ông giải thích định hướng thiết kế lốp xe mới (새 타이어 설계의 방향).",
+    "Chủ đề là thiết kế lốp thân thiện với môi trường để giảm ô nhiễm (환경 오염을 줄이는).",
+    "Anh chỉ ra hạn chế của thiết kế cũ và mô tả thiết bị gom vi nhựa (미세 플라스틱을 모으는 장치).",
+    "Cần lắng nghe vấn đề nhà thiết kế nhấn mạnh và hướng giải quyết (문제와 해결 방향).",
+    "Nhựa do lốp mòn gây ô nhiễm nên được gom vào thiết bị bên trong (안쪽 장치에 모읍니다).",
+    "Thiết kế lốp cần cân nhắc cả bảo vệ môi trường, không chỉ hiệu suất (환경 보호도 고려해야 합니다).",
+    "Khi viên nang đầy, màu thành lốp đổi để tài xế nhận biết (색이 바뀌어 알 수 있습니다).",
+    "Cụm “để bảo vệ môi trường” nêu mục đích thay đổi thiết kế (환경 보호를 위해서는).",
+    "Cụm “cần có thay đổi” cho thấy thiết kế cũ cần được cải tiến (변화가 필요하다).",
+    "Câu này nghĩa là cần đổi thiết kế lốp cũ vốn chỉ nhấn mạnh hiệu suất (기존의 타이어 설계에 변화가 필요하다).",
+    "Người đàn ông nói cần thay đổi thiết kế vì môi trường nên đáp án ① đúng (①이 맞습니다).",
+    "① đúng vì đề cập cân nhắc môi trường trong thiết kế; ②, ③, ④ không được nêu (언급되지 않습니다).",
+    "④ có thể gây nhầm vì nhắc đến vi nhựa, khiến người nghe nghĩ là nghiên cứu vật liệu (소재 연구처럼 보일 수 있습니다).",
+    "② thiết bị lưu trữ là viên nang trong lốp; ③ và ④ không xuất hiện (대화 내용이 아닙니다).",
+    "Có thể nhầm chức năng lưu trữ của thiết bị với việc tạo chỗ chứa sản phẩm (보관 공간 마련).",
+    "Dễ hiểu sai rằng giải pháp cho vi nhựa là phát triển vật liệu mới (새 재료 개발).",
+    "Mục đích bảo vệ môi trường được nêu trực tiếp nên nguy cơ nhầm thấp (직접 제시되어).",
+    "Người đàn ông cho rằng thiết kế lốp cần điều gì (무엇이 필요하다고 보았습니까)?",
+    "Hãy xác định phát biểu liên kết bảo vệ môi trường với thay đổi thiết kế (환경 보호와 설계 변화).",
+    "Trước hết tìm nguyên nhân vấn đề, rồi so sánh hướng thiết kế với các lựa chọn (문제 원인).",
+    "Nếu nghe thấy “bảo vệ môi trường”, hãy chọn phương án cân nhắc môi trường (환경 고려 선택지).",
+    "“Vi nhựa” là những mảnh nhựa nhỏ phát sinh từ lốp xe (작은 플라스틱 조각).",
+    "Nhà thiết kế muốn đổi thiết kế lốp cũ để bảo vệ môi trường (기존 타이어 설계를 바꾸려 합니다).",
+    "Đừng diễn giải thiết bị viên nang thành phát triển vật liệu hay tiếp thu ý kiến tài xế (소재 개발이나 운전자 의견 반영).",
+    "Nếu lý do thiết kế là bảo vệ môi trường, ý chính là cân nhắc môi trường (환경 고려가 중심 생각).",
+    "“Đổi thiết kế vì môi trường” nghĩa là thiết kế có cân nhắc môi trường (환경을 고려한 설계).",
+    "Đây là cuộc hội thoại nhà thiết kế sản phẩm giới thiệu tính năng mới giảm ô nhiễm (오염을 줄이기 위한 새로운 기능).",
+    "Cân nhắc môi trường không có nghĩa hiệu suất lốp xe không quan trọng (성능이 중요하지 않다는 뜻은 아닙니다).",
+    "Ý chính là cân nhắc bảo vệ môi trường, không chỉ chú trọng hiệu suất lốp (환경 보호도 고려하는 것입니다)."
+   ],
+   "options": [
+    "Cần cân nhắc môi trường khi thiết kế lốp; người đàn ông nêu bảo vệ môi trường làm lý do thay đổi (환경 보호를 설계 변화의 이유).",
+    "Cần bố trí chỗ lưu trữ lốp đã sản xuất; viên nang là thiết bị bên trong lốp, không phải kho chứa sản phẩm (생산품 보관은 아닙니다).",
+    "Cần đưa ý kiến tài xế vào thiết kế; cuộc hội thoại không đề cập việc thu thập ý kiến tài xế (운전자 의견 수렴은 없습니다).",
+    "Cần nghiên cứu vật liệu lốp mới; anh mô tả thiết bị gom vi nhựa, không phải nghiên cứu vật liệu (소재 연구는 아닙니다)."
+   ],
+   "traps": [
+    "",
+    "Nhầm thành kho chứa sản phẩm",
+    "Tự thêm việc thu thập ý kiến",
+    "Nhầm thiết bị với vật liệu"
+   ],
+   "evidence": "환경 보호를 위해서는 성능만 강조하는 기존의 타이어 설계에 변화가 필요하다고 생각했습니다"
+  },
+  {
+   "n": 26,
+   "source": "여자: 이번에 설계하신 타이어의 판매를 곧 시작한다고 들었는데요. 기존의 타이어와는 어떤 점에서 다른 건가요? 남자: 저는 환경 보호를 위해서는 성능만 강조하는 기존의 타이어 설계에 변화가 필요하다고 생각했습니다. 타이어에서 생기는 작은 플라스틱들이 대기 오염의 가장 큰 원인이 되고 있거든요. 이걸 해결하기 위해 미세 플라스틱 조각이 공기 중으로 날아가지 않고 타이어 안쪽의 캡슐 장치에 모여 저장되도록 설계했습니다. 캡슐이 가득 차면 타이어 옆면의 색이 바뀌어서 운전자가 알 수 있게 했고요.",
+   "choices": [
+    "이 타이어는 많은 판매량을 기록했다.",
+    "이 타이어의 안쪽에는 특수한 장치가 있다.",
+    "이 타이어는 성능 향상에 중점을 두고 개발되었다.",
+    "이 타이어는 대기 오염의 정도를 색깔로 알려 준다."
+   ],
+   "correct": 2,
+   "shared": [
+    25
+   ],
+   "items": [
+    "Dạng bài xác định nội dung đúng về thiết kế lốp mới.",
+    "Chọn mô tả khớp thông tin người đàn ông nêu.",
+    "Cuộc trò chuyện nói về lốp mới và bảo vệ môi trường.",
+    "Người phụ nữ hỏi điểm khác biệt, người đàn ông giải thích thiết kế.",
+    "Nghe thiết bị bên trong lốp làm gì và bộ phận nào đổi màu.",
+    "Mảnh nhựa nhỏ được giữ lại trong thiết bị dạng viên nang.",
+    "Ý chính là lốp có thiết bị bên trong để gom vi nhựa.",
+    "Khi viên nang đầy, màu hông lốp đổi để tài xế nhận biết.",
+    "‘캡슐 장치’ nghĩa là thiết bị dạng viên nang đặt bên trong lốp.",
+    "‘모여 저장되도록’ cho biết vi nhựa được gom và lưu giữ.",
+    "‘타이어 안쪽의 캡슐 장치’ nghĩa là thiết bị dạng viên nang bên trong lốp.",
+    "Chọn vì người đàn ông nói vi nhựa được gom vào thiết bị bên trong lốp.",
+    "① sai vì chưa nói doanh số. ② đúng vì có thiết bị đặc biệt bên trong lốp. ③ sai vì mục tiêu nêu ra là môi trường. ④ sai vì màu báo viên nang đầy, không báo mức ô nhiễm.",
+    "④ gần đúng do có nhắc màu sắc, nhưng màu đổi báo nang đầy.",
+    "Không có thông tin lốp đã bán chạy, tập trung nâng hiệu suất hay đo mức ô nhiễm.",
+    "Bẫy là gán ý nghĩa đo ô nhiễm cho tín hiệu đổi màu.",
+    "Dễ nhầm vì lời thoại nhắc cả ô nhiễm không khí lẫn màu hông lốp.",
+    "Rủi ro vừa phải nếu bỏ qua màu sắc báo điều gì.",
+    "Tự hỏi thiết bị thu gom nằm ở đâu trong thiết kế được mô tả.",
+    "Chỉ chọn ý có chủ thể và chức năng được nói trực tiếp.",
+    "Tìm khác biệt, xác định vi nhựa đi đâu rồi so với các lựa chọn.",
+    "Nghe cụm chỉ vị trí bên trong lốp và chức năng lưu giữ.",
+    "‘미세 플라스틱’ là các mảnh vi nhựa phát sinh từ lốp.",
+    "Vi nhựa được chứa trong nang, còn màu đổi ở hông lốp báo nang đầy.",
+    "Đừng biến tín hiệu báo đầy thành thiết bị đo ô nhiễm.",
+    "Thiết kế mới gom vi nhựa vào nang bên trong lốp.",
+    "Khi đáp án hỏi điểm khác biệt, ghép bộ phận với chức năng.",
+    "Có thể diễn đạt tương tự: lốp được gắn bộ phận chứa vi nhựa.",
+    "Màu đổi là tín hiệu nang đầy, không phải phép đo ô nhiễm.",
+    "Đáp án ② nêu đúng thiết bị đặc biệt ở bên trong lốp."
+   ],
+   "options": [
+    "Lốp này ghi nhận doanh số bán cao. Sai, lời thoại không nói kết quả bán hàng.",
+    "Bên trong lốp này có một thiết bị đặc biệt. Đúng, vi nhựa được gom vào thiết bị dạng nang.",
+    "Lốp này được phát triển tập trung vào cải thiện hiệu suất. Sai, người nói nhấn mạnh bảo vệ môi trường.",
+    "Lốp này báo mức độ ô nhiễm không khí bằng màu sắc. Sai, màu hông lốp đổi khi nang đầy."
+   ],
+   "traps": [
+    "Chưa có dữ kiện doanh số",
+    "",
+    "Đảo mục tiêu thiết kế",
+    "Nhầm tín hiệu đầy nang với đo ô nhiễm"
+   ],
+   "evidence": "타이어 안쪽의 캡슐 장치"
+  },
+  {
+   "n": 27,
+   "source": "남자: 수미야, 너 그거 들었어? 학교에서 남는 공간을 창업 동아리에 무료로 대여해 준대. 우리도 한번 지원해 보자. 여자: 아, 그거 학교 안의 빈 공간을 빌려 주는 사업 맞지? 나도 들었어. 근데 지금 신청할 수 있대? 남자: 금요일까지 학교 홈페이지에 몇 가지 정보만 입력하면 신청할 수 있나 봐. 다른 서류는 다음 주까지 홈페이지에 올리면 되고. 여자: 그렇구나. 그런데 서류는 뭐가 필요한 거야? 남자: 글쎄. 나도 그건 정확히 모르겠어. 사무실에 가서 한번 물어보자.",
+   "choices": [
+    "공간 대여 사업의 결과를 알려 주려고",
+    "공간 대여에 필요한 서류를 문의하려고",
+    "공간 대여를 위한 신청서의 작성을 부탁하려고",
+    "공간 대여 사업에 함께 신청할 것을 제안하려고"
+   ],
+   "correct": 4,
+   "shared": [
+    28
+   ],
+   "items": [
+    "Dạng bài xác định ý định của người nói.",
+    "Chọn điều người đàn ông muốn đề nghị người phụ nữ cùng làm.",
+    "Hai người trao đổi về chương trình cho thuê chỗ trống trong trường.",
+    "Người đàn ông nêu chương trình rồi đề xuất cùng nộp đơn.",
+    "Nghe câu đề nghị trực tiếp, không nhầm với việc hỏi thủ tục.",
+    "Người nam rủ bạn cùng xin sử dụng không gian cho câu lạc bộ khởi nghiệp.",
+    "Ý chính là đề nghị cùng đăng ký chương trình cho thuê chỗ.",
+    "Họ chưa biết chính xác giấy tờ cần thiết và dự định hỏi văn phòng.",
+    "‘지원해 보자’ diễn đạt lời rủ thử nộp đơn tham gia.",
+    "‘우리도’ cùng ‘보자’ tạo lời đề nghị cùng hành động.",
+    "‘우리도 한번 지원해 보자’ nghĩa là ‘Chúng ta cũng thử nộp đơn xem’.",
+    "Chọn vì câu này là lời rủ cùng đăng ký chương trình.",
+    "① sai vì chưa có kết quả chương trình. ② sai vì chưa hỏi giấy tờ cụ thể. ③ sai vì không nhờ viết đơn. ④ đúng vì lời nói đề xuất cùng nộp đơn.",
+    "② gần đúng vì họ có nhắc giấy tờ, nhưng chưa hỏi văn phòng trong đoạn này.",
+    "Không có kết quả nào được thông báo, cũng không có yêu cầu viết đơn.",
+    "Bẫy là nhầm chủ đề giấy tờ với ý định chính của lời thoại.",
+    "Dễ nhầm vì cuối đoạn họ nói sẽ đến văn phòng hỏi giấy tờ.",
+    "Rủi ro vừa phải nếu chỉ nghe phần cuối cuộc trò chuyện.",
+    "Tự hỏi người đàn ông mở lời bằng đề xuất gì.",
+    "Ưu tiên câu thể hiện mục đích giao tiếp trực tiếp.",
+    "Tìm lời đề nghị, xác định người cùng hành động rồi đối chiếu lựa chọn.",
+    "Nghe ‘우리도’ và đuôi rủ rê ‘보자’.",
+    "‘지원’ ở đây là nộp đơn xin tham gia chương trình.",
+    "Người nam rủ người nữ cùng đăng ký, chưa giao cho cô ấy việc viết đơn.",
+    "Đừng chọn việc hỏi giấy tờ chỉ vì đó là chi tiết cuối đoạn.",
+    "Lời nói cần suy ra là đề nghị cùng nộp đơn.",
+    "Khi nghe ‘우리도 ... 보자’, kiểm tra lời rủ cùng làm.",
+    "Câu tương tự: cùng thử đăng ký chương trình này nhé.",
+    "Việc họ dự định hỏi văn phòng là bước tiếp theo về giấy tờ.",
+    "Đáp án ④ khớp lời đề nghị cùng đăng ký chương trình."
+   ],
+   "options": [
+    "Thông báo kết quả chương trình cho thuê chỗ. Sai, chưa có kết quả nào được nêu.",
+    "Hỏi về giấy tờ cần cho việc thuê chỗ. Sai, hai người chưa hỏi văn phòng trong đoạn thoại.",
+    "Nhờ viết đơn đăng ký thuê chỗ. Sai, không có lời nhờ viết đơn.",
+    "Đề nghị cùng đăng ký chương trình cho thuê chỗ. Đúng, người đàn ông rủ ‘chúng ta’ thử nộp đơn."
+   ],
+   "traps": [
+    "Nhầm đề xuất với thông báo kết quả",
+    "Lấy chi tiết giấy tờ làm ý định chính",
+    "Gán yêu cầu viết đơn không có trong lời thoại",
+    ""
+   ],
+   "evidence": "우리도 한번 지원해 보자"
+  },
+  {
+   "n": 28,
+   "source": "남자: 수미야, 너 그거 들었어? 학교에서 남는 공간을 창업 동아리에 무료로 대여해 준대. 우리도 한번 지원해 보자. 여자: 아, 그거 학교 안의 빈 공간을 빌려 주는 사업 맞지? 나도 들었어. 근데 지금 신청할 수 있대? 남자: 금요일까지 학교 홈페이지에 몇 가지 정보만 입력하면 신청할 수 있나 봐. 다른 서류는 다음 주까지 홈페이지에 올리면 되고. 여자: 그렇구나. 그런데 서류는 뭐가 필요한 거야? 남자: 글쎄. 나도 그건 정확히 모르겠어. 사무실에 가서 한번 물어보자.",
+   "choices": [
+    "이 사업은 다음 주까지 신청할 수 있다.",
+    "이 사업에서는 비어 있는 공간을 활용한다.",
+    "이 사업을 통해 적은 비용으로 공간을 빌릴 수 있다.",
+    "이 사업에 지원하려면 사무실에 서류를 제출해야 한다."
+   ],
+   "correct": 2,
+   "shared": [
+    27
+   ],
+   "items": [
+    "Câu hỏi kiểm tra nội dung chính của chương trình cho mượn không gian.",
+    "Cần phân biệt thời hạn nộp đơn với thời hạn tải giấy tờ bổ sung.",
+    "Hai người nói về chương trình trường cho câu lạc bộ khởi nghiệp mượn chỗ trống.",
+    "Nhập một số thông tin trước thứ Sáu, rồi tải giấy tờ khác lên trước tuần sau.",
+    "Nghe thời hạn đăng ký và nơi chương trình sử dụng không gian.",
+    "Người nam nói trường cho mượn miễn phí không gian còn trống.",
+    "Chương trình tận dụng không gian trống trong trường.",
+    "Thông tin cần nhớ là chỗ trống được cho câu lạc bộ khởi nghiệp mượn.",
+    "남는 공간 nghĩa là không gian còn trống, 빈 공간 cũng diễn đạt chỗ trống.",
+    "-까지 chỉ mốc hạn, còn 무료로 cho biết việc cho mượn miễn phí.",
+    "학교에서 남는 공간을 창업 동아리에 무료로 대여해 준대. Nghĩa là trường cho câu lạc bộ khởi nghiệp mượn miễn phí không gian còn trống.",
+    "Chọn phương án ② vì lời thoại xác nhận chương trình cho mượn không gian trống.",
+    "① sai vì hạn nhập thông tin là thứ Sáu. ② đúng vì chương trình sử dụng chỗ trống. ③ sai vì mượn miễn phí, không phải ít tốn kém. ④ sai vì giấy tờ được tải lên trang web.",
+    "① có nhắc đến tuần sau nhưng đó là hạn tải giấy tờ khác, không phải hạn đăng ký.",
+    "① nhầm hạn giấy tờ với hạn đăng ký. ③ đổi miễn phí thành chi phí thấp. ④ đổi tải lên website thành nộp tại văn phòng.",
+    "Bẫy chính là lẫn hạn nộp giấy tờ với hạn đăng ký và địa điểm nộp.",
+    "Các mốc đều gần nhau, còn lời cuối nhắc đến văn phòng nên dễ gán nhầm nơi nộp hồ sơ.",
+    "Rủi ro vừa phải vì phải tách rõ các mốc và phương thức nộp.",
+    "Chương trình cho mượn chỗ trống, và hạn nhập thông tin là khi nào?",
+    "Nếu chi tiết không khớp đúng thời hạn hoặc cách nộp đã nghe thì loại lựa chọn.",
+    "Xác định đối tượng chương trình, ghi riêng từng hạn, rồi so nội dung bốn lựa chọn.",
+    "Bám vào 남는 공간 và 무료로 để nhận ra nội dung chính.",
+    "서류 là giấy tờ, 홈페이지 là trang web, 사무실 là văn phòng.",
+    "Trường cho câu lạc bộ khởi nghiệp mượn chỗ trống, còn văn phòng chỉ là nơi hai người định hỏi thông tin.",
+    "Đừng coi hạn tuần sau là hạn đăng ký, hoặc suy ra phải nộp giấy trực tiếp.",
+    "Nghe chính xác đối tượng được mượn và điều kiện sử dụng không gian.",
+    "Khi có nhiều mốc, gắn từng mốc với hành động cụ thể được nói kèm.",
+    "Nếu nơi làm việc cho sinh viên dùng phòng trống, nội dung chính là tận dụng không gian sẵn có.",
+    "Ngoại lệ về giấy tờ không làm thay đổi mục đích chung của chương trình.",
+    "Trường cho mượn miễn phí chỗ trống; thông tin đăng ký hạn thứ Sáu, giấy tờ khác hạn tuần sau."
+   ],
+   "options": [
+    "Chương trình nhận đăng ký đến tuần sau. Sai vì thông tin đăng ký phải nhập trước thứ Sáu.",
+    "Chương trình tận dụng không gian còn trống. Đúng với lời thoại mô tả chỗ được cho mượn.",
+    "Có thể thuê không gian với chi phí thấp. Sai vì lời thoại nói cho mượn miễn phí.",
+    "Muốn đăng ký thì phải nộp giấy tờ tại văn phòng. Sai vì giấy tờ được tải lên trang web."
+   ],
+   "traps": [
+    "nhầm hạn hồ sơ với hạn đăng ký",
+    "",
+    "đổi miễn phí thành giá thấp",
+    "nhầm nơi hỏi thành nơi nộp"
+   ],
+   "evidence": "학교에서 남는 공간을 창업 동아리에 무료로 대여해 준대"
+  },
+  {
+   "n": 29,
+   "source": "여자: 팀장님께서는 게임을 출시하기 전에, 게임에서 발생하는 여러 문제점들을 찾아내는 일을 맡고 계시다고 들었습니다. 남자: 네. 개발팀이 완성한 게임을 일정 기간 동안 직접 해 보면서 기술적인 오류를 찾아내고 있습니다. 또 캐릭터의 디자인이나 음향 효과 등 사용자의 흥미와 관련된 것들의 문제점도 찾아내고요. 여자: 게임의 완성도를 높이기 위해서는 이 일이 굉장히 중요하겠네요. 남자: 네. 출시 후에 이런 문제가 발생하면 게임 판매에 부정적인 영향을 주게 되거든요. 그래서 저희는 출시 전까지 책임감을 갖고 일합니다.",
+   "choices": [
+    "게임의 오류를 찾아내는 사람",
+    "새로운 게임을 기획하는 사람",
+    "게임에 음향 효과를 넣는 사람",
+    "새로 개발한 게임을 홍보하는 사람"
+   ],
+   "correct": 1,
+   "shared": [
+    30
+   ],
+   "items": [
+    "Câu hỏi yêu cầu xác định công việc người đàn ông đảm nhiệm.",
+    "Chọn mô tả đúng về việc kiểm tra trò chơi trước khi phát hành.",
+    "Hai người phỏng vấn trưởng nhóm về khâu tìm vấn đề trong game.",
+    "Người đàn ông chơi thử game đã hoàn thành để tìm lỗi kỹ thuật và vấn đề ảnh hưởng hứng thú người dùng.",
+    "Nghe loại vấn đề được tìm và mục đích làm việc trước khi phát hành.",
+    "Anh kiểm tra lỗi kỹ thuật, thiết kế nhân vật và hiệu ứng âm thanh.",
+    "Công việc là tìm lỗi và vấn đề trong trò chơi trước khi ra mắt.",
+    "Nếu vấn đề xuất hiện sau phát hành, doanh số game có thể bị ảnh hưởng xấu.",
+    "오류를 찾아내다 nghĩa là tìm ra lỗi, 문제점도 찾아내다 là tìm ra vấn đề.",
+    "출시하기 전에 xác định thời điểm trước phát hành, 직접 해 보면서 nói cách kiểm tra qua chơi thử.",
+    "기술적인 오류를 찾아내고 있습니다. Nghĩa là đang tìm các lỗi kỹ thuật.",
+    "Chọn ① vì người đàn ông trực tiếp chơi thử và tìm lỗi, đúng mô tả người tìm lỗi game.",
+    "① đúng: người tìm lỗi trò chơi. ② sai: không nói về lập kế hoạch game mới. ③ sai: không thêm hiệu ứng âm thanh. ④ sai: không quảng bá game.",
+    "② nói lập kế hoạch, ③ nói tạo hiệu ứng âm thanh, ④ nói quảng bá. Chỉ ① mô tả nhiệm vụ tìm lỗi trước khi phát hành.",
+    "Loại ②, ③ và ④ vì lần lượt mô tả lập kế hoạch, tạo âm thanh và quảng bá. Nhiệm vụ được kể là tìm lỗi và vấn đề trong game.",
+    "Bẫy là lấy chi tiết thiết kế hoặc âm thanh làm công việc chính.",
+    "Hiệu ứng âm thanh được nhắc cụ thể nên dễ tưởng anh phụ trách sản xuất âm thanh.",
+    "Rủi ro thấp đến vừa vì động từ tìm lỗi xuất hiện rõ, nhưng có nhiều chi tiết phụ.",
+    "Anh chơi game đã hoàn thành để làm gì trước khi phát hành?",
+    "Loại lựa chọn mô tả tạo nội dung hoặc quảng bá thay vì tìm và kiểm tra vấn đề.",
+    "Nhận diện hành động chính, gom các loại lỗi được kiểm tra, rồi đối chiếu nghề nghiệp.",
+    "Bám vào 직접 해 보면서 và 오류를 찾아내고 있습니다 để nhận diện nhiệm vụ.",
+    "완성도 là mức độ hoàn thiện, 출시 후 là sau khi phát hành.",
+    "Người đàn ông tìm vấn đề trong game; đội phát triển là bên hoàn thành game trước đó.",
+    "Đừng biến việc phát hiện vấn đề về âm thanh thành việc tự thêm hiệu ứng âm thanh.",
+    "Nhiệm vụ cốt lõi là kiểm tra trò chơi và tìm lỗi trước khi phát hành.",
+    "Khi một nghề được giải thích bằng nhiều ví dụ, chọn hành động bao quát được các ví dụ đó.",
+    "Nếu người kiểm tra ứng dụng chạy thử và ghi lỗi, họ làm công việc kiểm thử.",
+    "Thiết kế và âm thanh có thể là loại vấn đề được kiểm tra, không nhất thiết là phần họ tạo ra.",
+    "Người đàn ông chơi thử game để tìm lỗi kỹ thuật và các vấn đề ảnh hưởng trải nghiệm."
+   ],
+   "options": [
+    "Người tìm lỗi trong trò chơi. Đúng vì anh chơi thử game và phát hiện lỗi, vấn đề trước khi phát hành.",
+    "Người lên kế hoạch cho trò chơi mới. Sai vì lời thoại không nói anh thiết kế ý tưởng game.",
+    "Người thêm hiệu ứng âm thanh vào game. Sai vì anh tìm vấn đề về âm thanh chứ không tạo hiệu ứng.",
+    "Người quảng bá trò chơi mới phát triển. Sai vì nội dung chỉ nói kiểm tra game trước phát hành."
+   ],
+   "traps": [
+    "",
+    "nhầm kiểm thử với lập kế hoạch",
+    "nhầm tìm lỗi âm thanh với tạo âm thanh",
+    "nhầm phát hành với quảng bá"
+   ],
+   "evidence": "기술적인 오류를 찾아내고 있습니다"
+  },
+  {
+   "n": 30,
+   "source": "여자: 팀장님께서는 게임을 출시하기 전에, 게임에서 발생하는 여러 문제점들을 찾아내는 일을 맡고 계시다고 들었습니다. 남자: 네. 개발팀이 완성한 게임을 일정 기간 동안 직접 해 보면서 기술적인 오류를 찾아내고 있습니다. 또 캐릭터의 디자인이나 음향 효과 등 사용자의 흥미와 관련된 것들의 문제점도 찾아내고요. 여자: 게임의 완성도를 높이기 위해서는 이 일이 굉장히 중요하겠네요. 남자: 네. 출시 후에 이런 문제가 발생하면 게임 판매에 부정적인 영향을 주게 되거든요. 그래서 저희는 출시 전까지 책임감을 갖고 일합니다.",
+   "choices": [
+    "이 일은 개발팀에서 담당하고 있다.",
+    "이 일은 게임의 판매에 영향을 미친다.",
+    "남자는 게임 출시 후에 일을 시작한다.",
+    "남자는 게임 캐릭터도 직접 디자인한다."
+   ],
+   "correct": 2,
+   "shared": [
+    29
+   ],
+   "items": [
+    "Nghe phỏng vấn về công việc tìm lỗi trong trò chơi trước khi phát hành.",
+    "Xác định nhận định đúng về ảnh hưởng của công việc này.",
+    "Hai người nói về việc kiểm tra lỗi và nâng cao độ hoàn thiện của trò chơi.",
+    "Người đàn ông mô tả lỗi kỹ thuật và vấn đề liên quan đến thiết kế, âm thanh.",
+    "Cần nghe thời điểm tìm lỗi và hệ quả nếu lỗi xuất hiện sau khi phát hành.",
+    "Nhóm kiểm tra chơi thử trò chơi đã hoàn thiện trong một thời gian nhất định.",
+    "Tìm lỗi trước khi phát hành giúp tránh ảnh hưởng xấu đến doanh số trò chơi.",
+    "Công việc còn bao gồm kiểm tra thiết kế nhân vật và hiệu ứng âm thanh.",
+    "“게임 판매에 부정적인 영향을” nghĩa là gây ảnh hưởng tiêu cực đến việc bán trò chơi.",
+    "“출시 후에” nêu thời điểm sau phát hành, còn “출시 전까지” nói về trách nhiệm trước phát hành.",
+    "게임 판매에 부정적인 영향을 주게 되거든요 — vì sẽ gây ảnh hưởng tiêu cực đến việc bán trò chơi.",
+    "Chọn ý doanh số bị ảnh hưởng vì người đàn ông nói rõ lỗi sau phát hành gây tác động tiêu cực đến việc bán trò chơi.",
+    "① Sai vì câu nói chỉ nêu đội phát triển hoàn thành trò chơi, không giao việc tìm lỗi cho đội đó. ② Đúng vì lỗi sau phát hành ảnh hưởng tiêu cực đến doanh số. ③ Sai vì họ làm trước ngày phát hành. ④ Sai vì họ tìm vấn đề thiết kế, không trực tiếp thiết kế nhân vật.",
+    "Ý đội phát triển hoàn thành trò chơi có liên quan, nhưng không nói đội ấy phụ trách tìm lỗi.",
+    "Không chọn ý về thời điểm bắt đầu sau phát hành vì lời thoại nói kiểm tra trước phát hành.",
+    "Bẫy là nhầm việc phát hiện vấn đề thiết kế với việc tự thiết kế nhân vật.",
+    "Người nghe có thể gộp đội phát triển với nhóm kiểm tra vì hai công việc đều liên quan đến trò chơi.",
+    "Rủi ro vừa phải nếu bỏ qua đối lập giữa trước và sau phát hành.",
+    "Hãy tự hỏi lỗi xuất hiện sau phát hành gây hệ quả gì theo lời người đàn ông.",
+    "Loại lựa chọn trái với mốc trước phát hành hoặc biến việc kiểm tra thành thiết kế.",
+    "Nghe phần mô tả nhiệm vụ, tìm mốc thời gian, rồi đối chiếu hệ quả được nêu.",
+    "Tập trung vào cụm “게임 판매” và tác động tiêu cực ngay sau đó.",
+    "“완성도” là mức độ hoàn thiện, “음향 효과” là hiệu ứng âm thanh.",
+    "Người đàn ông và nhóm của ông tìm lỗi, còn đội phát triển hoàn thành trò chơi.",
+    "Đừng suy ra người tìm lỗi cũng là người thiết kế nhân vật.",
+    "Công việc tìm lỗi trước khi phát hành có thể bảo vệ doanh số trò chơi.",
+    "Khi câu hỏi hỏi ảnh hưởng, tìm câu nêu hệ quả trực tiếp trong lời thoại.",
+    "Có thể gặp câu nói về kiểm tra sản phẩm trước khi bán và tác động của lỗi đến doanh thu.",
+    "Chi tiết thiết kế và âm thanh là phạm vi kiểm tra, không chứng minh họ tự tạo các yếu tố đó.",
+    "Nhóm kiểm tra tìm vấn đề trước phát hành vì lỗi xuất hiện sau đó có thể làm giảm kết quả bán hàng."
+   ],
+   "options": [
+    "Công việc này do đội phát triển phụ trách. Sai vì đội phát triển hoàn thành trò chơi, còn người đàn ông nói nhóm mình tìm lỗi.",
+    "Công việc này ảnh hưởng đến việc bán trò chơi. Đúng vì lỗi sau phát hành gây ảnh hưởng tiêu cực đến doanh số.",
+    "Người đàn ông bắt đầu công việc sau khi trò chơi phát hành. Sai vì việc tìm lỗi diễn ra trước phát hành.",
+    "Người đàn ông trực tiếp thiết kế cả nhân vật trò chơi. Sai vì ông chỉ nói kiểm tra vấn đề liên quan đến thiết kế nhân vật."
+   ],
+   "traps": [
+    "Nhầm bên hoàn thành trò chơi với bên tìm lỗi",
+    "",
+    "Đảo ngược mốc thời gian",
+    "Nhầm kiểm tra vấn đề thiết kế với trực tiếp thiết kế"
+   ],
+   "evidence": "게임 판매에 부정적인 영향을 주게 되거든요"
+  },
+  {
+   "n": 31,
+   "source": "남자: 현재 검토 중인 업무 관리 프로그램요. 업무의 진행 상황과 자료를 실시간으로 공유할 수 있어서 일의 속도와 효율성을 향상시킬 것으로 보입니다. 여자: 새로운 프로그램에 직원들이 적응하는 게 쉽지는 않을 것 같은데요. 남자: 초기에는 어려움이 있겠지만 장기적으로는 업무를 관리하는 데 큰 도움이 될 겁니다. 지속적으로 교육하면 직원들도 프로그램을 잘 활용할 수 있게 될 거고요. 여자: 직원 교육 문제는 여전히 부담스럽긴 해요. 더 신중히 생각해 보죠.",
+   "choices": [
+    "업무 관리 프로그램의 도입이 필요하다.",
+    "업무 방식의 개선을 신중히 결정해야 한다.",
+    "직원 교육을 통해 업무의 효율을 높여야 한다.",
+    "일의 속도를 강조하는 분위기를 바꿀 필요가 있다."
+   ],
+   "correct": 1,
+   "shared": [
+    32
+   ],
+   "items": [
+    "Đây là câu hỏi về ý chính trong lời trao đổi.",
+    "Chọn điều người đàn ông muốn nhấn mạnh về chương trình.",
+    "Hai người cân nhắc áp dụng chương trình quản lý công việc.",
+    "Người đàn ông nêu lợi ích dài hạn và việc đào tạo nhân viên.",
+    "Cần nghe quan điểm tổng quát, không chỉ một lợi ích riêng.",
+    "Ban đầu khó khăn, nhưng về lâu dài chương trình giúp quản lý công việc.",
+    "Người đàn ông cho rằng nên đưa chương trình vào sử dụng.",
+    "Ông cũng nhắc tốc độ, hiệu quả và đào tạo nhân viên.",
+    "장기적으로는 nghĩa là xét về lâu dài, 업무 관리 là quản lý công việc.",
+    "초기에는 어려움이 있겠지만 báo hiệu nhượng bộ trước lợi ích dài hạn.",
+    "장기적으로는 업무를 관리하는 데 큰 도움이 될 겁니다 — về lâu dài sẽ giúp ích nhiều cho việc quản lý công việc.",
+    "Chọn ①. Người nam thừa nhận khó khăn ban đầu nhưng nhấn mạnh lợi ích lâu dài của phần mềm và cho rằng có thể đào tạo nhân viên. Ý “cân nhắc thận trọng hơn” ở ② là lời của người nữ.",
+    "① đúng vì kết luận chương trình cần được đưa vào sử dụng. ② nói thận trọng nhưng không phải trọng tâm của người đàn ông. ③ thu hẹp ý vào đào tạo và hiệu quả. ④ không có đề nghị đổi bầu không khí nhấn mạnh tốc độ.",
+    "③ gần đúng vì đào tạo có được nhắc đến, nhưng đó là cách hỗ trợ sử dụng chương trình.",
+    "② biến sự dè dặt của phụ nữ thành ý chính. ③ chỉ nêu một phương tiện. ④ không được đề cập.",
+    "Bẫy là chọn chi tiết đào tạo thay cho chủ trương áp dụng chương trình.",
+    "Dễ nhầm vì lời cuối của phụ nữ nói còn lo ngại về đào tạo.",
+    "Rủi ro vừa phải nếu bỏ qua người nói và kết luận của ông.",
+    "Tự hỏi người đàn ông muốn đề xuất điều gì sau khi thừa nhận khó khăn.",
+    "Chọn ý bao quát lợi ích dài hạn và đề xuất chương trình.",
+    "Nhận diện vấn đề, nghe phản biện, rồi tìm kết luận của người đàn ông.",
+    "Gắn ban đầu khó khăn với đối lập về lợi ích lâu dài.",
+    "지속적으로 là liên tục, 잘 활용하다 là sử dụng tốt.",
+    "Người đàn ông ủng hộ chương trình, phụ nữ muốn cân nhắc thêm.",
+    "Đừng gán lo lắng của phụ nữ thành quan điểm của người đàn ông.",
+    "Ý chính là chương trình quản lý công việc cần được áp dụng.",
+    "Với câu hỏi ý chính, ưu tiên kết luận bao quát của người được hỏi.",
+    "Câu tương tự có thể hỏi ý kiến về một hệ thống mới tại nơi làm việc.",
+    "Lời nghe không nói chương trình chắc chắn đã được quyết định triển khai.",
+    "Người đàn ông nêu lợi ích dài hạn để ủng hộ việc áp dụng chương trình."
+   ],
+   "options": [
+    "Cần đưa chương trình quản lý công việc vào sử dụng. Đúng, đây là lập trường tổng quát của người đàn ông.",
+    "Cần thận trọng quyết định cải thiện cách làm việc. Sai, đây gần với sự dè dặt của người phụ nữ.",
+    "Cần nâng hiệu quả công việc thông qua đào tạo nhân viên. Sai, đào tạo là chi tiết hỗ trợ chứ không phải ý chính.",
+    "Cần thay đổi bầu không khí nhấn mạnh tốc độ làm việc. Sai, lời nghe không đề xuất thay đổi bầu không khí."
+   ],
+   "traps": [
+    "",
+    "Biến lời dè dặt của người phụ nữ thành ý chính",
+    "Lấy chi tiết đào tạo làm kết luận",
+    "Bịa đề xuất thay đổi bầu không khí"
+   ],
+   "evidence": "장기적으로는 업무를 관리하는 데 큰 도움이 될 겁니다"
+  },
+  {
+   "n": 32,
+   "source": "남자: 현재 검토 중인 업무 관리 프로그램요. 업무의 진행 상황과 자료를 실시간으로 공유할 수 있어서 일의 속도와 효율성을 향상시킬 것으로 보입니다. 여자: 새로운 프로그램에 직원들이 적응하는 게 쉽지는 않을 것 같은데요. 남자: 초기에는 어려움이 있겠지만 장기적으로는 업무를 관리하는 데 큰 도움이 될 겁니다. 지속적으로 교육하면 직원들도 프로그램을 잘 활용할 수 있게 될 거고요. 여자: 직원 교육 문제는 여전히 부담스럽긴 해요. 더 신중히 생각해 보죠.",
+   "choices": [
+    "예상되는 문제점을 우려하고 있다.",
+    "문제의 해결 방안을 요구하고 있다.",
+    "자신의 의견을 일관되게 주장하고 있다.",
+    "상대방의 의견에 적극적으로 동의하고 있다."
+   ],
+   "correct": 3,
+   "shared": [
+    31
+   ],
+   "items": [
+    "Đây là câu hỏi chọn thái độ của người nam trong cuộc trao đổi.",
+    "Chỉ xét lời người nam, không lấy phản ứng của người nữ làm đáp án.",
+    "Hai người bàn về chương trình quản lý công việc mới đang được xem xét.",
+    "Người nam nêu lợi ích rồi trả lời lo ngại bằng cách đề xuất đào tạo liên tục.",
+    "Cần nghe cách người nam phản hồi mối lo nhân viên khó thích nghi.",
+    "Anh nói lúc đầu có thể khó khăn nhưng lâu dài chương trình sẽ giúp ích nhiều.",
+    "Thái độ chính là kiên định trình bày quan điểm ủng hộ chương trình.",
+    "Anh nhắc đến chia sẻ tiến độ và tài liệu theo thời gian thực như lợi ích.",
+    "“도움이 될 겁니다” diễn đạt rằng chương trình sẽ có ích về lâu dài.",
+    "Cụm “지속적으로 교육하면” đưa ra cách giúp nhân viên sử dụng tốt chương trình.",
+    "지속적으로 교육하면 직원들도 프로그램을 잘 활용할 수 있게 될 거고요 nghĩa là nếu đào tạo liên tục thì nhân viên cũng sẽ dùng chương trình tốt hơn.",
+    "Chọn phương án ③ vì người nam tiếp tục bảo vệ nhận định chương trình hữu ích.",
+    "① nói lo ngại vấn đề dự kiến, nhưng đó là mối bận tâm của người nữ.",
+    "Phương án ② đòi hỏi giải pháp, trong khi người nam chủ động nêu cách đào tạo.",
+    "Phương án ④ là đồng ý tích cực với đối phương, nhưng người nữ vẫn nói còn 부담스럽다.",
+    "Bẫy trọng tâm là gán lời lo lắng của người nữ cho thái độ người nam.",
+    "Dễ nhầm vì cả hai cùng bàn về khó khăn khi triển khai chương trình.",
+    "Rủi ro vừa phải nếu không phân biệt rõ ai nói từng câu.",
+    "Tự kiểm tra xem người nam đang yêu cầu giải pháp hay đang trình bày lập trường.",
+    "Loại phương án gắn với lo ngại của người nữ hoặc sự đồng ý của người nữ.",
+    "Xác định người được hỏi, theo dõi lời nam, rồi đối chiếu thái độ với bốn lựa chọn.",
+    "Nghe nhanh phần sau lời nữ, nơi người nam nêu triển vọng và đào tạo.",
+    "“적응하다” nghĩa là thích nghi, còn “활용하다” nghĩa là tận dụng hoặc sử dụng.",
+    "Người nam dự đoán lợi ích dài hạn và khả năng nhân viên dùng tốt hơn.",
+    "Không lấy câu cuối của người nữ làm bằng chứng cho thái độ người nam.",
+    "Người nam vẫn giữ quan điểm rằng chương trình sẽ hỗ trợ quản lý công việc.",
+    "Khi hỏi thái độ, luôn gắn từng phát ngôn với đúng người nói.",
+    "Nếu người nói nêu trở ngại rồi khẳng định ích lợi và cách khắc phục, xét lập trường xuyên suốt.",
+    "Nếu câu hỏi đổi sang thái độ người nữ, cần xét lời cô ấy nói chương trình mới khó thích nghi.",
+    "Nam kiên định nêu lợi ích và hướng đào tạo, nên chọn ③."
+   ],
+   "options": [
+    "① Lo ngại vấn đề có thể phát sinh. Sai vì đây là mối lo của người nữ về việc nhân viên thích nghi.",
+    "② Yêu cầu đối phương đưa ra cách giải quyết. Sai vì người nam tự nêu đào tạo liên tục như một cách hỗ trợ.",
+    "③ Kiên định trình bày ý kiến của mình. Đúng vì anh tiếp tục khẳng định chương trình có ích về lâu dài và nhân viên có thể sử dụng tốt nếu được đào tạo.",
+    "④ Tích cực đồng ý với ý kiến đối phương. Sai vì người nam không tán thành lời lo ngại mà đưa ra lập luận về lợi ích."
+   ],
+   "traps": [
+    "Chuyển nhầm mối lo của người nữ sang người nam",
+    "Nhầm đề xuất đào tạo với yêu cầu giải pháp",
+    "",
+    "Nhầm việc đáp lời lo ngại thành đồng ý với đối phương"
+   ],
+   "evidence": "장기적으로는 업무를 관리하는 데 큰 도움이 될 겁니다"
+  },
+  {
+   "n": 33,
+   "source": "여자: 이것은 옷이나 가방에서 볼 수 있는 지퍼가 처음 만들어졌을 때의 모습입니다. 지금과 달리 모양이 복잡했고 고장도 잦았죠. 그래서 처음 발명된 19세기 후반에는 시장의 주목을 받지 못했습니다. 그러다가 20세기 초에 오늘날과 같이 형태가 바뀌고 기능도 개선됐는데요. 지퍼를 단 지갑이 선원들에게 인기를 끌면서 지퍼가 알려지기 시작했습니다. 흔들리는 배에서도 동전을 잘 보관할 수 있었기 때문이죠. 이후 지퍼 달린 장화가 깔끔한 디자인과 편리함을 앞세워 큰 성공을 거두면서 전 세계로 지퍼가 퍼지게 되었습니다.",
+   "choices": [
+    "기능에 따른 지퍼의 형태",
+    "지퍼를 활용한 상품의 종류",
+    "초기의 지퍼가 가진 문제점",
+    "지퍼가 널리 쓰이게 된 과정"
+   ],
+   "correct": 4,
+   "shared": [
+    34
+   ],
+   "items": [
+    "Dạng bài hỏi ý chính của bài nói về lịch sử phát triển của khóa kéo.",
+    "Chọn nội dung bao quát quá trình khóa kéo trở nên phổ biến.",
+    "Người nói kể từ lúc khóa kéo mới được phát minh đến khi lan rộng khắp thế giới.",
+    "Ban đầu khóa kéo phức tạp, hay hỏng nên ít được thị trường chú ý.",
+    "Cần theo dõi các mốc thời gian và nguyên nhân khóa kéo được biết đến.",
+    "Khóa kéo được cải tiến vào đầu thế kỷ 20, rồi phổ biến qua ví và ủng khóa.",
+    "Ý chính là quá trình khóa kéo được cải tiến và lan rộng trên thế giới.",
+    "Ví có khóa được thủy thủ ưa chuộng vì giữ tiền xu tốt trên tàu rung lắc.",
+    "“퍼지게 되었습니다” diễn đạt rằng khóa kéo đã lan rộng ra khắp thế giới.",
+    "“그러다가” chuyển sang mốc cải tiến, còn “이후” dẫn đến bước phổ biến tiếp theo.",
+    "“전 세계로 지퍼가 퍼지게 되었습니다.” nghĩa là “Khóa kéo đã lan rộng khắp thế giới.”",
+    "Chọn phương án nói về quá trình phổ biến vì bài nêu cải tiến, sản phẩm thành công và sự lan rộng.",
+    "① nói về hình dạng theo chức năng, nhưng bài không phân loại hình dạng theo chức năng. ② nói các loại sản phẩm, chỉ nêu ví và ủng như ví dụ. ③ nêu vấn đề ban đầu, nhưng bỏ qua quá trình phát triển sau đó. ④ bao quát các bước khiến khóa kéo được dùng rộng rãi.",
+    "① có nhắc hình dạng và chức năng được cải tiến, nhưng đó chỉ là một chi tiết trong tiến trình.",
+    "Loại ① vì không phân tích dạng khóa theo chức năng. Loại ② vì không tập trung liệt kê sản phẩm. Loại ③ vì chỉ phản ánh giai đoạn đầu.",
+    "Bẫy chọn một chi tiết riêng thay vì toàn bộ tiến trình được kể.",
+    "Có thể nhầm phương án về vấn đề ban đầu vì đoạn mở đầu nói khóa kéo hay hỏng.",
+    "Rủi ro vừa phải vì cần phân biệt chi tiết mở đầu với ý chính toàn bài.",
+    "Tự hỏi bài kết thúc bằng sự kiện nào và quá trình nào dẫn đến sự kiện đó.",
+    "Loại phương án chỉ khớp một đoạn nếu bài còn kể các bước phát triển tiếp theo.",
+    "Nhận diện chủ đề, theo dõi mốc thời gian, rồi chọn phương án bao quát toàn bài.",
+    "Nghe phần kết về việc khóa kéo lan rộng để xác định hướng triển khai chính.",
+    "“선원” nghĩa là thủy thủ. “장화” nghĩa là ủng.",
+    "Ví có khóa được thủy thủ ưa chuộng, còn ủng có khóa thành công giúp khóa kéo lan rộng.",
+    "Tránh chọn vấn đề ban đầu làm ý chính khi bài kể tiếp quá trình phổ biến.",
+    "Ý chính thường bao gồm chuỗi thay đổi và kết quả cuối cùng được nêu trong bài.",
+    "Khi nghe lịch sử một vật dụng, nối các mốc thời gian với nguyên nhân và kết quả.",
+    "Một vật được cải tiến, một sản phẩm đầu tiên thành công rồi phổ biến rộng rãi.",
+    "Bài nhắc hình dạng và sản phẩm, nhưng không lấy việc phân loại chúng làm trọng tâm.",
+    "Khóa kéo từ chỗ ít được chú ý đã được cải tiến, được ưa chuộng và lan ra toàn thế giới."
+   ],
+   "options": [
+    "Hình dạng của khóa kéo tùy theo chức năng. Sai vì bài không trình bày cách phân loại hình dạng theo chức năng.",
+    "Các loại sản phẩm sử dụng khóa kéo. Sai vì ví và ủng chỉ là ví dụ trong lịch sử phổ biến.",
+    "Những vấn đề của khóa kéo thời kỳ đầu. Sai vì chỉ nêu một giai đoạn, không bao quát bài nói.",
+    "Quá trình khóa kéo được sử dụng rộng rãi. Đúng vì bài kể các bước cải tiến, được ưa chuộng rồi lan ra thế giới."
+   ],
+   "traps": [
+    "Đánh tráo đặc điểm cải tiến thành chủ đề phân loại hình dạng.",
+    "Gom hai ví dụ sản phẩm thành nội dung bao quát.",
+    "Chọn chi tiết mở đầu làm ý chính toàn bài.",
+    ""
+   ],
+   "evidence": "전 세계로 지퍼가 퍼지게 되었습니다"
+  },
+  {
+   "n": 34,
+   "source": "여자: 이것은 옷이나 가방에서 볼 수 있는 지퍼가 처음 만들어졌을 때의 모습입니다. 지금과 달리 모양이 복잡했고 고장도 잦았죠. 그래서 처음 발명된 19세기 후반에는 시장의 주목을 받지 못했습니다. 그러다가 20세기 초에 오늘날과 같이 형태가 바뀌고 기능도 개선됐는데요. 지퍼를 단 지갑이 선원들에게 인기를 끌면서 지퍼가 알려지기 시작했습니다. 흔들리는 배에서도 동전을 잘 보관할 수 있었기 때문이죠. 이후 지퍼 달린 장화가 깔끔한 디자인과 편리함을 앞세워 큰 성공을 거두면서 전 세계로 지퍼가 퍼지게 되었습니다.",
+   "choices": [
+    "지퍼는 20세기 초반에 발명되었다.",
+    "지퍼는 선원들을 통해 알려지기 시작했다.",
+    "지퍼는 신발 제작에 가장 먼저 활용되었다.",
+    "지퍼는 초기부터 깔끔한 모양으로 주목을 받았다."
+   ],
+   "correct": 2,
+   "shared": [
+    33
+   ],
+   "items": [
+    "Là câu hỏi nghe hiểu về nội dung lịch sử chiếc khóa kéo.",
+    "Chọn nhận định phù hợp với thông tin được nêu trong bài.",
+    "Bài nói về quá trình cải tiến và phổ biến của khóa kéo.",
+    "Ban đầu khóa kéo phức tạp, hay hỏng, rồi được cải tiến vào đầu thế kỷ 20.",
+    "Cần phân biệt thời điểm phát minh với thời điểm được biết đến rộng rãi.",
+    "Bài kể khóa kéo đầu tiên ít được chú ý, sau đó ví và ủng có khóa kéo thành công.",
+    "Khóa kéo bắt đầu được biết đến nhờ ví có khóa kéo được thủy thủ ưa chuộng.",
+    "Ủng có khóa kéo thành công lớn, góp phần đưa khóa kéo ra khắp thế giới.",
+    "선원들에게 인기를 끌다 nghĩa là được các thủy thủ yêu thích.",
+    "반면에 đối lập hiện trạng ban đầu với dạng khóa kéo ngày nay.",
+    "지퍼를 단 지갑이 선원들에게 인기를 끌면서 지퍼가 알려지기 시작했습니다. Nghĩa là ví gắn khóa kéo được thủy thủ ưa chuộng, khiến khóa kéo bắt đầu được biết đến.",
+    "Chọn ý thủy thủ giúp khóa kéo được biết đến vì bài nói rõ ví có khóa kéo được họ ưa chuộng.",
+    "Lựa chọn hai khớp với việc thủy thủ yêu thích ví có khóa kéo và giúp nó được biết đến.",
+    "Lựa chọn bốn gần đúng ở chi tiết thiết kế, nhưng bài nói ban đầu kiểu dáng phức tạp.",
+    "Lựa chọn một sai vì khóa kéo được phát minh cuối thế kỷ 19, không phải đầu thế kỷ 20.",
+    "Bẫy là nhập nhằng giữa phát minh ban đầu và thời điểm cải tiến.",
+    "Mốc đầu thế kỷ 20 dễ bị hiểu nhầm thành thời điểm phát minh.",
+    "Rủi ro vừa phải vì bài có nhiều mốc thời gian và sản phẩm.",
+    "Tự hỏi ai đã ưa chuộng ví có khóa kéo và điều đó dẫn đến kết quả gì.",
+    "Loại ý nói khóa kéo được phát minh đầu thế kỷ 20 vì bài nêu cuối thế kỷ 19.",
+    "Xác định mốc phát minh, cải tiến, rồi nối sản phẩm với nhóm người dùng.",
+    "Nghe cụm 선원들에게 인기를 끌면서 để nhận ra tác nhân phổ biến.",
+    "시장 là thị trường, 선원 là thủy thủ, 장화 là ủng.",
+    "Ví được thủy thủ ưa chuộng trước, ủng góp phần phổ biến khóa kéo sau đó.",
+    "Đừng đổi thời điểm cải tiến thành thời điểm phát minh.",
+    "Ý chính là khóa kéo được biết đến qua ví rồi lan rộng nhờ ủng.",
+    "Khi gặp lịch sử phát minh, tách riêng mốc phát minh và mốc phổ biến.",
+    "Một vật dụng được cải tiến sau khi phát minh rồi phổ biến qua nhóm người dùng.",
+    "Ủng góp phần đưa khóa kéo ra thế giới, nhưng không phải sản phẩm đầu tiên sử dụng nó.",
+    "Nhớ: cuối thế kỷ 19 phát minh, đầu thế kỷ 20 cải tiến, thủy thủ giúp phổ biến."
+   ],
+   "options": [
+    "Khóa kéo được phát minh vào đầu thế kỷ 20. Sai vì bài nói nó được phát minh vào nửa sau thế kỷ 19.",
+    "Khóa kéo bắt đầu được biết đến qua các thủy thủ. Đúng vì ví có khóa kéo được thủy thủ ưa chuộng.",
+    "Khóa kéo được dùng đầu tiên trong việc làm giày. Sai vì bài không nói giày là sản phẩm đầu tiên.",
+    "Khóa kéo được chú ý nhờ hình dáng gọn gàng ngay từ đầu. Sai vì ban đầu kiểu dáng phức tạp và ít được chú ý."
+   ],
+   "traps": [
+    "Nhầm mốc cải tiến với mốc phát minh.",
+    "",
+    "Suy diễn thứ tự sản phẩm.",
+    "Đảo ngược đặc điểm ban đầu."
+   ],
+   "evidence": "지퍼를 단 지갑이 선원들에게 인기를 끌면서"
+  },
+  {
+   "n": 35,
+   "source": "남자: 오늘은 인주 극장이 시민과 연극인 곁으로 다시 돌아오게 된 뜻 깊은 날입니다. 몇 년 전 인주 극장의 폐관 소식을 듣고 우리 연극인들이 이곳을 지켜내지 못했구나 싶어 마음이 아팠습니다. 인주 극장은 주인이 수차례 바뀌는 와중에도 400여 편의 연극을 올리고 수많은 연극인을 배출하는 등 한국 연극사의 발전을 이끌어 왔습니다. 이번 재개관이 더욱 기쁜 것은 이런 역사를 이어 가자는 데에 공감한 연극인들이 마음을 모아 이뤄 낸 결과이기 때문입니다. 다시 문을 연 이곳이 시민과 연극인의 소중한 보금자리가 되어 주리라 생각합니다.",
+   "choices": [
+    "연극인들을 위한 극장 건축을 다짐하고 있다.",
+    "재개관한 극장의 모습과 시설을 소개하고 있다.",
+    "연극인들에 대한 관심과 지원을 부탁하고 있다.",
+    "극장 재개관에 따른 소감과 기대를 밝히고 있다."
+   ],
+   "correct": 4,
+   "shared": [
+    36
+   ],
+   "items": [
+    "Là câu hỏi nghe hiểu về phát biểu tại lễ mở cửa lại nhà hát.",
+    "Chọn mục đích và nội dung chính của lời phát biểu.",
+    "Người nói bày tỏ cảm xúc về nhà hát Inju được mở cửa lại.",
+    "Ông nhắc lịch sử nhà hát, sự tiếc nuối khi đóng cửa và niềm vui khi tái khai trương.",
+    "Cần nghe cảm xúc hiện tại cùng kỳ vọng dành cho nhà hát sau khi mở lại.",
+    "Người nói vui vì giới nghệ sĩ chung sức nối tiếp lịch sử nhà hát.",
+    "Ý chính là phát biểu cảm nghĩ và kỳ vọng về việc nhà hát mở cửa lại.",
+    "Nhà hát từng tổ chức khoảng 400 vở và góp phần đào tạo nhiều nghệ sĩ.",
+    "재개관 là mở cửa lại, 소감 là cảm nghĩ, 기대 là kỳ vọng.",
+    "다시 돌아오게 된 diễn tả việc nhà hát trở lại với người dân và giới sân khấu.",
+    "오늘은 인주 극장이 시민과 연극인 곁으로 다시 돌아오게 된 뜻 깊은 날입니다. Nghĩa là hôm nay là ngày ý nghĩa khi nhà hát Inju trở lại bên người dân và giới sân khấu.",
+    "Chọn ý bốn vì người nói nêu niềm vui tái khai trương và mong nhà hát thành mái nhà quý giá.",
+    "Lựa chọn bốn bao quát cảm nghĩ và kỳ vọng, đúng với toàn bài phát biểu.",
+    "Lựa chọn ba có nhắc giới nghệ sĩ, nhưng bài không chủ yếu kêu gọi hỗ trợ.",
+    "Lựa chọn một sai vì không có lời hứa xây nhà hát mới.",
+    "Bẫy là tập trung vào một chi tiết lịch sử thay vì mục đích phát biểu.",
+    "Nhắc đến nghệ sĩ và lịch sử có thể khiến người nghe tưởng đây là lời kêu gọi hỗ trợ.",
+    "Rủi ro thấp vì cảm xúc vui mừng và kỳ vọng được nói rõ.",
+    "Tự hỏi người nói đang giới thiệu thông tin hay bày tỏ cảm nghĩ về tái khai trương.",
+    "Loại lựa chọn giới thiệu cơ sở vật chất vì không có mô tả về hình dáng hay tiện nghi.",
+    "Nghe câu mở đầu, cảm xúc về quá khứ và câu kết nói về tương lai.",
+    "Nối lời tiếc nuối, niềm vui và kỳ vọng để xác định mục đích chung.",
+    "폐관 là đóng cửa, 마음을 모으다 là cùng chung sức, 보금자리 là chốn thân thuộc.",
+    "Giới nghệ sĩ chung sức tái khai trương, còn người nói kỳ vọng nhà hát phục vụ cả nghệ sĩ lẫn công chúng.",
+    "Đừng coi lời kể lịch sử là phần giới thiệu cơ sở vật chất.",
+    "Bài thể hiện niềm vui khi nhà hát mở lại và kỳ vọng về vai trò của nơi này.",
+    "Với bài phát biểu, xét cảm xúc và mong muốn ở câu mở đầu, câu kết.",
+    "Một người phát biểu vui khi một địa điểm văn hóa được mở lại và kỳ vọng nơi đó tiếp tục hoạt động.",
+    "Nhắc đến sự chung sức của nghệ sĩ không đồng nghĩa đang yêu cầu công chúng hỗ trợ.",
+    "Ghi nhớ: cảm nghĩ về tái khai trương, kỳ vọng nhà hát là mái nhà chung."
+   ],
+   "options": [
+    "Người nói quyết tâm xây nhà hát dành cho giới sân khấu. Sai vì nhà hát đã mở lại, không có kế hoạch xây mới.",
+    "Người nói giới thiệu diện mạo và cơ sở vật chất nhà hát. Sai vì bài không mô tả thiết kế hay tiện nghi.",
+    "Người nói đề nghị quan tâm và hỗ trợ giới sân khấu. Sai vì không có lời kêu gọi hỗ trợ.",
+    "Người nói bày tỏ cảm nghĩ và kỳ vọng về việc nhà hát mở cửa lại. Đúng vì ông vui mừng và mong nhà hát trở thành mái nhà quý giá."
+   ],
+   "traps": [
+    "Suy diễn kế hoạch xây dựng.",
+    "Nhầm lịch sử với mô tả cơ sở vật chất.",
+    "Biến lời bày tỏ thành lời kêu gọi.",
+    ""
+   ],
+   "evidence": "다시 돌아오게 된 뜻 깊은 날입니다"
+  },
+  {
+   "n": 36,
+   "source": "남자: 오늘은 인주 극장이 시민과 연극인 곁으로 다시 돌아오게 된 뜻 깊은 날입니다. 몇 년 전 인주 극장의 폐관 소식을 듣고 우리 연극인들이 이곳을 지켜내지 못했구나 싶어 마음이 아팠습니다. 인주 극장은 주인이 수차례 바뀌는 와중에도 400여 편의 연극을 올리고 수많은 연극인을 배출하는 등 한국 연극사의 발전을 이끌어 왔습니다. 이번 재개관이 더욱 기쁜 것은 이런 역사를 이어 가자는 데에 공감한 연극인들이 마음을 모아 이뤄 낸 결과이기 때문입니다. 다시 문을 연 이곳이 시민과 연극인의 소중한 보금자리가 되어 주리라 생각합니다.",
+   "choices": [
+    "이 극장은 작년에 문을 닫았다.",
+    "이 극장은 주인이 여러 번 바뀌었다.",
+    "오늘 이 극장에서는 400번째 연극을 올린다.",
+    "일반 시민이 뜻을 모아 이 극장을 다시 열었다."
+   ],
+   "correct": 2,
+   "shared": [
+    35
+   ],
+   "items": [
+    "Nghe nội dung rồi chọn lời giải thích đúng.",
+    "Cần nắm quá khứ của nhà hát và quá trình mở cửa lại.",
+    "Nội dung nói về việc Nhà hát Inju mở cửa lại và lịch sử sân khấu Hàn Quốc.",
+    "Sau khi tiếc nuối tin nhà hát đóng cửa, người nói giải thích lịch sử và ý nghĩa lần mở cửa lại.",
+    "Hãy phân biệt số lần đổi chủ với số vở kịch nhà hát từng diễn.",
+    "Nhà hát nhiều lần đổi chủ, nhưng vẫn diễn kịch và đào tạo nghệ sĩ sân khấu.",
+    "Điểm chính là nhà hát đã nhiều lần đổi chủ.",
+    "Có nhắc đến hơn 400 vở từng được diễn, nhưng đó không phải số vở hôm nay.",
+    "Cụm “수차례 바뀌다” nghĩa là thay đổi nhiều lần.",
+    "Cụm “와중에도” diễn tả việc tiếp tục dù hoàn cảnh đang thay đổi.",
+    "Cụm “주인이 수차례 바뀌는 와중에도” nghĩa là dù chủ nhà hát nhiều lần thay đổi.",
+    "Người nói trực tiếp cho biết chủ nhà hát đã nhiều lần thay đổi, nên đáp án thứ hai đúng.",
+    "Ý đầu sai vì khẳng định đóng cửa năm ngoái, còn ý hai khớp việc đổi chủ; ý ba nhầm số vở tích lũy với hôm nay, ý bốn đổi chủ thể.",
+    "Con số hơn 400 nghe có vẻ hợp lý, nhưng là tổng số vở đã diễn trước đây.",
+    "Đóng cửa năm ngoái, diễn vở thứ 400 hôm nay và người dân mở lại đều không có trong lời nói.",
+    "Dễ nhầm tổng số vở từng diễn trong quá khứ thành số buổi diễn hôm nay.",
+    "Vì có nêu số lượng, người nghe dễ liên hệ nhầm với sự kiện hiện tại.",
+    "Mức độ trung bình; chỉ cần tách số vở diễn khỏi việc đổi chủ.",
+    "Người nói có bảo chủ nhà hát nhiều lần thay đổi không? Có.",
+    "Hãy kiểm tra xem ý “nhiều lần” có trực tiếp gắn với việc đổi chủ không.",
+    "Trước tiên xác định câu hỏi yêu cầu gì, rồi tìm câu nói về đổi chủ và đối chiếu đáp án.",
+    "Nghe cụm nói chủ nhà hát nhiều lần thay đổi rồi chọn đáp án tương ứng.",
+    "“수차례” nghĩa là nhiều lần, tức số lần nhiều hơn một.",
+    "Chủ nhà hát đã nhiều lần thay đổi, còn các nghệ sĩ sân khấu góp sức mở cửa lại.",
+    "Đừng đổi thành hôm nay diễn hơn 400 vở hoặc người dân chủ trì việc mở cửa lại.",
+    "Hãy kiểm tra riêng lịch sử nhà hát và chủ thể thực hiện việc mở cửa lại.",
+    "Hãy xem con số gắn với thành tích trước đây hay lịch diễn hôm nay.",
+    "Đây là tình huống một nhà hát đổi người điều hành nhiều lần nhưng vẫn tiếp nối lịch sử biểu diễn.",
+    "Việc đổi chủ không có nghĩa là nhà hát chưa từng đóng cửa.",
+    "Đáp án đúng là lựa chọn thứ hai; người nói cho biết chủ nhà hát đã nhiều lần thay đổi."
+   ],
+   "options": [
+    "Nhà hát đóng cửa vào năm ngoái; ý này sai vì lời nói chỉ cho biết đã đóng cửa cách đây vài năm.",
+    "Chủ nhà hát đã nhiều lần thay đổi; ý này phù hợp với nội dung lời nói.",
+    "Hôm nay nhà hát diễn vở thứ 400; ý này sai vì hơn 400 vở là tổng số đã diễn trước đây.",
+    "Người dân cùng góp sức mở lại nhà hát; ý này sai vì những người góp sức là các nghệ sĩ sân khấu."
+   ],
+   "traps": [
+    "Khẳng định sai thời điểm",
+    "",
+    "Nhầm tổng số tích lũy với hôm nay",
+    "Đổi chủ thể"
+   ],
+   "evidence": "주인이 수차례 바뀌는 와중에도"
+  },
+  {
+   "n": 37,
+   "source": "남자: 부모 세대가 사용했던 필름 카메라가 디지털에 익숙한 젊은 세대들의 마음을 사로잡고 있습니다. 여자: 네. 필름 사진만이 갖는 독특한 감성 때문입니다. 필름을 현상하기 위해 약품 처리를 하는 과정에서 묘한 색감과 분위기가 나는데 그것이 아주 매력적이죠. 또 필름 카메라는 필름을 구하기도 어렵고 필름마다 찍을 수 있는 사진 수가 제한적이에요. 인화 과정을 거쳐야만 사진을 받아볼 수 있고요. 이런 번거로움이 오히려 젊은 세대들이 사진 한 장 한 장을 소중하고 특별하게 느끼는 이유가 됩니다.",
+   "choices": [
+    "사진을 찍을 때는 정성을 들이는 게 중요하다.",
+    "필름 사진을 잘 찍으려면 많이 찍어 봐야 한다.",
+    "사진을 여러 장 인화하면 원본의 가치가 떨어진다.",
+    "필름 사진에는 감성을 자극하는 특별한 매력이 있다."
+   ],
+   "correct": 4,
+   "shared": [
+    38
+   ],
+   "items": [
+    "Đây là câu hỏi nghe hội thoại để nhận ra sức hấp dẫn của ảnh chụp bằng phim.",
+    "Cần tìm lý do khiến ảnh chụp bằng phim được thế hệ trẻ yêu thích.",
+    "Hội thoại nói về các bước rườm rà của máy ảnh phim và sức hấp dẫn của ảnh.",
+    "Hội thoại nêu nét riêng của ảnh phim rồi giải thích sự bất tiện khi chụp và tráng.",
+    "Hãy nghe xem sự bất tiện ảnh hưởng thế nào đến cách người trẻ thưởng thức ảnh.",
+    "Phim khó tìm, số lần chụp có hạn, và ảnh phải qua công đoạn tráng, rửa.",
+    "Ảnh chụp bằng phim có sức hấp dẫn đặc biệt, khơi gợi cảm xúc.",
+    "Lời giải thích rằng mỗi bức ảnh đều quý giá và đặc biệt củng cố ý này.",
+    "Rườm rà nghĩa là quy trình tốn nhiều công sức và gây bất tiện.",
+    "Trái lại diễn tả kết quả tốt đẹp xảy ra ngoài dự đoán.",
+    "Cụm “이런 번거로움이 오히려” có nghĩa là “chính sự bất tiện này lại”.",
+    "Vì cảm xúc và sức hấp dẫn riêng của ảnh phim là trọng tâm hội thoại, đáp án bốn đúng.",
+    "Đáp án một không khuyên chụp cần sự chăm chút, hai không bảo phải chụp nhiều. Ba không nói rửa ảnh làm giảm giá trị bản gốc, còn bốn tóm lược sức hấp dẫn đặc biệt.",
+    "Lời nói rằng ảnh rất đáng quý có thể khiến người nghe liên tưởng đến đáp án về sự chăm chút.",
+    "Hội thoại không nói nên chụp nhiều hay giá trị bản gốc giảm, cũng không xem sự chăm chút khi chụp là ý chính.",
+    "Có thể bỏ sót mối liên hệ rằng quy trình bất tiện khiến bức ảnh trở nên đặc biệt hơn.",
+    "Câu nói trân trọng từng bức ảnh có thể bị hiểu nhầm thành lời khuyên về cách chụp.",
+    "Khả năng đúng là thấp. Hãy dựa vào từ “오히려” trong câu cuối.",
+    "Có phải hội thoại nói sự bất tiện làm mất sức hấp dẫn của ảnh không? Trái lại, ảnh trở nên quý giá hơn.",
+    "Hãy kiểm tra xem sau “오히려” có nêu tác động tích cực ngoài dự đoán của sự bất tiện không.",
+    "Trước tiên, xem lựa chọn có hỏi lý do không, rồi nối đặc điểm phim với kết luận cuối.",
+    "Hãy liên kết từ “오히려” ở câu cuối với ý cảm thấy ảnh đặc biệt hơn.",
+    "Tráng phim là quá trình xử lý phim đã chụp bằng hóa chất để tạo thành ảnh.",
+    "Quy trình rườm rà của ảnh phim ảnh hưởng đến cách thế hệ trẻ thưởng thức ảnh.",
+    "Đừng tự thêm ý rằng phải chụp nhiều hoặc rửa ảnh làm giảm giá trị bản gốc.",
+    "Hãy chú ý đến cảm xúc đặc biệt do quy trình tạo ra, không chỉ sự bất tiện.",
+    "Với câu hỏi về lý do, hãy tìm kết luận của người nói thay vì chỉ liệt kê đặc điểm.",
+    "Đây là tình huống một bức ảnh nhận được sau khi chờ đợi trở nên đặc biệt hơn.",
+    "Hội thoại không nêu quy luật chung rằng sự rườm rà luôn làm tăng sức hấp dẫn.",
+    "Đáp án đúng là bốn. Cảm xúc đặc biệt riêng có của ảnh phim là ý chính."
+   ],
+   "options": [
+    "Có nghĩa là khi chụp ảnh, sự chăm chút rất quan trọng. Hội thoại có nói ảnh đáng quý nhưng không khuyên cách chụp, nên đáp án sai.",
+    "Có nghĩa là muốn chụp ảnh phim đẹp thì phải thử chụp nhiều lần. Hội thoại không khuyên tăng số lần chụp, nên đáp án sai.",
+    "Có nghĩa là rửa nhiều ảnh sẽ làm giảm giá trị bản gốc. Hội thoại không đề cập việc giảm giá trị khi rửa ảnh, nên đáp án sai.",
+    "Có nghĩa là ảnh phim có sức hấp dẫn đặc biệt, khơi gợi cảm xúc. Hội thoại giải thích nét riêng và sự đặc biệt do quy trình rườm rà tạo nên, nên đáp án đúng."
+   ],
+   "traps": [
+    "Biến thành lời khuyên chụp ảnh",
+    "Tự thêm ý phải luyện tập nhiều",
+    "Suy đoán giá trị bị giảm",
+    ""
+   ],
+   "evidence": "이런 번거로움이 오히려"
+  },
+  {
+   "n": 38,
+   "source": "남자: 부모 세대가 사용했던 필름 카메라가 디지털에 익숙한 젊은 세대들의 마음을 사로잡고 있습니다. 여자: 네. 필름 사진만이 갖는 독특한 감성 때문입니다. 필름을 현상하기 위해 약품 처리를 하는 과정에서 묘한 색감과 분위기가 나는데 그것이 아주 매력적이죠. 또 필름 카메라는 필름을 구하기도 어렵고 필름마다 찍을 수 있는 사진 수가 제한적이에요. 인화 과정을 거쳐야만 사진을 받아볼 수 있고요. 이런 번거로움이 오히려 젊은 세대들이 사진 한 장 한 장을 소중하고 특별하게 느끼는 이유가 됩니다.",
+   "choices": [
+    "필름 사진은 인화하기 전에 미리 볼 수 있다.",
+    "필름 사진을 얻을 때까지의 과정이 수월해졌다.",
+    "필름 사진의 색감은 약품 처리를 할 때 생긴다.",
+    "필름 카메라가 부모 세대들에게 재유행하고 있다."
+   ],
+   "correct": 3,
+   "shared": [
+    37
+   ],
+   "items": [
+    "Đây là câu hỏi yêu cầu nghe hội thoại và nhận biết đặc điểm của ảnh chụp bằng phim.",
+    "Cần tìm lý do tạo nên màu sắc đặc trưng của ảnh chụp bằng phim.",
+    "Câu này giải thích lý do thế hệ trẻ thấy máy ảnh phim hấp dẫn.",
+    "Lần lượt đề cập đến tráng phim, rửa ảnh và số lượng ảnh bị giới hạn.",
+    "Cần xác định mối liên hệ giữa quá trình xử lý hóa chất và màu sắc.",
+    "Người phụ nữ nói rằng xử lý hóa chất khi tráng phim tạo nên bầu không khí độc đáo.",
+    "Màu sắc đặc trưng của ảnh phim hình thành trong quá trình tráng phim.",
+    "Hội thoại cũng nhắc rằng phim khó mua và số lượng ảnh bị giới hạn.",
+    "Quá trình xử lý hóa chất có liên quan đến công đoạn tráng phim.",
+    "Hội thoại giải thích rằng màu sắc hình thành trong lúc xử lý hóa chất.",
+    "Cụm “묘한 색감과 분위기” nghĩa là màu sắc và bầu không khí lạ hình thành khi tráng phim.",
+    "Lựa chọn thứ ba phù hợp vì nói màu sắc xuất hiện khi xử lý hóa chất.",
+    "① Không nói có thể xem trước, ② nói quy trình phiền phức, ③ khớp việc xử lý hóa chất, ④ đổi thế hệ quan tâm.",
+    "Quy trình phiền phức cũng tạo sức hút, nhưng câu hỏi chính là lý do hình thành màu sắc nên chọn phương án ba.",
+    "Thứ nhất trái với việc nhận ảnh sau khi rửa, thứ hai trái với quy trình phiền phức, thứ tư đổi thế hệ quan tâm.",
+    "Có thể nhầm sự phiền phức khi chờ nhận ảnh với nguyên nhân tạo ra màu sắc.",
+    "Hội thoại nhắc cả người trẻ lẫn thế hệ cha mẹ, nên dễ nghe nhầm ai là người quan tâm.",
+    "Nhầm xử lý hóa chất với thời điểm rửa ảnh có thể khiến bạn chọn sai.",
+    "Hãy kiểm tra xem xử lý hóa chất có được nêu là công đoạn tạo màu sắc hay không.",
+    "Chủ thể và quá trình trong lựa chọn phải khớp với lời giải thích của hội thoại.",
+    "Trước tiên tìm phần giải thích màu sắc, rồi đối chiếu nguyên nhân với các lựa chọn.",
+    "Chỉ cần xác nhận đoạn nói đồng thời về xử lý hóa chất và màu sắc.",
+    "Tráng phim là quá trình xử lý phim bằng hóa chất để làm hiện ảnh.",
+    "Màu sắc gắn với xử lý hóa chất, còn ảnh được nhận sau khi rửa.",
+    "Không nên khẳng định có thể xem trước khi rửa ảnh hoặc quy trình đã trở nên thuận tiện.",
+    "Màu sắc đặc trưng của ảnh phim được tạo ra trong quá trình tráng phim.",
+    "Hãy kiểm tra xem nguyên nhân và kết quả có xuất hiện trong cùng một câu hay không.",
+    "Lựa chọn này hỏi nguyên lý hóa chất tráng phim làm thay đổi màu ảnh.",
+    "Hội thoại nêu nguyên nhân tạo màu, nhưng không giải thích loại hóa chất hay phản ứng hóa học cụ thể.",
+    "Căn cứ đáp án là lời giải thích rằng màu sắc độc đáo xuất hiện khi xử lý hóa chất."
+   ],
+   "options": [
+    "Ảnh phim có thể xem trước khi rửa ảnh. Sai vì hội thoại nói phải qua công đoạn rửa mới nhận được ảnh.",
+    "Quy trình để có ảnh phim đã trở nên thuận tiện. Sai vì phim khó mua và quy trình được nói là phiền phức.",
+    "Màu sắc ảnh phim hình thành khi xử lý hóa chất. Đúng vì hội thoại nói quá trình này tạo màu sắc và bầu không khí lạ.",
+    "Máy ảnh phim đang được thế hệ cha mẹ yêu thích trở lại. Sai vì hội thoại nói thế hệ trẻ bị thu hút."
+   ],
+   "traps": [
+    "Nhầm là xem trước khi rửa ảnh",
+    "Đổi quy trình phiền phức thành thuận tiện",
+    "",
+    "Đổi thế hệ quan tâm"
+   ],
+   "evidence": "약품 처리를 하는 과정에서 묘한 색감과 분위기가 나는데"
+  },
+  {
+   "n": 39,
+   "source": "여자: 그렇다면 정부는 지난 10년간 해양 생태계 개선 사업이 성공적이었다고 판단한 거군요. 남자: 네. 최근에 해양 생태계의 환경이 개선되고 있다는 지표가 나오자 사업의 확대 시행까지 검토하고 있습니다. 이 사업에 대해 일부 어업인의 반대가 있는 것도 사실입니다. 바다 생물의 서식 환경이 개선되면 소득이 증대할 것이라 기대했으나 어획량은 기대만큼 늘지 않았기 때문입니다. 그러나 해양 생태계를 건강하게 만드는 것은 장기적인 관점에서 어업인들의 소득 증대로 이어질 수 있습니다. 사업의 필요성에 대한 공감대를 넓혀 나가는 노력을 해야 할 것입니다.",
+   "choices": [
+    "바다 생태계 환경을 평가하는 지표가 개발됐다.",
+    "정부는 해양 생태계 개선 사업을 긍정적으로 평가했다.",
+    "어업인의 소득을 늘리기 위한 새로운 정책안이 발표됐다.",
+    "사업의 실효성에 대해 의문을 제기하는 언론 보도가 있었다."
+   ],
+   "correct": 2,
+   "shared": [
+    40
+   ],
+   "items": [
+    "Nghe hội thoại và xác định chính phủ đã đánh giá dự án như thế nào.",
+    "Chọn nhận định về dự án cải thiện hệ sinh thái biển của chính phủ.",
+    "Hội thoại nói về kết quả dự án và việc xem xét mở rộng triển khai.",
+    "Người nữ hỏi có thể xem dự án là thành công không, người nam nêu chỉ số cải thiện môi trường và việc xem xét mở rộng.",
+    "Cần xác định các chỉ số cải thiện môi trường gần đây và việc xem xét mở rộng dự án.",
+    "Người nam nói đã có chỉ số cải thiện nên đang xem xét mở rộng triển khai dự án.",
+    "Chính phủ đánh giá tích cực dự án cải thiện hệ sinh thái biển.",
+    "Một số ngư dân phản đối vì sản lượng đánh bắt không tăng như mong đợi.",
+    "Câu “Vậy là được đánh giá thành công” dùng để xác nhận đánh giá tích cực.",
+    "Việc xem xét mở rộng triển khai dự án là căn cứ cho đánh giá tích cực.",
+    "“Đang xem xét cả việc mở rộng triển khai dự án” nghĩa là đang cân nhắc phương án triển khai dự án trên phạm vi rộng hơn.",
+    "Phương án thứ hai phù hợp với mạch hội thoại rằng chính phủ đánh giá tích cực dự án.",
+    "① Không nhắc phát triển chỉ số, ② là đánh giá tích cực, ③ không có chính sách mới, ④ cũng không có tin báo chí.",
+    "Việc một số ngư dân phản đối dễ khiến ta nghi ngờ dự án, nhưng chính phủ dựa vào chỉ số cải thiện để xem xét mở rộng.",
+    "Phương án thứ nhất đổi việc đã có chỉ số thành phát triển chỉ số. Phương án thứ ba thêm chính sách mới, phương án thứ tư thêm tin báo chí không có trong hội thoại.",
+    "Dễ nhầm sự phản đối của ngư dân với đánh giá chung của chính phủ.",
+    "Hội thoại đồng thời nêu lý do ngư dân phản đối và đánh giá của chính phủ về dự án.",
+    "Sẽ dễ mắc lỗi nếu xem mong đợi của ngư dân và nhận định của chính phủ là ý kiến của cùng một bên.",
+    "Hãy xác định ai đánh giá dự án và đang cân nhắc biện pháp tiếp theo nào.",
+    "Khi câu hỏi hỏi đánh giá của chính phủ, cần phân biệt với ý kiến phản đối của ngư dân.",
+    "Nắm câu hỏi xác nhận của người nữ rồi liên hệ với câu trả lời và việc xem xét mở rộng của người nam.",
+    "Việc xem xét mở rộng triển khai là dấu hiệu trực tiếp cho thấy đánh giá tích cực.",
+    "Sản lượng đánh bắt không tăng như ngư dân mong đợi.",
+    "Chính phủ xem xét mở rộng dự án, còn một số ngư dân phản đối vì sản lượng đánh bắt thấp hơn mong đợi.",
+    "Đừng biến sự bất mãn của một số ngư dân thành đánh giá của chính phủ về dự án.",
+    "Khi có chỉ số cải thiện môi trường, chính phủ đánh giá tích cực dự án và xem xét mở rộng.",
+    "Hãy chọn phương án đúng cả về chủ thể đánh giá lẫn căn cứ đánh giá.",
+    "Các chỉ số dùng để đánh giá thành công của dự án gần đây xuất hiện, dẫn đến việc xem xét mở rộng.",
+    "Không nói thu nhập ngư dân đã thực sự tăng, mà chỉ giải thích đó là khả năng về lâu dài.",
+    "Chỉ số cải thiện và việc xem xét mở rộng củng cố đánh giá tích cực của chính phủ."
+   ],
+   "options": [
+    "Chỉ số đánh giá môi trường hệ sinh thái biển đã được phát triển. Sai vì chỉ nói đã có chỉ số cải thiện, không nói chỉ số được phát triển.",
+    "Chính phủ đánh giá tích cực dự án cải thiện hệ sinh thái biển. Đúng vì họ xác nhận dự án thành công và còn xem xét mở rộng.",
+    "Một chính sách mới nhằm tăng thu nhập ngư dân đã được công bố. Sai vì không công bố chính sách mới, chỉ xem xét mở rộng dự án hiện có.",
+    "Báo chí đã đưa tin nghi ngờ tính hiệu quả của dự án. Sai vì không nhắc tin báo chí, còn chính phủ đang xem xét mở rộng."
+   ],
+   "traps": [
+    "Biến việc có chỉ số thành phát triển chỉ số",
+    "",
+    "Đổi thành công bố chính sách mới",
+    "Thêm tin báo chí không có trong hội thoại"
+   ],
+   "evidence": "사업의 확대 시행까지 검토하고 있습니다"
+  },
+  {
+   "n": 40,
+   "source": "여자: 그렇다면 정부는 지난 10년간 해양 생태계 개선 사업이 성공적이었다고 판단한 거군요. 남자: 네. 최근에 해양 생태계의 환경이 개선되고 있다는 지표가 나오자 사업의 확대 시행까지 검토하고 있습니다. 이 사업에 대해 일부 어업인의 반대가 있는 것도 사실입니다. 바다 생물의 서식 환경이 개선되면 소득이 증대할 것이라 기대했으나 어획량은 기대만큼 늘지 않았기 때문입니다. 그러나 해양 생태계를 건강하게 만드는 것은 장기적인 관점에서 어업인들의 소득 증대로 이어질 수 있습니다. 사업의 필요성에 대한 공감대를 넓혀 나가는 노력을 해야 할 것입니다.",
+   "choices": [
+    "어업인들은 이 사업의 확대 시행을 주장하고 있다.",
+    "정부가 경제적인 이유로 사업 중단을 검토 중이다.",
+    "이 사업은 이번에 시작해 향후 10년 동안 진행된다.",
+    "어업인들은 이 사업을 통해 소득이 늘 것으로 기대했다."
+   ],
+   "correct": 4,
+   "shared": [
+    39
+   ],
+   "items": [
+    "Đây là câu trắc nghiệm nghe, hỏi về nội dung trọng tâm của cuộc trò chuyện.",
+    "Cần nắm việc chính phủ xem xét mở rộng dự án và lý do ngư dân phản đối.",
+    "Cuộc trò chuyện đề cập kết quả dự án cải thiện hệ sinh thái biển và nhu cầu lâu dài.",
+    "Khi các chỉ số môi trường được cải thiện, chính phủ xem xét mở rộng, nhưng một số ngư dân phản đối vì sản lượng đánh bắt thấp hơn mong đợi.",
+    "Cần phân biệt chính phủ hay ngư dân là bên xem xét mở rộng dự án.",
+    "Người phụ nữ xác nhận quyết định của chính phủ. Người đàn ông giải thích chỉ số môi trường, phản ứng ngư dân và hiệu quả lâu dài.",
+    "Một số ngư dân kỳ vọng môi trường sống của sinh vật biển được cải thiện sẽ làm tăng thu nhập.",
+    "Một số ngư dân phản đối dự án vì sản lượng đánh bắt tăng không đạt kỳ vọng.",
+    "「확대 시행 검토」 nghĩa là xem xét phương án triển khai dự án trên phạm vi rộng hơn.",
+    "「검토하고 있습니다」 diễn tả việc chính phủ hiện đang xem xét kế hoạch.",
+    "「확대 시행까지 검토하고 있습니다」 nghĩa là đang xem xét cả việc triển khai mở rộng dự án.",
+    "Chính phủ là bên xem xét mở rộng. Một số ngư dân được nói là phản đối dự án.",
+    "① Ngư dân không được nói là đề xuất mở rộng. ② Không nói chính phủ cân nhắc dừng vì lý do kinh tế. ③ Dự án đã diễn ra trong 10 năm qua, không phải bắt đầu lần này. ④ Đúng: ngư dân kỳ vọng thu nhập tăng khi môi trường sống được cải thiện, nhưng sản lượng đánh bắt không tăng như mong đợi.",
+    "Dễ nhầm kỳ vọng tăng thu nhập của ngư dân với việc họ thực sự đề xuất mở rộng.",
+    "① Đổi bên xem xét mở rộng thành ngư dân. ② Không nhắc việc dừng dự án hay lý do kinh tế. ③ Dự án đã diễn ra trong mười năm qua.",
+    "Đây là bẫy đổi chủ thể, thời điểm dự án hoặc đánh tráo kỳ vọng với kết quả thực tế.",
+    "Vì có nhắc kỳ vọng tăng thu nhập, người nghe có thể hiểu nhầm ngư dân ủng hộ dự án.",
+    "Nếu bỏ sót chủ thể và cách diễn đạt thời gian, người nghe dễ chọn nhầm đáp án.",
+    "Ai đang xem xét triển khai mở rộng và ngư dân đã phản ứng như thế nào?",
+    "Phân biệt việc chính phủ xem xét với sự phản đối của một số ngư dân để loại đáp án sai.",
+    "Tìm bên xem xét mở rộng dự án, rồi xác định kỳ vọng của ngư dân và lý do phản đối.",
+    "Tìm cách diễn đạt về việc xem xét mở rộng sau cụm 「정부는」 để nối với đáp án.",
+    "「공감대」 nghĩa là bầu không khí mọi người cùng đồng tình về một việc nào đó.",
+    "Chính phủ xem xét mở rộng dự án, còn một số ngư dân phản đối vì sản lượng đánh bắt thấp hơn kỳ vọng.",
+    "Đừng biến việc kỳ vọng tăng thu nhập thành ý nghĩa ngư dân đề xuất mở rộng.",
+    "Lý do phản đối là sản lượng đánh bắt thực tế không đạt mức kỳ vọng.",
+    "Hãy phân biệt rõ việc xem xét mở rộng, dừng dự án và thời điểm bắt đầu dự án.",
+    "Chỉ số môi trường được cải thiện nên chính phủ xem xét mở rộng, nhưng một số ngư dân phản đối vì sản lượng thấp.",
+    "Dự đoán thu nhập có thể tăng về lâu dài không đồng nghĩa ngư dân hiện ủng hộ.",
+    "Chính phủ xem xét mở rộng, còn một số ngư dân phản đối vì sản lượng đánh bắt thấp hơn kỳ vọng."
+   ],
+   "options": [
+    "Nghĩa là ngư dân đề xuất mở rộng dự án, nhưng sai vì chính phủ mới là bên xem xét mở rộng.",
+    "Nghĩa là chính phủ xem xét dừng dự án vì lý do kinh tế, nhưng không nhắc việc dừng hay lý do này.",
+    "Nghĩa là dự án bắt đầu lần này và sẽ kéo dài mười năm, nhưng nội dung nói dự án đã diễn ra mười năm.",
+    "Ngư dân kỳ vọng thu nhập tăng nếu môi trường sống của sinh vật biển được cải thiện. Đúng với câu “소득이 증대할 것이라 기대했으나”."
+   ],
+   "traps": [
+    "Đổi chủ thể",
+    "Nhầm mở rộng với dừng",
+    "Đổi thời gian dự án",
+    ""
+   ],
+   "evidence": "바다 생물의 서식 환경이 개선되면 소득이 증대할 것이라 기대했으나 어획량은 기대만큼 늘지 않았기 때문입니다."
+  },
+  {
+   "n": 41,
+   "source": "여자: 자, 이것이 화성 탐사선입니다. 여기 바퀴를 자세히 보면 이렇게 접혀 있는 부분이 보이죠? 탐사선은 화성의 울퉁불퉁한 표면을 달려야 하는데요. 종이 접기 기술이 적용된 이 부분을 펼쳤다 접었다 하면 양쪽 바퀴의 크기를 유연하게 바꿀 수 있어 균형 잡기가 쉽습니다. 만약 바퀴를 변형하는 데 기계 장치를 활용했다면 나사나 이음매 등 많은 부품이 필요했을 테고 구동 방식도 굉장히 복잡했을 겁니다. 하지만 종이 접기 기술이 활용된 이 바퀴는 특별한 부품 없이 접는 선이 새겨진 얇은 판 한 장만으로 만들어졌습니다. 또 판을 접었다 펴는 단순한 작동 원리로 기능을 효과적으로 수행할 것입니다.",
+   "choices": [
+    "탐사선의 기능에 따라 바퀴를 접는 방식이 달라진다.",
+    "화성 탐사선에 종이 접기 기술이 유용하게 활용된다.",
+    "지구 밖을 탐사하기 위한 인간의 노력이 이어지고 있다.",
+    "작은 부품이 기계를 구동하는 데에 결정적인 역할을 한다."
+   ],
+   "correct": 2,
+   "shared": [
+    42
+   ],
+   "items": [
+    "Đây là câu trắc nghiệm yêu cầu chọn nội dung trọng tâm của phần giải thích nghe được.",
+    "Cần nắm cách kỹ thuật gấp giấy được ứng dụng vào bánh xe tàu thăm dò Sao Hỏa.",
+    "Giải thích cấu tạo bánh xe của tàu thăm dò chạy trên bề mặt gồ ghề của Sao Hỏa.",
+    "Cấu trúc bánh xe gấp mở giúp điều chỉnh kích thước linh hoạt và vận hành đơn giản.",
+    "Cần nghe xem kỹ thuật gấp giấy mang lại lợi ích gì cho bánh xe.",
+    "Người phụ nữ chỉ phần gấp của bánh xe, giải thích có thể đổi kích thước và giảm linh kiện.",
+    "Kỹ thuật gấp giấy được ứng dụng hữu ích vào bánh xe tàu thăm dò Sao Hỏa.",
+    "Phần giải thích cũng nêu rằng có thể làm bánh xe bằng một tấm mỏng và các đường gấp.",
+    "Cụm «gấp rồi gấp» dẫn đến giải thích rằng kích thước bánh xe có thể thay đổi linh hoạt.",
+    "Sau «nhưng», người nói nhấn mạnh ưu điểm của cấu trúc đơn giản so với máy móc phức tạp.",
+    "«종이 접기 기술이 활용된 이 바퀴는» nghĩa là «bánh xe này ứng dụng kỹ thuật gấp giấy».",
+    "Bánh xe giúp điều chỉnh kích thước và giữ thăng bằng, đồng thời vận hành đơn giản không cần linh kiện.",
+    "① Không nói cách gấp thay đổi theo chức năng. ② Trọng tâm là ích lợi của kỹ thuật gấp giấy. ③ Không bàn chung về nỗ lực khám phá vũ trụ. ④ Nêu việc giảm linh kiện, không phải vai trò quyết định của linh kiện nhỏ.",
+    "Tập trung vào công dụng bánh xe tàu thăm dò thì phương án ② phù hợp nhất.",
+    "① Không có nội dung cách gấp khác nhau tùy chức năng. ③ Nỗ lực khám phá vũ trụ của con người không phải chủ đề. ④ Máy móc nhiều linh kiện được nêu làm trường hợp đối chiếu.",
+    "Có nhắc đến linh kiện, nhưng ưu điểm là cấu trúc không phụ thuộc vào linh kiện.",
+    "Phần giải thích dài về linh kiện và cách vận hành dễ khiến ta lầm tưởng linh kiện nhỏ là trọng tâm.",
+    "Câu hỏi yêu cầu liên kết kỹ thuật được nhắc đến với tác dụng của nó.",
+    "Kỹ thuật gấp giấy giúp ích thế nào cho bánh xe tàu thăm dò?",
+    "Hãy xác định liệu cấu trúc gấp giúp điều chỉnh kích thước và vận hành đơn giản hay không.",
+    "Xác định đối tượng, rồi lần lượt nối cách áp dụng kỹ thuật với kết quả.",
+    "Chọn phương án cùng nhắc đến «kỹ thuật gấp giấy» và «bánh xe».",
+    "«Mối nối» là phần dùng để nối các linh kiện với nhau.",
+    "Kỹ thuật gấp giấy được dùng để điều chỉnh kích thước bánh xe và giúp vận hành đơn giản.",
+    "Đừng nhầm giả định rằng cần linh kiện với đặc điểm thực tế của bánh xe.",
+    "Điểm cốt yếu là nắm được đối tượng áp dụng kỹ thuật gấp giấy và tác dụng của nó.",
+    "Hãy xem xét các phương án, tập trung vào phần mô tả cấu trúc thực tế sau ý đối chiếu.",
+    "Bánh xe làm bằng kỹ thuật gấp giấy dễ đổi kích thước, có cấu trúc và cách vận hành đơn giản.",
+    "Có giải thích cách bánh xe gấp lại, nhưng không nói cách gấp thay đổi tùy chức năng.",
+    "Kỹ thuật gấp giấy được áp dụng vào bánh xe tàu thăm dò Sao Hỏa, giúp vận hành linh hoạt và đơn giản."
+   ],
+   "options": [
+    "Nghĩa là cách gấp bánh xe thay đổi tùy chức năng của tàu thăm dò, nhưng phần giải thích không nêu sự phân biệt đó nên sai.",
+    "Nghĩa là kỹ thuật gấp giấy được dùng hữu ích trên tàu thăm dò Sao Hỏa, phù hợp vì phần giải thích nêu khả năng đổi kích thước bánh xe và cấu trúc đơn giản.",
+    "Nghĩa là nỗ lực khám phá ngoài Trái Đất của con người vẫn tiếp diễn, nhưng đây không phải trọng tâm cụ thể của cuộc hội thoại nên sai.",
+    "Nghĩa là linh kiện nhỏ có vai trò quyết định trong hoạt động của máy móc, nhưng phần giải thích nói bánh xe vận hành không cần linh kiện nên sai."
+   ],
+   "traps": [
+    "Tự thêm cách gấp theo chức năng",
+    "",
+    "Mở rộng phạm vi chủ đề",
+    "Đảo ngược vai trò linh kiện"
+   ],
+   "evidence": "종이 접기 기술이 활용된 이 바퀴는"
+  },
+  {
+   "n": 42,
+   "source": "여자: 자, 이것이 화성 탐사선입니다. 여기 바퀴를 자세히 보면 이렇게 접혀 있는 부분이 보이죠? 탐사선은 화성의 울퉁불퉁한 표면을 달려야 하는데요. 종이 접기 기술이 적용된 이 부분을 펼쳤다 접었다 하면 양쪽 바퀴의 크기를 유연하게 바꿀 수 있어 균형 잡기가 쉽습니다. 만약 바퀴를 변형하는 데 기계 장치를 활용했다면 나사나 이음매 등 많은 부품이 필요했을 테고 구동 방식도 굉장히 복잡했을 겁니다. 하지만 종이 접기 기술이 활용된 이 바퀴는 특별한 부품 없이 접는 선이 새겨진 얇은 판 한 장만으로 만들어졌습니다. 또 판을 접었다 펴는 단순한 작동 원리로 기능을 효과적으로 수행할 것입니다.",
+   "choices": [
+    "이 바퀴에는 많은 부품이 들어간다.",
+    "이 바퀴는 평면의 얇은 판을 접어서 만든다.",
+    "이 바퀴가 접히는 부분에는 종이가 부착된다.",
+    "이 바퀴는 양쪽이 같은 크기로 고정되어 있다."
+   ],
+   "correct": 2,
+   "shared": [
+    41
+   ],
+   "items": [
+    "Dạng bài là nghe hiểu nội dung thuyết minh về bánh xe tàu thăm dò sao Hỏa.",
+    "Cần chọn nhận định đúng về cấu tạo bánh xe được người nói mô tả.",
+    "Chủ đề là ứng dụng kỹ thuật gấp giấy để làm bánh xe linh hoạt.",
+    "Người nói giới thiệu bánh xe, giải thích cách đổi kích thước rồi nêu cấu tạo đơn giản.",
+    "Nghe chi tiết tấm mỏng, đường gấp và việc không cần linh kiện đặc biệt.",
+    "Bánh xe có phần gấp được, giúp thay đổi linh hoạt kích thước hai bánh.",
+    "Ý chính là bánh xe làm từ một tấm mỏng có khắc đường gấp.",
+    "Máy móc sẽ cần nhiều bộ phận và cơ chế vận hành phức tạp hơn.",
+    "‘얇은 판 한 장’ nghĩa là một tấm mỏng, diễn đạt lại lựa chọn thứ hai.",
+    "Từ nối ‘하지만’ chuyển sang cấu tạo thực tế đơn giản của bánh xe.",
+    "‘접는 선이 새겨진 얇은 판 한 장만으로 만들어졌습니다’ nghĩa là được làm chỉ bằng một tấm mỏng có khắc đường gấp.",
+    "Chọn phương án hai vì lời nói xác nhận bánh xe được tạo bằng cách gấp tấm mỏng.",
+    "① nói nhiều linh kiện, trái lời thoại. ② đúng: gấp tấm phẳng mỏng để tạo bánh xe. ③ không hề nói gắn giấy. ④ nói cố định cùng kích thước, trái khả năng đổi cỡ linh hoạt.",
+    "Phương án một có nhắc linh kiện nhưng đó là giả định về cách làm bằng máy móc.",
+    "Loại một vì nhiều linh kiện chỉ là điều sẽ xảy ra nếu dùng cơ cấu máy. Loại ba và bốn vì không có chi tiết giấy gắn thêm hoặc kích thước cố định.",
+    "Bẫy là nhầm điều kiện giả định về máy móc với cấu tạo thật của bánh xe.",
+    "Dễ nhầm vì lời thoại nhắc nhiều ốc vít, mối nối trước khi nói bánh xe không cần chúng.",
+    "Rủi ro nhầm ở mức vừa do hai cấu tạo đối lập được nêu liên tiếp.",
+    "Tự hỏi bánh xe thật cần nhiều bộ phận hay chỉ một tấm mỏng có đường gấp.",
+    "Loại lựa chọn trái với câu khẳng định cấu tạo sau từ chuyển ý ‘하지만’.",
+    "Xác định vật đang được mô tả, tìm câu nêu cấu tạo rồi so với từng lựa chọn.",
+    "Bắt lấy cụm ‘얇은 판 한 장’ để nhận ra đáp án về tấm mỏng.",
+    "‘새겨진’ nghĩa là được khắc hoặc tạo dấu trên bề mặt.",
+    "Chủ thể là bánh xe, vật liệu là một tấm mỏng, phạm vi là cấu tạo bánh xe.",
+    "Tránh biến giả định về cơ cấu máy thành thông tin về bánh xe hiện tại.",
+    "Bánh xe có thể gấp mở và đổi kích thước nhờ kỹ thuật gấp giấy.",
+    "Khi nghe ‘chỉ bằng một tấm’, ưu tiên lựa chọn mô tả cấu tạo đơn giản đó.",
+    "Một thiết bị có nếp gấp được tạo từ tấm mỏng để thay đổi hình dạng.",
+    "Lời thoại không xác định tấm đó là giấy, chỉ nói kỹ thuật gấp giấy được áp dụng.",
+    "Nhớ chi tiết tấm mỏng có đường gấp, chọn phương án hai."
+   ],
+   "options": [
+    "Bánh xe có nhiều bộ phận. Sai vì nhiều bộ phận chỉ được nêu trong giả định dùng máy móc.",
+    "Bánh xe được làm bằng cách gấp một tấm phẳng mỏng. Đúng với chi tiết tấm mỏng có đường gấp.",
+    "Phần gấp của bánh xe được gắn giấy. Sai vì không có thông tin giấy được gắn vào.",
+    "Hai bên bánh xe được cố định cùng kích thước. Sai vì kích thước có thể thay đổi linh hoạt."
+   ],
+   "traps": [
+    "Giả định bị coi là thực tế",
+    "",
+    "Tự thêm vật liệu giấy",
+    "Nhầm khả năng điều chỉnh với cố định"
+   ],
+   "evidence": "접는 선이 새겨진 얇은 판 한 장만으로 만들어졌습니다"
+  },
+  {
+   "n": 43,
+   "source": "남자: 지금 흥미로운 실험이 진행 중이다. 참가자들은 1분 동안 수백 장의 사진을 본다. 꽃, 책상, 사슴 등의 사진이 빠르게 지나간다. 그 사이로 인상을 쓴 얼굴 사진 하나가 스쳐 간다. 순간, 참가자들의 뇌에서 편도체가 활성화된다. 실험이 끝난 뒤, 참가자들은 수많은 사진 중 인상 쓴 얼굴을 또렷이 기억했다. 편도체가 그것을 생존을 위협하는 요소로 인식해 재빨리 기억하도록 했기 때문이다. 특정 장면에 대한 공포는 생존을 위한 뇌의 학습 결과인 것이다. 동물도 마찬가지다. 쥐는 고양이를 만나면 공포를 느끼고 도망친다. 하지만 편도체가 손상된 쥐는 천적에 대한 기억이 없어 위험에 그대로 노출된다.",
+   "choices": [
+    "뇌에 의한 착각 현상",
+    "시간을 인식하는 뇌의 부위",
+    "생존을 위한 뇌의 작동 방식",
+    "손상된 뇌로 인한 특이 반응"
+   ],
+   "correct": 3,
+   "shared": [
+    44
+   ],
+   "items": [
+    "Dạng bài là nghe hiểu ý chính của phần giải thích về ký ức sợ hãi.",
+    "Cần xác định nội dung khái quát mà thí nghiệm và ví dụ con chuột cùng chứng minh.",
+    "Chủ đề là vai trò của hạch hạnh nhân trong ghi nhớ nguy hiểm để sinh tồn.",
+    "Thí nghiệm cho thấy gương mặt cau có được nhớ rõ, sau đó người nói giải thích tác dụng sinh tồn.",
+    "Nghe lý do hạch hạnh nhân nhận diện nguy cơ và giúp ghi nhớ nhanh.",
+    "Não nhận ra yếu tố đe dọa, ghi nhớ nó; tổn thương hạch hạnh nhân làm chuột mất ký ức về thiên địch.",
+    "Ý chính là cách não hoạt động để hỗ trợ sinh tồn thông qua ký ức sợ hãi.",
+    "Ví dụ chuột gặp mèo minh họa hậu quả khi hạch hạnh nhân bị tổn thương.",
+    "‘생존을 위한’ tương ứng với ‘vì sự sinh tồn’, là mục đích của hoạt động não.",
+    "Câu kết khái quát nỗi sợ cảnh cụ thể là kết quả học tập của não để sinh tồn.",
+    "‘생존을 위한 뇌의 학습 결과’ nghĩa là kết quả học tập của não vì sự sinh tồn.",
+    "Chọn phương án ba vì cả thí nghiệm lẫn ví dụ động vật giải thích cơ chế não bảo vệ sự sống.",
+    "① không nói về ảo giác. ② không nói vùng não nhận biết thời gian. ③ khái quát đúng cách não hoạt động để sinh tồn. ④ tổn thương não chỉ là ví dụ phụ, không phải ý chính.",
+    "Phương án bốn gần đúng vì có nhắc chuột bị tổn thương hạch hạnh nhân.",
+    "Loại bốn vì chỉ bao quát trường hợp chuột bị tổn thương, bỏ qua cơ chế ghi nhớ nguy hiểm nói chung.",
+    "Bẫy là chọn chi tiết nổi bật về hạch hạnh nhân bị tổn thương thay cho ý khái quát.",
+    "Dễ nhầm vì đoạn cuối mô tả hậu quả cụ thể của tổn thương não.",
+    "Rủi ro ở mức vừa vì cần phân biệt chủ đề chung với ví dụ minh họa.",
+    "Tự hỏi cả thí nghiệm người và ví dụ chuột cùng giải thích điều gì.",
+    "Loại đáp án chỉ mô tả một ví dụ hoặc một hiện tượng không xuất hiện trong đoạn.",
+    "Tìm câu khái quát cuối đoạn, rồi kiểm tra xem nó bao trùm các ví dụ trước không.",
+    "Dựa vào cụm sinh tồn và vai trò ghi nhớ nguy hiểm để chọn ý chung.",
+    "‘편도체’ là hạch hạnh nhân, vùng não được nêu trong cơ chế ghi nhớ sợ hãi.",
+    "Chủ thể là não, hành động là nhận diện và ghi nhớ nguy hiểm, phạm vi là sinh tồn.",
+    "Tránh xem chi tiết chuột bị tổn thương là toàn bộ chủ đề bài nói.",
+    "Nỗi sợ giúp não học và lưu giữ nguy cơ có thể đe dọa sự sống.",
+    "Khi ví dụ liên tiếp cùng minh họa một cơ chế, chọn phương án nêu cơ chế đó.",
+    "Một trải nghiệm nguy hiểm được ghi nhớ để tránh lặp lại nguy cơ về sau.",
+    "Ví dụ cuối về chuột mở rộng ý chính, không thay thế kết luận khái quát.",
+    "Ghi nhớ: đoạn giải thích cơ chế não phục vụ sinh tồn, đáp án ba."
+   ],
+   "options": [
+    "Hiện tượng não gây ra ảo giác. Sai vì đoạn nói về ghi nhớ mối nguy, không phải nhận thức sai.",
+    "Vùng não nhận biết thời gian. Sai vì không có nội dung về thời gian.",
+    "Cách hoạt động của não để sinh tồn. Đúng vì bao quát thí nghiệm và ví dụ về chuột.",
+    "Phản ứng khác thường do não bị tổn thương. Sai vì chỉ là một chi tiết minh họa ở cuối."
+   ],
+   "traps": [
+    "Gán nhầm cơ chế ghi nhớ thành ảo giác",
+    "Lạc sang chức năng thời gian",
+    "",
+    "Lấy ví dụ phụ làm ý chính"
+   ],
+   "evidence": "생존을 위한 뇌의 학습 결과"
+  },
+  {
+   "n": 44,
+   "source": "남자: 지금 흥미로운 실험이 진행 중이다. 참가자들은 1분 동안 수백 장의 사진을 본다. 꽃, 책상, 사슴 등의 사진이 빠르게 지나간다. 그 사이로 인상을 쓴 얼굴 사진 하나가 스쳐 간다. 순간, 참가자들의 뇌에서 편도체가 활성화된다. 실험이 끝난 뒤, 참가자들은 수많은 사진 중 인상 쓴 얼굴을 또렷이 기억했다. 편도체가 그것을 생존을 위협하는 요소로 인식해 재빨리 기억하도록 했기 때문이다. 특정 장면에 대한 공포는 생존을 위한 뇌의 학습 결과인 것이다. 동물도 마찬가지다. 쥐는 고양이를 만나면 공포를 느끼고 도망친다. 하지만 편도체가 손상된 쥐는 천적에 대한 기억이 없어 위험에 그대로 노출된다.",
+   "choices": [
+    "익숙함을 느꼈기 때문에",
+    "반복적으로 노출되었기 때문에",
+    "위험한 요소로 받아들였기 때문에",
+    "다른 사진과 공통점을 발견했기 때문에"
+   ],
+   "correct": 3,
+   "shared": [
+    43
+   ],
+   "items": [
+    "Đây là câu hỏi nghe thông tin rồi chọn lý do.",
+    "Câu hỏi yêu cầu nêu lý do nhớ khuôn mặt cau có.",
+    "Thí nghiệm cho thấy người ta nhớ khuôn mặt trông đáng sợ.",
+    "Nhiều bức ảnh lướt qua rất nhanh, rồi một khuôn mặt thoáng xuất hiện.",
+    "Người nghe được giải thích rằng hạch hạnh nhân đánh giá khuôn mặt là mối đe dọa.",
+    "Trong nhiều bức ảnh, những người tham gia nhớ khuôn mặt nhăn nhó.",
+    "Họ nhớ rõ khuôn mặt vì xem đó là mối đe dọa đến sự sống.",
+    "Thời gian xem ảnh là một phút và chỉ có một khuôn mặt.",
+    "Nhận diện là mối đe dọa đến sự sống nghĩa là xem đó như yếu tố nguy hiểm.",
+    "Hãy kiểm tra nội dung đứng trước cụm chỉ nguyên nhân “vì”.",
+    "“생존을 위협하는 요소로 인식해” nghĩa là xem đó như yếu tố đe dọa sự sống.",
+    "Lời giải thích nêu trực tiếp rằng hạch hạnh nhân nhận diện mối đe dọa khiến họ ghi nhớ.",
+    "Không nhắc đến sự quen thuộc, và việc tiếp xúc lặp lại cũng không phải nguyên nhân.",
+    "Tiếp xúc lặp lại nghe có vẻ hợp lý, nhưng chỉ một ảnh khuôn mặt thoáng qua.",
+    "Không có nội dung nói tìm điểm chung, nguyên nhân là nhận diện mối đe dọa đến sự sống.",
+    "Cần tránh hiểu lầm rằng họ nhớ khuôn mặt sau khi thấy quen hoặc gặp lại nhiều lần.",
+    "Nhiều bức ảnh lướt qua nhanh có thể khiến ta lầm tưởng đã nhìn thấy khuôn mặt nhiều lần.",
+    "Các cách diễn đạt nguyên nhân trong đáp án khá giống nhau nên dễ gây nhầm lẫn.",
+    "Hãy xác định hạch hạnh nhân nhận diện khuôn mặt là loại yếu tố nào.",
+    "Nếu khớp với “yếu tố đe dọa sự sống”, hãy loại các nguyên nhân khác.",
+    "Nối lần lượt đối tượng được nhớ, đánh giá của hạch hạnh nhân và kết quả.",
+    "Tìm nội dung nhận diện sau cụm “hạch hạnh nhân nhận diện điều đó” để chọn đáp án.",
+    "Hạch hạnh nhân là một phần của não, còn mối đe dọa sự sống là ý chính.",
+    "Người tham gia ghi nhớ, còn hạch hạnh nhân đánh giá mức độ nguy hiểm.",
+    "Đừng xem việc có nhiều bức ảnh là bằng chứng cho thấy họ tiếp xúc lặp lại.",
+    "Nhận diện mối đe dọa gắn với việc ghi nhớ để bảo vệ sự sống.",
+    "Với câu hỏi về lý do, hãy tìm câu giải thích nguyên nhân dẫn đến kết quả.",
+    "Nội dung cho biết họ xem khuôn mặt là nguy hiểm nên ghi nhớ nó.",
+    "Ví dụ về động vật bổ sung nội dung học hỏi nỗi sợ, không thay đổi nguyên nhân thí nghiệm.",
+    "Tóm lại, họ ghi nhớ khuôn mặt vì nhận diện nó là mối đe dọa."
+   ],
+   "options": [
+    "Nghĩa là ghi nhớ vì cảm thấy quen thuộc, nhưng không có thông tin về sự quen thuộc nên sai.",
+    "Nghĩa là ghi nhớ vì đã nhìn thấy nhiều lần, nhưng chỉ một ảnh khuôn mặt thoáng qua nên sai.",
+    "Nghĩa là xem đó như yếu tố nguy hiểm, phù hợp với lời giải thích về mối đe dọa sự sống nên đúng.",
+    "Nghĩa là tìm thấy điểm chung với những bức ảnh khác, nhưng không có nhắc đến điểm chung nên sai."
+   ],
+   "traps": [
+    "Đổi nguyên nhân thành cảm giác quen thuộc",
+    "Nhầm thành tiếp xúc lặp lại",
+    "",
+    "Tự suy ra điểm chung không có căn cứ"
+   ],
+   "evidence": "생존을 위협하는 요소로 인식해"
+  },
+  {
+   "n": 45,
+   "source": "여자: 조선 시대, 왕실의 행사에는 늘 장악원의 음악인들이 있었습니다. 장악원은 조선의 국가 음악 기관으로서 궁중 음악에 관한 모든 일을 관장했는데요. 각종 행사에 맞는 다양한 연주 방법과 횟수는 물론, 천여 명에 달하는 소속 음악인들의 연습 일정까지 법으로 정해 놓을 만큼 철저하게 운영되었습니다. 또 내부 교육 기관을 두어 전문 음악인을 양성하고, 연주에 필요한 악기를 직접 제작하는 것도 장악원에서 담당했습니다. 당시 장악원의 음악적 완성도는 상당한 수준이었는데요. 그들의 음악은 궁중 의례에 경건함을 더하고 왕실에 권위를 부여해 주는 핵심 요소였습니다.",
+   "choices": [
+    "장악원의 운영 방식은 법으로 규정되어 있었다.",
+    "장악원은 소수의 전문 음악인들로 이루어졌다.",
+    "장악원에 소속된 음악인을 교육하는 외부 기관이 존재했다.",
+    "장악원의 음악은 행사에 관계없이 일정한 형식을 갖추었다."
+   ],
+   "correct": 1,
+   "shared": [
+    46
+   ],
+   "items": [
+    "Nội dung hỏi về thông tin vận hành phù hợp với bài nghe.",
+    "Cần xác định Nhạc viện Jangakwon được vận hành như thế nào.",
+    "Đây là cơ quan âm nhạc quốc gia phụ trách sự kiện hoàng gia Joseon.",
+    "Bài giải thích công việc của cơ quan và cách quản lý nhạc công.",
+    "Hãy nghe xem lịch luyện tập của nhạc công có được quy định bằng luật không.",
+    "Jangakwon phụ trách âm nhạc, đồng thời quản lý việc luyện tập và đào tạo.",
+    "Nhận định rằng hoạt động được quy định chặt chẽ đến mức thành luật là đúng.",
+    "Cơ quan có số nhạc công lên đến hơn một nghìn người.",
+    "“법으로 정해 놓을 만큼” nghĩa là quy định vận hành được ghi rõ trong luật.",
+    "“물론” và “까지” nhấn mạnh phạm vi quản lý rộng.",
+    "“연습 일정까지 법으로 정해 놓을 만큼 철저하게 운영되었습니다” nghĩa là hoạt động nghiêm ngặt đến mức lịch tập cũng được luật quy định.",
+    "Lịch luyện tập được nêu rõ là do luật quy định, nên phù hợp với lựa chọn thứ nhất.",
+    "Lựa chọn đầu nói về quy định pháp lý nên đúng, các lựa chọn khác sai về số người, nơi đào tạo hoặc hình thức biểu diễn.",
+    "Nói số lượng ít trái với thông tin có hơn một nghìn người.",
+    "Cơ sở đào tạo được đặt bên trong, nên lựa chọn nói ở bên ngoài là sai.",
+    "Hãy chú ý rằng cách biểu diễn và số lần trình diễn thay đổi theo từng sự kiện.",
+    "Chỉ nhìn cụm “nhạc công chuyên nghiệp” rồi kết luận số lượng ít là một cái bẫy.",
+    "Hãy để ý các lựa chọn đảo ngược quy mô nhân sự và vị trí cơ quan.",
+    "Hãy kiểm tra xem nội dung nào được quy định bằng luật.",
+    "Chọn phương án phù hợp với việc lịch luyện tập được quy định bằng luật.",
+    "Hãy phân biệt vai trò của cơ quan, cách quản lý, việc đào tạo và sản xuất.",
+    "Nắm ý chính trong cụm “연습 일정까지 법으로”, nghĩa là cả lịch tập cũng do luật quy định.",
+    "“천여 명” nghĩa là hơn một nghìn người, không phải số ít, và việc đào tạo nội bộ cũng là manh mối.",
+    "Jangakwon quản lý nhạc công và quy định lịch luyện tập bằng luật.",
+    "Đừng đổi thông tin cơ sở đào tạo nằm bên trong thành cơ sở bên ngoài.",
+    "Hoạt động nghiêm ngặt đến mức lịch luyện tập cũng được quy định bằng luật.",
+    "Hãy đối chiếu vị trí và quy mô công việc cụ thể với bài gốc.",
+    "Bài nêu cách thức và số lần biểu diễn được điều chỉnh theo nhiều sự kiện.",
+    "Hình thức biểu diễn được quy định đa dạng, phù hợp với từng sự kiện.",
+    "Lựa chọn nói rằng hoạt động có quy định pháp lý là chính xác."
+   ],
+   "options": [
+    "Nghĩa là cách vận hành Jangakwon được quy định bằng luật, phù hợp với thông tin lịch luyện tập cũng được luật quy định.",
+    "Nghĩa là Jangakwon gồm ít nhạc công chuyên nghiệp, trái với thông tin có hơn một nghìn người nên sai.",
+    "Nghĩa là có cơ sở bên ngoài đào tạo nhạc công thuộc cơ quan, nhưng bài nói cơ sở đào tạo nằm bên trong nên sai.",
+    "Nghĩa là âm nhạc luôn có cùng hình thức bất kể sự kiện, nhưng bài nói cách biểu diễn đa dạng theo sự kiện nên sai."
+   ],
+   "traps": [
+    "",
+    "Đảo ngược quy mô nhân sự",
+    "Đổi cơ sở nội bộ thành bên ngoài",
+    "Đổi sự đa dạng thành hình thức cố định"
+   ],
+   "evidence": "연습 일정까지 법으로 정해 놓을 만큼 철저하게 운영되었습니다"
+  },
+  {
+   "n": 46,
+   "source": "여자: 조선 시대, 왕실의 행사에는 늘 장악원의 음악인들이 있었습니다. 장악원은 조선의 국가 음악 기관으로서 궁중 음악에 관한 모든 일을 관장했는데요. 각종 행사에 맞는 다양한 연주 방법과 횟수는 물론, 천여 명에 달하는 소속 음악인들의 연습 일정까지 법으로 정해 놓을 만큼 철저하게 운영되었습니다. 또 내부 교육 기관을 두어 전문 음악인을 양성하고, 연주에 필요한 악기를 직접 제작하는 것도 장악원에서 담당했습니다. 당시 장악원의 음악적 완성도는 상당한 수준이었는데요. 그들의 음악은 궁중 의례에 경건함을 더하고 왕실에 권위를 부여해 주는 핵심 요소였습니다.",
+   "choices": [
+    "장악원의 연주 장면을 묘사하고 있다.",
+    "장악원을 다른 기관과 비교하고 있다.",
+    "장악원의 변천 과정을 요약하고 있다.",
+    "장악원이 담당한 역할을 설명하고 있다."
+   ],
+   "correct": 4,
+   "shared": [
+    45
+   ],
+   "items": [
+    "Dạng bài là nghe hiểu ý chính của đoạn giới thiệu về một cơ quan.",
+    "Cần xác định đoạn nói về hoạt động nào của 장악원.",
+    "Bối cảnh là âm nhạc cung đình và cơ quan âm nhạc nhà nước thời Joseon.",
+    "Đoạn nêu chức năng quản lý, đào tạo, chế tác nhạc cụ và vai trò âm nhạc.",
+    "Nghe các động từ 관장하다 và 담당하다 để nhận diện nhiệm vụ.",
+    "장악원 quản lý âm nhạc cung đình, lịch tập và các cách biểu diễn theo luật.",
+    "Ý chính là giải thích những vai trò mà 장악원 đảm nhận.",
+    "Chi tiết phụ gồm hơn một nghìn nhạc công và chất lượng âm nhạc cao.",
+    "관장했다 nghĩa là quản lý, còn 담당했다 nghĩa là phụ trách.",
+    "Liệt kê nhiều công việc bằng 물론 và 또 mở rộng phạm vi nhiệm vụ.",
+    "“연주에 필요한 악기를 직접 제작하는 것도 장악원에서 담당했습니다.” Nghĩa là 장악원 cũng phụ trách tự chế tạo nhạc cụ cần cho biểu diễn.",
+    "Chọn phương án bốn vì đoạn liệt kê các việc cơ quan này quản lý và phụ trách.",
+    "① tả cảnh biểu diễn, ② so sánh cơ quan, ③ tóm tắt biến đổi, ④ giải thích vai trò. Chỉ ④ khớp nội dung.",
+    "Nội dung về âm nhạc cung đình là gần đúng nhưng không chỉ mô tả cảnh diễn.",
+    "Không có so sánh với cơ quan khác hay diễn tiến lịch sử trong đoạn.",
+    "Bẫy là tập trung vào chi tiết nhạc công và buổi diễn rồi chọn phương án một.",
+    "Các chi tiết về nhạc công có thể khiến người nghe tưởng đoạn đang tả một màn trình diễn.",
+    "Rủi ro vừa phải vì đoạn có nhiều ví dụ cụ thể bên cạnh ý chính.",
+    "Tự hỏi đoạn chủ yếu kể một cảnh hay liệt kê chức năng cơ quan.",
+    "Nếu nhiều động từ chỉ nhiệm vụ cùng xuất hiện, chọn ý khái quát về vai trò.",
+    "Nhận diện chủ đề, gom các động từ nhiệm vụ, rồi đối chiếu bốn lựa chọn.",
+    "Nghe nhanh các từ 관장했는데요 và 담당했습니다 để bắt chức năng.",
+    "장악원 là cơ quan âm nhạc nhà nước thời Joseon, chuyên việc cung đình.",
+    "Chủ thể là 장악원, phạm vi là quản lý âm nhạc cung đình và các việc liên quan.",
+    "Tránh nhầm việc nhắc đến biểu diễn với mục đích mô tả cảnh biểu diễn.",
+    "Đoạn nhấn mạnh 장악원 đảm nhận nhiều công việc âm nhạc cung đình.",
+    "Khi lời nói liệt kê nhiệm vụ, chọn phương án nêu chức năng tổng quát.",
+    "Một đoạn tương tự có thể kể cơ quan quản lý lịch diễn, đào tạo và nhạc cụ.",
+    "Đoạn không nêu quá trình thay đổi của cơ quan nên không chọn ý lịch sử.",
+    "Ôn rằng 장악원 quản lý, đào tạo và chế tác phục vụ âm nhạc cung đình."
+   ],
+   "options": [
+    "Mô tả cảnh trình diễn của 장악원. Sai vì đoạn không dựng cảnh biểu diễn cụ thể.",
+    "So sánh 장악원 với cơ quan khác. Sai vì không nêu cơ quan đối chiếu.",
+    "Tóm tắt quá trình thay đổi của 장악원. Sai vì không kể các giai đoạn phát triển.",
+    "Giải thích vai trò 장악원 đảm nhận. Đúng vì nêu quản lý, đào tạo và chế tác nhạc cụ."
+   ],
+   "traps": [
+    "Nhầm nhắc biểu diễn với tả cảnh",
+    "Gán phép so sánh không có",
+    "Suy diễn tiến trình lịch sử",
+    ""
+   ],
+   "evidence": "궁중 음악에 관한 모든 일을 관장했는데요"
+  },
+  {
+   "n": 47,
+   "source": "여자: 박사님, 과거에는 한 국가의 경쟁력을 평가할 때 돈과 같은 물질 자본이 주된 기준이었는데요. 최근 경제학에서는 사회적 자본이 더 중요한 지표로 언급되고 있습니다. 남자: 네. 사회적 자본이 갖는 경제적 가치가 입증되었기 때문이죠. 사회적 자본은 구성원들 간의 신뢰를 측정한 값으로 정의되는데요. 사회적 자본이 확보되면 불신으로 인해 발생하는 불필요한 절차나 거래 비용이 줄어 일의 처리가 빨라집니다. 그럼 사회 전체의 효율성과 수익성이 높아지고 이는 곧 경제적 자본의 성장으로 이어지죠. 이처럼 사회적 자본은 경제 성장의 원동력이 된다는 점에서 매우 중요합니다.",
+   "choices": [
+    "경제학에서는 사회적 자본에 대한 연구가 미비하다.",
+    "경제학에서는 물질 자본을 더 중요한 지표로 삼는다.",
+    "사회적 자본은 구성원들의 신뢰 정도를 측정한 것이다.",
+    "사회적 자본은 높은 거래 비용을 요구하는 경우가 많다."
+   ],
+   "correct": 3,
+   "shared": [
+    48
+   ],
+   "items": [
+    "Dạng bài là chọn phát biểu đúng theo nội dung hội thoại.",
+    "Cần phân biệt quan điểm trước đây với cách nhìn gần đây về vốn xã hội.",
+    "Bối cảnh là tiêu chí đánh giá năng lực cạnh tranh quốc gia trong kinh tế học.",
+    "Nữ nói tiêu chí đã thay đổi, nam giải thích giá trị và tác dụng của vốn xã hội.",
+    "Nghe định nghĩa 사회적 자본 là giá trị đo mức độ tin cậy giữa thành viên.",
+    "Vốn xã hội giúp giảm thủ tục và chi phí giao dịch do thiếu tin tưởng.",
+    "Phát biểu đúng là vốn xã hội đo mức độ tin cậy giữa các thành viên.",
+    "Lợi ích tiếp theo là tăng hiệu quả, lợi nhuận và thúc đẩy tăng trưởng kinh tế.",
+    "신뢰를 측정한 값 nghĩa là giá trị đo lường sự tin cậy.",
+    "과거에는 đối lập với 최근에는, báo hiệu sự chuyển đổi về tiêu chí.",
+    "“사회적 자본은 구성원들 간의 신뢰를 측정한 값으로 정의되는데요.” Nghĩa là vốn xã hội được định nghĩa là giá trị đo sự tin cậy giữa các thành viên.",
+    "Chọn phương án ba vì đó là định nghĩa được người nam nói trực tiếp.",
+    "① nghiên cứu còn thiếu, ② vốn vật chất quan trọng hơn hiện nay, ③ đo mức tin cậy, ④ thường đòi chi phí giao dịch cao. Chỉ ③ phù hợp.",
+    "Ý xã hội quan trọng hơn gần đây liên quan chủ đề nhưng không phải phát biểu định nghĩa chính xác nhất.",
+    "① sai vì đoạn nói gần đây kinh tế học chú ý hơn đến vốn xã hội. ② sai vì vốn vật chất là tiêu chí chủ yếu 과거에는. ④ sai vì vốn xã hội làm giảm chi phí giao dịch.",
+    "Bẫy là đảo thời gian quá khứ và hiện tại hoặc đảo chiều tác động đến chi phí.",
+    "Người nghe có thể nhớ cụm vốn vật chất rồi bỏ qua dấu mốc 과거에는.",
+    "Rủi ro vừa phải vì hội thoại đổi người nói và nêu nhiều quan hệ nguyên nhân kết quả.",
+    "Tự hỏi câu nào lặp đúng định nghĩa của 사회적 자본.",
+    "Chọn phát biểu định nghĩa trực tiếp, không chọn hệ quả kinh tế hoặc mốc thời gian.",
+    "Nghe mốc thời gian, tìm câu định nghĩa, rồi loại các lựa chọn trái nội dung.",
+    "Bắt cụm 신뢰를 측정한 값 để giải nhanh câu hỏi đúng sai.",
+    "사회적 자본 là vốn xã hội, 구성원들 간의 신뢰 là sự tin cậy giữa thành viên.",
+    "Đối tượng đo là mức tin cậy giữa các thành viên, không phải chi phí hay lợi nhuận.",
+    "Tránh đổi nghĩa giảm chi phí thành tăng chi phí và đảo vị trí trước sau.",
+    "Vốn xã hội được định nghĩa bằng mức độ tin cậy giữa các thành viên.",
+    "Với lựa chọn định nghĩa, ưu tiên câu giải thích trực tiếp trong hội thoại.",
+    "Câu tương tự có thể hỏi một chỉ số được định nghĩa bằng mức hợp tác giữa cư dân.",
+    "Đoạn không nói mọi nghiên cứu kinh tế đều ưu tiên vốn xã hội trong mọi trường hợp.",
+    "Ôn định nghĩa vốn xã hội là mức tin cậy giữa thành viên, giúp giảm chi phí phát sinh."
+   ],
+   "options": [
+    "Kinh tế học còn thiếu nghiên cứu về vốn xã hội. Sai vì đoạn nói gần đây vốn xã hội được nhắc như chỉ số quan trọng hơn.",
+    "Kinh tế học lấy vốn vật chất làm chỉ số quan trọng hơn. Sai vì đó là tiêu chí trước đây, còn gần đây vốn xã hội được nhấn mạnh.",
+    "Vốn xã hội đo mức độ tin cậy giữa các thành viên. Đúng vì đây là định nghĩa nêu trực tiếp trong hội thoại.",
+    "Vốn xã hội thường đòi hỏi chi phí giao dịch cao. Sai vì đoạn nói nó giảm thủ tục và chi phí giao dịch."
+   ],
+   "traps": [
+    "Khái quát hóa thành thiếu nghiên cứu",
+    "Đảo mốc quá khứ hiện tại",
+    "",
+    "Đảo chiều giảm thành tăng"
+   ],
+   "evidence": "구성원들 간의 신뢰를 측정한 값으로 정의되는데요"
+  },
+  {
+   "n": 48,
+   "source": "여자: 박사님, 과거에는 한 국가의 경쟁력을 평가할 때 돈과 같은 물질 자본이 주된 기준이었는데요. 최근 경제학에서는 사회적 자본이 더 중요한 지표로 언급되고 있습니다. 남자: 네. 사회적 자본이 갖는 경제적 가치가 입증되었기 때문이죠. 사회적 자본은 구성원들 간의 신뢰를 측정한 값으로 정의되는데요. 사회적 자본이 확보되면 불신으로 인해 발생하는 불필요한 절차나 거래 비용이 줄어 일의 처리가 빨라집니다. 그럼 사회 전체의 효율성과 수익성이 높아지고 이는 곧 경제적 자본의 성장으로 이어지죠. 이처럼 사회적 자본은 경제 성장의 원동력이 된다는 점에서 매우 중요합니다.",
+   "choices": [
+    "사회적 자본의 가치를 높이 평가하고 있다.",
+    "사회적 자본의 활용 방안을 검토하고 있다.",
+    "사회적 자본에 대한 맹신을 경계하고 있다.",
+    "사회적 자본이 미칠 영향을 우려하고 있다."
+   ],
+   "correct": 1,
+   "shared": [
+    47
+   ],
+   "items": [
+    "Dạng bài hỏi quan điểm của người đàn ông về vốn xã hội.",
+    "Xác định ông đánh giá vốn xã hội ra sao qua câu kết.",
+    "Hai người trao đổi về tiêu chí đánh giá năng lực cạnh tranh quốc gia.",
+    "Người phụ nữ nêu thay đổi trong kinh tế học, người đàn ông giải thích giá trị của vốn xã hội.",
+    "Nghe định nghĩa vốn xã hội và kết quả khi niềm tin được củng cố.",
+    "Vốn xã hội đo mức độ tin cậy giữa các thành viên, giúp giảm chi phí phát sinh do ngờ vực.",
+    "Người đàn ông cho rằng vốn xã hội rất quan trọng đối với tăng trưởng kinh tế.",
+    "Niềm tin giúp giảm thủ tục không cần thiết và tăng hiệu quả, lợi nhuận toàn xã hội.",
+    "중요한 지표 là chỉ số quan trọng, 경제 성장의 원동력 là động lực tăng trưởng kinh tế.",
+    "이처럼 tổng kết lập luận, 매우 중요합니다 khẳng định mức độ quan trọng.",
+    "사회적 자본은 경제 성장의 원동력이 된다는 점에서 매우 중요합니다. Nghĩa là vốn xã hội rất quan trọng vì là động lực tăng trưởng kinh tế.",
+    "Chọn phương án một vì người nói trực tiếp khẳng định giá trị quan trọng của vốn xã hội.",
+    "Phương án một nói đánh giá cao giá trị, phù hợp câu kết. Phương án hai nói xem xét cách vận dụng, không có. Phương án ba nói cảnh giác với niềm tin mù quáng, trái ý. Phương án bốn nói lo ngại tác động, cũng trái ý.",
+    "Phương án hai gần chủ đề nhưng bài chỉ giải thích lợi ích, không xem xét phương án sử dụng.",
+    "Không chọn phương án hai vì không có đề xuất cách ứng dụng. Không chọn ba và bốn vì người nói nhấn mạnh lợi ích.",
+    "Bẫy chính là nhầm phần giải thích tác động với thái độ lo ngại.",
+    "Có thể nhầm vì bài nhắc các chi phí do thiếu tin cậy trước khi nêu lợi ích.",
+    "Rủi ro vừa phải nếu bỏ qua câu tổng kết thể hiện lập trường.",
+    "Người nói kết luận vốn xã hội có vai trò gì với tăng trưởng?",
+    "Nếu câu kết khen vai trò và giá trị, chọn ý đánh giá cao.",
+    "Tìm định nghĩa, nghe chuỗi hệ quả rồi đối chiếu câu kết.",
+    "Nghe nhanh câu cuối để nhận ra nhận định khái quát.",
+    "경제적 가치 nghĩa là giá trị kinh tế. 수익성 nghĩa là khả năng sinh lợi.",
+    "Chủ thể được đánh giá là vốn xã hội, phạm vi là tăng trưởng toàn xã hội.",
+    "Tránh suy ra thái độ tiêu cực từ việc nhắc đến chi phí và bất tín.",
+    "Vốn xã hội được trình bày như một nguồn lực có ích cho kinh tế.",
+    "Gặp câu tổng kết về vai trò tích cực, chọn nhận định đánh giá cao.",
+    "Một cuộc phỏng vấn giải thích vì sao niềm tin giữa thành viên có ích cho nền kinh tế.",
+    "Bài không nêu ngoại lệ; người nói nhấn mạnh vốn xã hội là động lực tăng trưởng kinh tế.",
+    "Ôn lại: vốn xã hội tạo niềm tin, giảm chi phí và thúc đẩy tăng trưởng."
+   ],
+   "options": [
+    "Đánh giá cao giá trị của vốn xã hội, đúng vì người nói gọi nó là động lực tăng trưởng và rất quan trọng.",
+    "Xem xét cách vận dụng vốn xã hội, sai vì không bàn kế hoạch sử dụng cụ thể.",
+    "Cảnh giác với việc tin tưởng tuyệt đối vào vốn xã hội, sai vì người nói nêu lợi ích chứ không cảnh báo.",
+    "Lo ngại ảnh hưởng của vốn xã hội, sai vì kết luận khẳng định vai trò tích cực."
+   ],
+   "traps": [
+    "",
+    "Nhầm đánh giá giá trị với bàn cách vận dụng",
+    "Gán ý cảnh giác thay cho khẳng định lợi ích",
+    "Đọc vai trò tích cực thành mối lo ngại"
+   ],
+   "evidence": "사회적 자본은 경제 성장의 원동력이 된다는 점에서 매우 중요합니다"
+  },
+  {
+   "n": 49,
+   "source": "남자: 여러분은 사법 재판에서 가장 중요한 건 무엇이라고 생각하시나요? 아마도 공정함을 꼽을 것입니다. 많은 국가들이 이 공정함이라는 원칙을 수호하기 위해 심급 제도를 시행하고 있는데요. 이는 한 사건에 대해 서로 다른 급의 법원에서 재판을 받을 수 있도록 보장하는 제도입니다. 만약 하급심의 법관이 법을 잘못 해석했거나, 판결이 부당하다고 판단하면 누구나 이 제도를 통해 상급 법원에 다시 재판을 청구할 수 있지요. 하지만 이 과정에는 많은 시간과 인적 자원이 소요되는 것이 사실입니다. 그래서 일부에서는 재판의 신속성을 위해 제도를 간소화하자는 목소리도 있습니다. 그럼에도 불구하고 심급 제도는 법 앞의 공정함을 실현하도록 한다는 점에서 반드시 필요한 제도라 할 수 있습니다.",
+   "choices": [
+    "이 제도는 재판의 신속성을 목적으로 한다.",
+    "이 제도는 많은 국가에서 시행을 앞두고 있다.",
+    "이 제도는 특정 사건에 한해 제한적으로 적용된다.",
+    "이 제도는 상급 법원에 재판을 청구할 권리를 보장한다."
+   ],
+   "correct": 4,
+   "shared": [
+    50
+   ],
+   "items": [
+    "Dạng bài hỏi nội dung được người nói nêu về chế độ thẩm cấp.",
+    "Chọn nhận định đúng về quyền yêu cầu xét xử lại ở tòa cấp trên.",
+    "Bài nói về tính công bằng trong xét xử và chế độ thẩm cấp.",
+    "Người nói nêu mục tiêu công bằng, giải thích cơ chế rồi nhắc chi phí thời gian và nhân lực.",
+    "Chú ý ai có thể yêu cầu tòa cấp trên xét xử lại và trong trường hợp nào.",
+    "Nếu cho rằng cách hiểu luật sai hoặc phán quyết bất công, bất kỳ ai cũng có thể yêu cầu xét xử lại ở cấp trên.",
+    "Chế độ này bảo đảm quyền yêu cầu xét xử lại tại tòa cấp trên.",
+    "Quá trình xét xử lại cần nhiều thời gian và nguồn lực, khiến có đề nghị đơn giản hóa.",
+    "누구나 nghĩa là bất kỳ ai. 상급 법원에 다시 재판을 청구하다 là yêu cầu xét xử lại ở tòa cấp trên.",
+    "만약 nêu điều kiện giả định, 누구나 nhấn mạnh phạm vi chủ thể rộng.",
+    "누구나 이 제도를 통해 상급 법원에 다시 재판을 청구할 수 있지요. Nghĩa là bất kỳ ai cũng có thể yêu cầu xét xử lại ở tòa cấp trên qua chế độ này.",
+    "Chọn phương án bốn vì lời thoại nói rõ quyền yêu cầu tòa cấp trên xét xử lại.",
+    "Phương án một gán mục tiêu tăng tốc, nhưng hệ thống nhằm bảo vệ công bằng. Phương án hai nói sắp triển khai, trong khi nhiều nước đã áp dụng. Phương án ba giới hạn ở một số vụ, không được nêu. Phương án bốn khớp quyền yêu cầu xét xử lại ở cấp trên.",
+    "Phương án một gần vì bài nhắc tốc độ, nhưng đó là lý do một số người muốn đơn giản hóa.",
+    "Loại phương án một vì tốc độ không phải mục đích. Loại hai vì đã 시행 ở nhiều nước. Loại ba vì điều kiện nói về sai luật hoặc phán quyết bất công, không phải giới hạn loại vụ.",
+    "Bẫy là nhầm lời đề nghị rút ngắn thời gian với mục đích của chế độ.",
+    "Nhắc đến việc đơn giản hóa có thể khiến người nghe gán nhầm mục tiêu cho hệ thống.",
+    "Rủi ro vừa phải nếu không phân biệt quan điểm được dẫn với kết luận của người nói.",
+    "Ai có thể yêu cầu xét xử lại ở tòa cấp trên?",
+    "Nếu lời thoại có 누구나 và quyền 청구하다, chọn ý bảo đảm quyền yêu cầu.",
+    "Nghe mục đích, điều kiện áp dụng, chủ thể và hệ quả riêng biệt.",
+    "Bắt từ khóa 누구나 cùng cụm 상급 법원에 재판을 청구하다.",
+    "심급 제도 là chế độ xét xử qua các cấp. 신속성 là tính nhanh chóng.",
+    "Chủ thể là bất kỳ ai trong điều kiện nêu ra, nơi yêu cầu là tòa cấp trên.",
+    "Tránh biến đề xuất của một số người thành mục tiêu chính thức của chế độ.",
+    "Chế độ thẩm cấp cho phép yêu cầu xét xử ở cấp cao hơn để bảo vệ công bằng.",
+    "Phân biệt quyền được bảo đảm với lợi ích hoặc đề xuất được nhắc kèm.",
+    "Một người bất đồng với phán quyết có thể yêu cầu xét xử lại ở cấp cao hơn.",
+    "Quyền này gắn với nhận định luật bị hiểu sai hoặc phán quyết bất công.",
+    "Ôn lại: 누구나 có thể yêu cầu tòa cấp trên xét xử lại khi có căn cứ nêu trong bài."
+   ],
+   "options": [
+    "Chế độ nhằm làm cho xét xử nhanh hơn, sai vì tăng tốc chỉ là lý do một số người đề xuất đơn giản hóa.",
+    "Nhiều nước sắp bắt đầu áp dụng chế độ, sai vì bài nói nhiều nước đang thực hiện.",
+    "Chỉ một số vụ án nhất định được áp dụng, sai vì không có giới hạn kiểu vụ án được nêu.",
+    "Chế độ bảo đảm quyền yêu cầu xét xử lại tại tòa cấp trên, đúng theo lời thoại."
+   ],
+   "traps": [
+    "Nhầm đề xuất tăng tốc thành mục tiêu của chế độ",
+    "Nhầm đang áp dụng thành sắp triển khai",
+    "Tự thêm giới hạn loại vụ án",
+    ""
+   ],
+   "evidence": "누구나 이 제도를 통해 상급 법원에 다시 재판을 청구할 수 있지요"
+  },
+  {
+   "n": 50,
+   "source": "남자: 여러분은 사법 재판에서 가장 중요한 건 무엇이라고 생각하시나요? 아마도 공정함을 꼽을 것입니다. 많은 국가들이 이 공정함이라는 원칙을 수호하기 위해 심급 제도를 시행하고 있는데요. 이는 한 사건에 대해 서로 다른 급의 법원에서 재판을 받을 수 있도록 보장하는 제도입니다. 만약 하급심의 법관이 법을 잘못 해석했거나, 판결이 부당하다고 판단하면 누구나 이 제도를 통해 상급 법원에 다시 재판을 청구할 수 있지요. 하지만 이 과정에는 많은 시간과 인적 자원이 소요되는 것이 사실입니다. 그래서 일부에서는 재판의 신속성을 위해 제도를 간소화하자는 목소리도 있습니다. 그럼에도 불구하고 심급 제도는 법 앞의 공정함을 실현하도록 한다는 점에서 반드시 필요한 제도라 할 수 있습니다.",
+   "choices": [
+    "제도의 새로운 변화를 기대하고 있다.",
+    "제도의 필요성과 의의를 강조하고 있다.",
+    "제도의 개선 방향에 적극 동의하고 있다.",
+    "제도의 확대 적용을 강력하게 주장하고 있다."
+   ],
+   "correct": 2,
+   "shared": [
+    49
+   ],
+   "items": [
+    "Dạng bài: Nghe hiểu ý chính của bài thuyết trình ngắn.",
+    "Yêu cầu cụ thể: Xác định thái độ của người nói về chế độ xét xử nhiều cấp.",
+    "Bối cảnh và chủ đề: Chế độ cho phép xét lại vụ án ở tòa cấp cao hơn.",
+    "Mạch thông tin: Nêu nguyên tắc công bằng, giải thích cơ chế, rồi nhắc hạn chế.",
+    "Điểm phải nghe hoặc đọc: Câu kết dùng “그럼에도 불구하고” để khẳng định giá trị chế độ.",
+    "Diễn giải từng ý: Có thể kháng cáo khi tòa cấp dưới giải thích luật sai hoặc xử bất công.",
+    "Ý chính: Người nói nhấn mạnh chế độ xét xử nhiều cấp là cần thiết.",
+    "Chi tiết phụ: Quy trình xét xử lại tiêu tốn nhiều thời gian và nhân lực.",
+    "Từ khóa và cách diễn đạt lại: “반드시 필요한” nghĩa là nhất thiết cần thiết, tương ứng với nhấn mạnh tính cần thiết.",
+    "Tín hiệu ngôn ngữ: “하지만” nêu hạn chế, còn “그럼에도 불구하고” dẫn đến kết luận bảo vệ chế độ.",
+    "“그럼에도 불구하고 심급 제도는 법 앞의 공정함을 실현하도록 한다는 점에서 반드시 필요한 제도라 할 수 있습니다.” Nghĩa là dù vậy, chế độ nhiều cấp là cần thiết để thực hiện công bằng trước pháp luật.",
+    "Chọn ý nhấn mạnh sự cần thiết và ý nghĩa của chế độ vì người nói kết luận rằng chế độ này nhất thiết cần có.",
+    "Lựa chọn ① nói mong chờ thay đổi mới, nhưng không có lời nào thể hiện kỳ vọng đó. ② nói nhấn mạnh sự cần thiết và ý nghĩa, khớp câu kết. ③ nói đồng tình tích cực với cải cách, trong khi chỉ nhắc có người đề xuất giản lược. ④ nói chủ trương mở rộng áp dụng, điều này không được đề cập.",
+    "Phương án gần đúng là lựa chọn ③ vì bài có nhắc ý kiến cải cách, nhưng đó là quan điểm của một số người khác.",
+    "Loại ① vì không có mong đợi thay đổi. Loại ③ vì người nói không tán thành việc đơn giản hóa. Loại ④ vì không bàn chuyện mở rộng phạm vi.",
+    "Bẫy của câu là nhầm ý kiến đề nghị giản lược với lập trường kết luận của người nói.",
+    "Dễ nhầm vì phần nói về tốn thời gian và nhân lực xuất hiện trước kết luận ủng hộ chế độ.",
+    "Mức độ rủi ro: Vừa, nếu chỉ chú ý hạn chế mà bỏ qua câu kết.",
+    "Câu tự kiểm: Sau khi nêu hạn chế, người nói kết luận chế độ này có cần thiết không?",
+    "Điều kiện loại bẫy: Xác định ai đưa ra đề nghị giản lược và ai khẳng định kết luận cuối.",
+    "Các bước giải: Nhận diện chủ đề, nghe tín hiệu chuyển ý, rồi đối chiếu kết luận với lựa chọn.",
+    "Cách xử lý nhanh: Tập trung vào “그럼에도 불구하고” và cụm “반드시 필요한 제도”.",
+    "Từ chưa biết: “심급 제도” là chế độ xét xử qua nhiều cấp tòa án.",
+    "So sánh chủ thể hành động phạm vi: Một số người đề xuất giản lược, còn người nói nhấn mạnh sự cần thiết của chế độ.",
+    "Lỗi cần tránh: Không gán đề xuất của một số người thành quan điểm của người nói.",
+    "Bài học chính: Câu kết thường thể hiện lập trường chính sau khi trình bày cả lợi ích và hạn chế.",
+    "Quy tắc áp dụng lại: Khi nghe cấu trúc nhượng bộ, chú ý mệnh đề theo sau vì thường nêu trọng tâm.",
+    "Câu tương tự: Một chính sách có bất tiện, nhưng vẫn cần thiết để bảo đảm quyền lợi công dân.",
+    "Ngoại lệ: Không suy ra rằng người nói phản đối mọi cải cách, vì bài chỉ khẳng định chế độ hiện tại là cần thiết.",
+    "Tóm tắt ôn tập: Người nói công nhận chi phí thời gian và nhân lực, nhưng nhấn mạnh ý nghĩa công bằng của chế độ xét xử nhiều cấp."
+   ],
+   "options": [
+    "Mong đợi những thay đổi mới của chế độ, sai vì bài không nói đến kỳ vọng thay đổi.",
+    "Nhấn mạnh sự cần thiết và ý nghĩa của chế độ, đúng vì câu kết khẳng định chế độ là cần thiết để thực hiện công bằng.",
+    "Tích cực đồng tình với hướng cải thiện chế độ, sai vì đề xuất giản lược chỉ được nêu như quan điểm của một số người.",
+    "Mạnh mẽ chủ trương mở rộng phạm vi áp dụng, sai vì bài không đề cập việc mở rộng phạm vi."
+   ],
+   "traps": [
+    "Không có bẫy nổi bật ở lựa chọn này.",
+    "",
+    "Nhầm ý kiến của một số người với lập trường của người nói.",
+    "Tự suy diễn thêm đề xuất mở rộng phạm vi."
+   ],
+   "evidence": "반드시 필요한 제도라 할 수 있습니다"
+  }
+ ],
+ "groups": [
+  [
+   "Tranh tình huống",
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   "Biểu đồ",
+   [
+    3
+   ]
+  ],
+  [
+   "Lời đáp tiếp theo",
+   [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  ],
+  [
+   "Hành động tiếp theo",
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  [
+   "Chi tiết đoạn ngắn",
+   [
+    13,
+    14,
+    15,
+    16
+   ]
+  ],
+  [
+   "Quan điểm và ý chính",
+   [
+    17,
+    18,
+    19,
+    20,
+    21,
+    25,
+    31,
+    37,
+    41
+   ]
+  ],
+  [
+   "Đối chiếu nội dung",
+   [
+    22,
+    24,
+    26,
+    28,
+    30,
+    34,
+    36,
+    38,
+    40,
+    42,
+    45,
+    47,
+    49
+   ]
+  ],
+  [
+   "Hành động giao tiếp",
+   [
+    23,
+    35
+   ]
+  ],
+  [
+   "Mục đích nói",
+   [
+    27
+   ]
+  ],
+  [
+   "Vai trò người nói",
+   [
+    29
+   ]
+  ],
+  [
+   "Thái độ tranh luận",
+   [
+    32
+   ]
+  ],
+  [
+   "Chủ đề bài nói",
+   [
+    33
+   ]
+  ],
+  [
+   "Ngữ cảnh bài nói",
+   [
+    39
+   ]
+  ],
+  [
+   "Nội dung và lập luận",
+   [
+    43,
+    44
+   ]
+  ],
+  [
+   "Thái độ và cách trình bày",
+   [
+    46,
+    48,
+    50
+   ]
+  ]
+ ]
+}

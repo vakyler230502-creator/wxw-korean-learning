@@ -1,23 +1,470 @@
+import {addPractice} from './supplement.js';
+import * as pdfjs from './vendor/pdf.min.mjs';
+pdfjs.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs';
 
-const stateKey='topik-pro-live-v1'; let state=JSON.parse(localStorage.getItem(stateKey)||'{}'); state.attempts=state.attempts||{}; state.history=state.history||[]; const save=()=>localStorage.setItem(stateKey,JSON.stringify(state));
-let items=[], meta={}, review={}, session=null, selectedPosition=1, filter='all'; const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
-const label={R:'Đọc',L:'Nghe',W:'Viết'}; const go=id=>{all('.page').forEach(p=>p.classList.toggle('active',p.id===id));all('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='home')renderHome();if(id==='position')renderPositions();if(id==='group')renderGroup();if(id==='wrong')renderWrong();if(id==='library')renderLibrary();if(id==='review')renderReview();window.scrollTo({top:0,behavior:'smooth'})};
-all('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page)); all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-function attempts(q){return state.attempts[q.item_id]||[]} function record(q,correct){state.attempts[q.item_id]??=[];state.attempts[q.item_id].push({correct,at:Date.now()});save()}
-function sectionPool(sec){return items.filter(x=>x.section===sec)} function positionPool(sec,pos){return items.filter(x=>x.section===sec && Number(x.question_number)===Number(pos))}
-function renderHome(){$('countR').textContent=sectionPool('R').length;$('countL').textContent=sectionPool('L').length;$('countW').textContent=sectionPool('W').length;$('dataStatus').textContent=`${meta.total_items||items.length} câu · dữ liệu local`}
-function renderPositions(){const sec=$('skill').value; const max=sec==='W'?4:50; $('positionGrid').replaceChildren();for(let p=1;p<=max;p++){const pool=positionPool(sec,p);if(!pool.length)continue;const b=document.createElement('button');b.className='position'+(p===selectedPosition?' active':'');b.innerHTML=`<strong>Câu ${p}</strong><small>${pool.length} mẫu</small>`;b.onclick=()=>{selectedPosition=p;renderPositions()};$('positionGrid').append(b)}$('positionCount').textContent=`${[...new Set(sectionPool(sec).map(x=>x.question_number))].length} vị trí`;$('selectedPosition').textContent=`${label[sec]} · Câu ${selectedPosition}`;const pool=positionPool(sec,selectedPosition);$('positionSummary').textContent=`Có ${pool.length} bài trong vị trí này. Nội dung tự biên soạn theo ma trận TOPIK.`}
-function renderGroup(){const sec=$('groupSkill').value; const max=sec==='W'?4:50;$('groupPositions').replaceChildren();for(let p=1;p<=max;p++){if(!positionPool(sec,p).length)continue;const l=document.createElement('label');l.className='check-item';l.innerHTML=`<input type="checkbox" value="${p}" ${p<=3?'checked':''}> Câu ${p}`;$('groupPositions').append(l)}}
-function deckCards(sec){return meta.decks.filter(d=>d.section===sec)}
-function renderLibrary(){const q=$('librarySearch').value.toLocaleLowerCase('vi');$('libraryDecks').replaceChildren();for(const d of meta.decks){if(filter!=='all'&&d.section!==filter)continue;if(q&&!d.title.toLocaleLowerCase('vi').includes(q))continue;const c=document.createElement('article');c.className='card';const count=items.filter(x=>x.deck_id===d.id).length;c.innerHTML=`<div class="icon">${d.section==='L'?'🎧':d.section==='R'?'📖':'✍️'}</div><h3>${d.title}</h3><p class="muted">${label[d.section]} · ${count} câu${d.section==='L'?' · TXT WXW':''}</p><button class="btn">Mở đề →</button>`;c.querySelector('button').onclick=()=>launch(items.filter(x=>x.deck_id===d.id),d.title);$('libraryDecks').append(c)}}
-function renderReview(){const s=review.summary||{};$('reviewOk').textContent=s.ok??0;$('reviewMinor').textContent=s.minor??0;$('reviewMajor').textContent=s.major??0;$('reviewList').replaceChildren();for(const x of (review.issues||[])){const c=document.createElement('article');c.className='card '+(x.severity==='major'?'review-major':x.severity==='minor'?'review-minor':'review-ok');c.innerHTML=`<strong>${x.severity.toUpperCase()} · ${x.section} · ${x.file} · câu ${x.question_number}</strong><p>${x.issue}</p><p class="muted"><b>Đề xuất:</b> ${x.fix||'Không cần sửa.'}</p>`;$('reviewList').append(c)}}
-function renderWrong(){const wrong=items.filter(x=>attempts(x).some(a=>!a.correct));$('wrongCount').textContent=wrong.length;$('wrongList').textContent=wrong.length?wrong.slice(0,20).map(x=>`${label[x.section]} · ${x.deck_title} · câu ${x.question_number}`).join(' · '):'Chưa có câu sai.'}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function launch(pool,title){if(!pool.length)return;session={pool,idx:0,answers:Array(pool.length).fill(null),checked:Array(pool.length).fill(false),title};go('session');renderSession()}
-function renderSession(){const s=session,q=s.pool[s.idx];$('sessionTitle').textContent=s.title;$('sessionType').textContent=label[q.section];$('sessionMeta').textContent=`${q.deck_title} · ${q.type_id} · câu ${q.question_number}`;$('sessionProgress').textContent=`${s.idx+1}/${s.pool.length}`;$('sessionBar').style.width=((s.idx+1)/s.pool.length*100)+'%';$('sessionQuestion').textContent=q.prompt||q.task?.prompt||'Đọc nội dung và chọn đáp án phù hợp.';$('sessionMedia').replaceChildren();const stim=q.stimulus||{};if(q.section==='L'&&q.audio?.text){const wrap=document.createElement('div');wrap.innerHTML='<button class="btn ghost">🔊 Đọc mẫu</button><button class="btn ghost" style="margin-left:8px">Hiện kịch bản</button><div class="audio-script" hidden></div>';const speak=wrap.querySelector('button');const reveal=wrap.querySelectorAll('button')[1];const script=wrap.querySelector('div');script.textContent=q.audio.text;speak.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q.audio.text);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u)};reveal.onclick=()=>{script.hidden=!script.hidden;reveal.textContent=script.hidden?'Hiện kịch bản':'Ẩn kịch bản'};$('sessionMedia').append(wrap)}else if(q.section==='W'&&q.task){const box=document.createElement('div');box.className='audio-script';box.textContent=(q.task.text_before||'')+'\\n\\n[Điền câu trả lời ở ô bên dưới]\\n\\n'+(q.task.text_after||'')+'\\n\\n'+((q.task.requirements||[]).join('\\n'));$('sessionMedia').append(box)}else if(stim.text){const p=document.createElement('div');p.className='audio-script';p.textContent=stim.text;$('sessionMedia').append(p)}
-const textMode=q.section==='W'||!q.response?.options?.length;$('sessionText').hidden=!textMode;$('sessionText').value=s.answers[s.idx]||'';$('sessionOptions').replaceChildren();if(!textMode){for(const o of q.response.options){const b=document.createElement('button');b.className='option'+(s.answers[s.idx]===o.id?' selected':'')+(s.checked[s.idx]?(o.id===q.response.answer?' correct':s.answers[s.idx]===o.id?' wrong':''):'');b.textContent=`${o.id}. ${o.text}`;b.disabled=s.checked[s.idx];b.onclick=()=>{s.answers[s.idx]=o.id;renderSession()};$('sessionOptions').append(b)}}$('sessionText').oninput=e=>{s.answers[s.idx]=e.target.value};const show=s.checked[s.idx];$('sessionFeedback').hidden=!show;$('sessionFeedback').textContent=show?(q.feedback?.explanation||q.answer_key?.sample_answer||'Đã kiểm tra.') :'';$('numbers').replaceChildren();s.pool.forEach((x,i)=>{const b=document.createElement('button');b.className=(s.answers[i]?'done ':'')+(i===s.idx?'current':'');b.textContent=i+1;b.onclick=()=>{s.idx=i;renderSession()};$('numbers').append(b)});$('prev').disabled=s.idx===0;$('next').disabled=s.idx===s.pool.length-1;$('check').disabled=!s.answers[s.idx]||show;$('check').onclick=()=>{s.checked[s.idx]=true;record(q,s.answers[s.idx]===q.response?.answer);renderSession()}}
-function finish(){const s=session;let right=0;s.pool.forEach((q,i)=>{if(q.response?.answer&&s.answers[i]===q.response.answer)right++;if(q.response?.answer&&!s.checked[i])record(q,s.answers[i]===q.response.answer)});state.history.unshift({title:s.title,right,total:s.pool.length,date:new Date().toISOString()});save();$('summaryTitle').textContent=s.title+' · Hoàn thành';$('summaryRight').textContent=`${right}/${s.pool.length}`;$('summaryRate').textContent=Math.round(right/s.pool.length*100)+'%';$('summaryDetails').textContent='Đã lưu tiến độ trên thiết bị. Mở phần Ôn câu sai để luyện lại.';go('summary')}
-function pick(sec,amount){const a=shuffle(sectionPool(sec));return a.slice(0,Number(amount)||10)}
-$('skill').onchange=()=>{selectedPosition=1;renderPositions()};$('groupSkill').onchange=renderGroup;$('librarySearch').oninput=renderLibrary;all('[data-filter]').forEach(b=>b.onclick=()=>{all('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;renderLibrary()});$('startPosition').onclick=()=>launch(shuffle(positionPool($('skill').value,selectedPosition)).slice(0,Number($('amount').value)),$('selectedPosition').textContent);$('startGroup').onclick=()=>{const sec=$('groupSkill').value;const ps=all('#groupPositions input:checked').map(x=>Number(x.value));launch(shuffle(items.filter(x=>x.section===sec&&ps.includes(Number(x.question_number)))).slice(0,Number($('groupAmount').value)),'Luyện nhóm · '+label[sec])};$('startMock').onclick=()=>launch(pick($('mockSkill').value,$('mockAmount').value),'Thi thử · '+label[$('mockSkill').value]);$('startWrong').onclick=()=>launch(shuffle(items.filter(x=>attempts(x).some(a=>!a.correct))),'Ôn câu sai');$('prev').onclick=()=>{if(session.idx>0){session.idx--;renderSession()}};$('next').onclick=()=>{if(session.idx<session.pool.length-1){session.idx++;renderSession()}};$('submit').onclick=finish;$('exit').onclick=()=>go('home');
-Promise.all([fetch('data/questions.json').then(r=>r.json()),fetch('data/meta.json').then(r=>r.json()),fetch('data/review.json').then(r=>r.json())]).then(([q,m,rv])=>{items=q.items;meta=m;review=rv;renderHome();renderPositions();renderGroup();renderLibrary();renderReview()}).catch(e=>{$('dataStatus').textContent='Lỗi tải dữ liệu';console.error(e)});
+const $ = selector => document.querySelector(selector);
+const viewer = $('#pdfViewer');
+const audio = $('#audio');
+const player = $('#playAudio');
+const labels = ['', '①', '②', '③', '④'];
+const times = { listening: 3600, reading: 4200, writing: 3000 };
+const round = Number(new URLSearchParams(location.search).get('ky'));
+if (![35,36,37,41,47,52,60,64,83,91,102].includes(round)) location.replace('./');
+const dir = './data/'+round+'/';
+const storageKey = 'topik-round-'+round+'-v1';
+document.title = 'TOPIK II · Kỳ ' + round;
+$('.brand span').textContent = 'Kỳ ' + round;
+const state = {
+  section: 'listening', current: 51,
+  zoom: { listening: 100, reading: 100, writing: 100 },
+  answers: { listening: {}, reading: {} }, writing: {}, submitted: {},
+  remaining: { ...times }, timer: null,
+};
+let data, zones, activeDocument, currentView = 0;
+let storageOK = true;
 
+function load() {
+  try {
+    const old = JSON.parse(localStorage.getItem(storageKey));
+    if (!old) return;
+    if (Object.hasOwn(times, old.section)) state.section = old.section;
+    for (const key of Object.keys(times)) {
+      const value = old.remaining?.[key] ?? (key === state.section ? old.seconds : null);
+      if (Number.isFinite(value) && value >= 0) state.remaining[key] = value;
+      const z = old.zoom?.[key];
+      if (Number.isInteger(z) && z >= 40 && z <= 200) state.zoom[key] = z;
+    }
+    for (const key of ['reading', 'listening']) state.answers[key] = old.answers?.[key] || {};
+    state.submitted = old.submitted || {};
+    state.writing = old.writing || {};
+    if ([51,52,53,54].includes(old.current)) state.current = old.current;
+  } catch { storageOK = false; }
+}
+
+function save() {
+  const { answers, writing, submitted, section, current, remaining } = state;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({
+      answers, writing, submitted, section, current, remaining, seconds: remaining[section], zoom: state.zoom
+    }));
+    storageOK = true;
+  } catch { storageOK = false; }
+}
+
+function updateClock() {
+  const s = state.remaining[state.section];
+  $('#clock').textContent = [Math.floor(s / 60), s % 60].map(v => String(v).padStart(2, '0')).join(':');
+  $('#startTimer').textContent = state.timer ? 'Tạm dừng' : s < times[state.section] ? 'Tiếp tục' : 'Bắt đầu';
+  $('#startTimer').disabled = s === 0;
+}
+function updateProgress() {
+  const writing = state.section === 'writing';
+  const count = writing ? Object.values(state.writing).filter(v => v.trim()).length
+    : Object.keys(state.answers[state.section]).length;
+  $('#progress').textContent = count + ' / ' + (writing ? 4 : 50);
+  if (writing) {
+    const n = state.current;
+    const range = n === 53 ? ' · 200–300' : n === 54 ? ' · 600–700' : '';
+    const content = $('#writingInput').value.normalize('NFC').trim().replace(/\r?\n/g,'');
+    $('#writingCount').textContent = Array.from(content).length + range + ' ký tự';
+    $('#saveStatus').textContent = storageOK ? 'Tự lưu trên máy' : 'Không lưu được trong trình duyệt';
+  }
+}
+function pauseTimer() {
+  clearInterval(state.timer);
+  state.timer = null;
+  updateClock();
+}
+function toggleTimer() {
+  if (state.timer) return pauseTimer();
+  const section = state.section;
+  const end = Date.now() + state.remaining[section] * 1000;
+  state.timer = setInterval(() => {
+    state.remaining[section] = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    updateClock();
+    save();
+    if (!state.remaining[section]) result();
+  }, 1000);
+  updateClock();
+}
+
+function selectAnswer(button) {
+  const { question, option } = button.dataset;
+  const answers = state.answers[state.section];
+  if (Number(answers[question]) === Number(option)) delete answers[question];
+  else answers[question] = Number(option);
+  for (const b of viewer.querySelectorAll('[data-question="' + question + '"]')) {
+    markAnswer(b, answers);
+  }
+  save();
+  updateProgress();
+}
+function markAnswer(button, answers) {
+  const chosen = Number(answers[button.dataset.question]) === Number(button.dataset.option);
+  button.classList.toggle('selected', chosen);
+  button.setAttribute('aria-pressed', String(chosen));
+}
+function answerButton(z, rect) {
+  const button = document.createElement('button');
+  button.className = 'answer-zone';
+  button.dataset.question = z.question;
+  button.dataset.option = z.option;
+  button.setAttribute('aria-label', 'Câu ' + z.question + ', đáp án ' + z.option);
+  // The page image and the hit boxes use the same normalized PDF rectangle.
+  button.style.left = (z.x - rect.left) / rect.width * 100 + '%';
+  button.style.top = (z.y - rect.top) / rect.height * 100 + '%';
+  button.style.width = z.w / rect.width * 100 + '%';
+  button.style.height = z.h / rect.height * 100 + '%';
+  markAnswer(button, state.answers[state.section]);
+  button.addEventListener('click', () => selectAnswer(button));
+  return button;
+}
+
+function pageRegions(section) {
+  if(section==='writing') return data.regions[state.current].map(([page,top,bottom])=>({page,top,height:bottom-top,left:.094,width:.812}));
+  const setup=data.sections[section];
+  return Array.from({length:setup.pages},(_,i)=>({page:i+setup.start,top:.03,height:.94,left:.09,width:.82}));
+}
+function preparePage(doc, region, scale, section) {
+  const node = document.createElement('section');
+  node.className = 'pdf-page';
+  node.dataset.page = region.page;
+  node.style.aspectRatio = String(scale * region.width / region.height);
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-label', 'Trang ' + region.page);
+  node.append(canvas);
+  if(section==='reading')addPractice(node,round,region);
+  for (const zone of zones[section] || []) {
+    if (Number(zone.page) === region.page) node.append(answerButton(zone, region));
+  }
+  const info = { node, doc, region, canvas, revision: 0, width: 0 };
+  pages.set(node, info);
+  return node;
+}
+
+// Reserve space for the entire document but keep high-resolution canvases
+// only for the visible pages and their neighbours.
+const pages = new Map();
+const visible = new Set();
+function discard(info) {
+  info.revision++;
+  info.task?.cancel();
+  info.task = null;
+  info.width = 0;
+  info.canvas.width = info.canvas.height = 0;
+  delete info.node.dataset.ready;
+}
+async function paint(info) {
+  const { doc, node, region } = info;
+  const cssWidth = node.clientWidth;
+  if (!cssWidth) return;
+  const ratio = Math.min(3, Math.max(1.5, window.devicePixelRatio || 1));
+  const width = Math.min(3456, Math.ceil(cssWidth * ratio));
+  if (info.width === width) return;
+  info.width = width;
+  const revision = ++info.revision;
+  info.task?.cancel();
+  try {
+    const page = await doc.getPage(region.page);
+    if (revision !== info.revision) return;
+    const original = page.getViewport({scale: 1});
+    const viewport = page.getViewport({scale: width / (region.width * original.width)});
+    const next = document.createElement('canvas');
+    next.width = width;
+    next.height = Math.round(viewport.height * region.height);
+    next.setAttribute('aria-label', info.canvas.getAttribute('aria-label'));
+    const task = page.render({
+      canvasContext: next.getContext('2d', {alpha: false}), viewport,
+      transform: [1, 0, 0, 1, -region.left * viewport.width, -region.top * viewport.height]
+    });
+    info.task = task;
+    await task.promise;
+    if (revision !== info.revision) return;
+    info.canvas.replaceWith(next);
+    info.canvas.width = info.canvas.height = 0;
+    info.canvas = next;
+    info.task = null;
+    node.dataset.ready = 'true';
+  } catch (err) {
+    if (revision === info.revision && err.name !== 'RenderingCancelledException') {
+      info.width = 0;
+      node.dataset.ready = 'error';
+      node.append(message('Không hiển thị được trang ' + region.page + '. Hãy tải lại đề.'));
+      console.error(err);
+    }
+  }
+}
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const info = pages.get(entry.target);
+    if (!info) continue;
+    if (entry.isIntersecting) {
+      visible.add(info);
+      paint(info);
+    } else if (visible.delete(info)) discard(info);
+  }
+}, {root: viewer, rootMargin: '450px 0px'});
+let redraw;
+let previousWidth = 0;
+let zoomAnchor;
+function syncZoom() {
+  const z = state.zoom[state.section];
+  viewer.style.setProperty('--paper-width', z + '%');
+  $('#zoomOut').disabled = z <= 40;
+  $('#zoomIn').disabled = z >= 200;
+  $('#zoomReset').textContent = z + '%';
+}
+function zoomTo(value, pointer) {
+  const z = Math.max(40, Math.min(200, value));
+  const current = state.zoom[state.section];
+  if (z === current) return;
+  // Scale the paper and the answer buttons together around the same point.
+  // Use a point on an actual page, so scrolling stays stable even late in the exam.
+  const bounds = viewer.getBoundingClientRect();
+  const x = pointer ? pointer.clientX - bounds.left : viewer.clientWidth / 2;
+  const y = pointer ? pointer.clientY - bounds.top : viewer.clientHeight / 2;
+  const point = bounds.top + y;
+  const page = Array.from(pages.keys()).find(node => node.getBoundingClientRect().bottom >= point)
+    || viewer.lastElementChild;
+  const before = page?.getBoundingClientRect();
+  state.zoom[state.section] = z;
+  syncZoom();
+  if (before?.height && before.width) {
+    const after = page.getBoundingClientRect();
+    // Retain the unrounded fraction across consecutive steps. Scroll offsets
+    // are rounded by the browser, which otherwise accumulates drift.
+    const reuse = zoomAnchor?.page === page && zoomAnchor.top === viewer.scrollTop &&
+      zoomAnchor.height === before.height && zoomAnchor.y === y;
+    const relY = reuse ? zoomAnchor.relY : Math.min(1, Math.max(0, (point - before.top) / before.height));
+    const relX = Math.min(1, Math.max(0, (bounds.left + x - before.left) / before.width));
+    viewer.scrollTop += after.top + relY * after.height - point;
+    viewer.scrollLeft += after.left - before.left + relX * (after.width - before.width);
+    zoomAnchor = { page, y, relY, height: after.height, top: viewer.scrollTop };
+  }
+  previousWidth = viewer.clientWidth;
+  clearTimeout(redraw);
+  redraw = setTimeout(() => visible.forEach(paint), 100);
+  save();
+}
+function setupZoom() {
+  const step = (n, pointer) => zoomTo(state.zoom[state.section] + n, pointer);
+  $('#zoomOut').addEventListener('click', () => step(-10));
+  $('#zoomIn').addEventListener('click', () => step(10));
+  $('#zoomReset').addEventListener('click', () => zoomTo(100));
+  viewer.addEventListener('wheel', event => {
+    if (!event.ctrlKey || !event.deltaY) return;
+    event.preventDefault();
+    step(event.deltaY > 0 ? -10 : 10, event);
+  }, {passive: false});
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey ||
+        event.target.matches('textarea, input, select, [contenteditable]') || $('#resultDialog').open) return;
+    if (!['+', '=', '-', '0'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === '0') zoomTo(100);
+    else step(event.key === '-' ? -10 : 10);
+  });
+}
+new ResizeObserver(() => {
+  const width = viewer.clientWidth;
+  if (width && previousWidth && width !== previousWidth) {
+    viewer.scrollTop *= width / previousWidth;
+  }
+  previousWidth = width;
+  clearTimeout(redraw);
+  redraw = setTimeout(() => visible.forEach(paint), 110);
+}).observe(viewer);
+function message(text) {
+  const p = document.createElement('p');
+  p.className = 'loading';
+  p.textContent = text;
+  return p;
+}
+function resetPages() {
+  zoomAnchor = null;
+  observer.disconnect();
+  for (const info of pages.values()) discard(info);
+  pages.clear();
+  visible.clear();
+  viewer.replaceChildren();
+}
+function displayPages() {
+  resetPages();
+  const section = state.section;
+  const { doc, scale } = activeDocument;
+  const list = pageRegions(section, doc.numPages);
+  const nodes = list.map(region => preparePage(doc, region, scale, section));
+  viewer.append(...nodes);
+  viewer.scrollLeft = (viewer.scrollWidth - viewer.clientWidth) / 2;
+  previousWidth = viewer.clientWidth;
+  const first = nodes.find(n => n.querySelector('.answer-zone')) || nodes[0];
+  viewer.scrollTop = first.getBoundingClientRect().top - viewer.getBoundingClientRect().top + viewer.scrollTop;
+  nodes.forEach(node => observer.observe(node));
+}
+async function openPdf(section) {
+  const id = ++currentView;
+  resetPages();
+  activeDocument?.doc.destroy();
+  activeDocument = null;
+  viewer.replaceChildren(message('Đang mở đề…'));
+  try {
+    const doc = await pdfjs.getDocument({url: dir+data.sections[section].pdf}).promise;
+    const base = (await doc.getPage(data.sections[section].start)).getViewport({scale: 1});
+    if (id !== currentView) return doc.destroy();
+    activeDocument = { doc, scale: base.width / base.height };
+    displayPages();
+  } catch (err) {
+    if (id === currentView) {
+      viewer.replaceChildren(message('Không mở được đề. ' + err.message));
+      console.error(err);
+    }
+  }
+}
+
+function showWritingQuestion(n) {
+  state.current = n;
+  const item = data.sections.writing.items[n];
+  $('#writingLabel').textContent = 'Câu ' + n + ' · ' + item.type + ' · ' + item.points + ' điểm';
+  $('#writingInput').value = state.writing[n] || '';
+  $('#writingInput').placeholder = n <= 52 ? 'Nhập ㉠ ở dòng đầu và ㉡ ở dòng thứ hai.' : 'Nhập bài làm của bạn…';
+  for (const b of $('#writingQuestions').children) {
+    b.setAttribute('aria-pressed', String(Number(b.dataset.number) === n));
+  }
+  $('#writingPanel').scrollTop = 0;
+  save();
+  updateProgress();
+}
+function setupWriting() {
+  for (const n of [51, 52, 53, 54]) {
+    const button = document.createElement('button');
+    button.textContent = 'Câu ' + n;
+    button.dataset.number = n;
+    button.addEventListener('click', () => {
+      if (n === state.current) return;
+      showWritingQuestion(n);
+      if (activeDocument) displayPages();
+    });
+    $('#writingQuestions').append(button);
+  }
+  $('#writingInput').addEventListener('input', event => {
+    state.writing[state.current] = event.target.value;
+    save();
+    updateProgress();
+  });
+}
+function updatePlayer() {
+  player.textContent = audio.paused ? '▶ Nghe' : 'Ⅱ Tạm dừng';
+  player.setAttribute('aria-pressed', String(!audio.paused));
+}
+function setSection(section) {
+  pauseTimer();
+  state.section = section;
+  history.replaceState(null,'','?ky='+round+'&phan='+section);
+  syncZoom();
+  const writing = section === 'writing';
+  $('#sectionPicker').value = section;
+  $('#appLayout').classList.toggle('writing-mode', writing);
+  $('#writingPanel').hidden = !writing;
+  player.hidden = section !== 'listening';
+  if (section === 'listening') {
+    if (!audio.hasAttribute('src')) audio.src = dir+'listening.mp3';
+  } else audio.pause();
+  if (writing) showWritingQuestion(state.current);
+  updatePlayer();
+  updateClock();
+  updateProgress();
+  save();
+  openPdf(section);
+}
+
+import {review} from './review.js?v=12';
+async function result() {
+  pauseTimer();
+  audio.pause();
+  const s=state.section, dialog=$('#resultDialog'),body=$('#resultBody');
+  const values={...(s==='writing'?state.writing:state.answers[s])};
+  $('#resultTitle').textContent='Kỳ '+round+' · '+$('#sectionPicker').selectedOptions[0].text;
+  body.replaceChildren(message('Đang mở lời giải…'));
+  dialog.showModal();
+  dialog.scrollTop=0;
+  try {
+    const bank=await readJSON(dir+s+'.json?ts='+Date.now());
+    if(!dialog.open || s!==state.section)return;
+    state.submitted[s]=true;
+    save();
+    review(body,bank,values,dir,data.sections[s],n=>{
+      dialog.close();
+      if(s==='writing'){showWritingQuestion(n);displayPages();}
+      else viewer.querySelector('[data-question="'+n+'"]')?.scrollIntoView({block:'center',inline:'center'});
+    });
+  } catch (err) {
+    console.error(err);body.replaceChildren(message('Không tải được lời giải. Bài làm vẫn còn trên trang. Hãy đóng rồi thử lại.'));
+  }
+}
+
+function focusMode(enabled) {
+  document.body.classList.toggle('exam-focus', enabled);
+  $('#focusTools').hidden = !enabled;
+  if (enabled) {
+    $('#focusTools').prepend(player);
+    viewer.focus({preventScroll: true});
+  } else {
+    $('#sectionPicker').after(player);
+    $('#fullscreen').focus({preventScroll: true});
+  }
+}
+async function enterFullscreen() {
+  focusMode(true);
+  try {
+    await document.documentElement.requestFullscreen({navigationUI: 'hide'});
+  } catch {
+    // Keep the exam fitted to the window if native fullscreen is unavailable.
+  }
+}
+async function exitFullscreen() {
+  if (document.fullscreenElement) await document.exitFullscreen();
+  if (document.body.classList.contains('exam-focus')) focusMode(false);
+}
+
+async function readJSON(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('HTTP ' + response.status + ' · ' + url);
+  return response.json();
+}
+async function init() {
+  data=await readJSON(dir+'paper.json');
+  zones=data.zones;
+  load();
+  const startSection = new URLSearchParams(location.search).get('phan');
+  if(Object.hasOwn(times,startSection))state.section=startSection;
+  setupZoom();
+  setupWriting();
+  $('#sectionPicker').addEventListener('change', e => setSection(e.target.value));
+  $('#startTimer').addEventListener('click', toggleTimer);
+  $('#submit').addEventListener('click', result);
+  $('#closeResult').addEventListener('click', () => $('#resultDialog').close());
+  $('#fullscreen').addEventListener('click', enterFullscreen);
+  $('#focusExit').addEventListener('click', exitFullscreen);
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && document.body.classList.contains('exam-focus')) focusMode(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.body.classList.contains('exam-focus') &&
+        !$('#resultDialog').open && !event.isComposing) exitFullscreen();
+  });
+  player.addEventListener('click', async () => {
+    try {
+      if (audio.paused) await audio.play();
+      else audio.pause();
+    } catch (error) {
+      if (error.name !== 'AbortError') player.textContent = 'Thử phát lại';
+    }
+  });
+  for (const event of ['play','pause','ended']) audio.addEventListener(event, updatePlayer);
+  setSection(state.section);
+}
+
+init().catch(err => {
+  viewer.replaceChildren(message('Không tải được dữ liệu đề. ' + err.message));
+  console.error(err);
+});

@@ -1,0 +1,573 @@
+{
+  "id": "TOPIK-II-096-B-odd-R38",
+  "language": "vi",
+  "correct": 1,
+  "points": 2,
+  "sources": [
+    {
+      "file": "reading.pdf",
+      "pdfPages": [
+        18,
+        19,
+        20
+      ],
+      "printedPages": [
+        14,
+        15,
+        16
+      ],
+      "role": "Đề Đọc kỳ 96, mã B 홀수형. Câu 38 ở trang in 16, trang PDF 20."
+    },
+    {
+      "file": "reading-answers.pdf",
+      "pdfPages": [
+        1
+      ],
+      "role": "Bảng đáp án Đọc kèm bộ đề. Câu 35–38 lần lượt là ③, ④, ③, ①."
+    }
+  ],
+  "instructions": "[35∼38] 다음을 읽고 글의 주제로 가장 알맞은 것을 고르십시오. (각 2점)",
+  "sentences": [
+    [
+      "국회는 다양한 세대의 국회 의원들로 구성되어야 한다.",
+      "Quốc hội cần có đại biểu thuộc nhiều thế hệ.",
+      "Mở bài nêu nguyên tắc đại diện đa thế hệ. Đuôi 어야 한다 cho biết tác giả đang nêu điều nên làm."
+    ],
+    [
+      "특히 청년 세대들은 새로운 기술이나 가치관을 빠르게 받아들여 사회 변화에 부합하는 정책을 제안할 수 있다.",
+      "Đặc biệt, người trẻ nhanh tiếp nhận công nghệ và các quan niệm giá trị mới nên có thể đề xuất chính sách phù hợp với biến chuyển xã hội.",
+      "특히 thu hẹp chủ đề vào người trẻ. 수 있다 nêu năng lực đề xuất, chưa nói kết quả thông qua."
+    ],
+    [
+      "또 취업 등 청년 정책에 적극적으로 목소리를 낼 수 있는 것도 청년 자신이다.",
+      "Chính người trẻ cũng là những người có thể tích cực lên tiếng về các chính sách dành cho mình, chẳng hạn vấn đề việc làm.",
+      "또 thêm lý do thứ hai. 자신 nhấn mạnh chính người trẻ cất tiếng. Việc làm chỉ là một ví dụ."
+    ],
+    [
+      "그런데 정치적 기반이 부족한 청년이 선거를 통해 국회에 진출하기란 쉽지 않다.",
+      "Tuy vậy, người trẻ thiếu nền tảng chính trị khó vào Quốc hội qua bầu cử.",
+      "그런데 chuyển từ lợi ích sang trở ngại. 기란 쉽지 않다 diễn tả điều khó thực hiện, chưa giao trách nhiệm khắc phục cho ai."
+    ],
+    [
+      "따라서 청년 국회 의원의 비율을 확보해 주는 등 청년들의 정치 활동을 보장할 필요가 있다.",
+      "Vì vậy, cần bảo đảm cơ hội hoạt động chính trị cho người trẻ, chẳng hạn bằng cách bảo đảm một tỷ lệ đại biểu Quốc hội trẻ.",
+      "따라서 nối trở ngại với kiến nghị. 등 đánh dấu một biện pháp ví dụ. Phần sau 등 nêu mục tiêu rộng hơn."
+    ]
+  ],
+  "options": [
+    [
+      "청년들이 국회에 활발하게 진출하도록 해야 한다.",
+      "Cần tạo điều kiện để người trẻ tham gia Quốc hội tích cực hơn."
+    ],
+    [
+      "청년 세대의 문제에 대해 정치권의 관심이 필요하다.",
+      "Giới chính trị cần quan tâm đến các vấn đề của thế hệ trẻ."
+    ],
+    [
+      "청년들이 제안하는 정책을 채택하는 비율을 높여야 한다.",
+      "Cần tăng tỷ lệ thông qua các chính sách do người trẻ đề xuất."
+    ],
+    [
+      "청년 정치인은 정치적 기반을 갖추기 위해 노력해야 한다.",
+      "Chính trị gia trẻ phải nỗ lực xây dựng nền tảng chính trị cho mình."
+    ]
+  ],
+  "levels": [
+    {
+      "name": "Hồ sơ câu 38",
+      "sections": [
+        {
+          "title": "Vì sao chọn ①?",
+          "intro": "Cần tạo điều kiện để người trẻ vào Quốc hội. Đây là cách giải quyết trực tiếp trở ngại tác giả nêu ở câu thứ tư.",
+          "items": [
+            [
+              1,
+              "Nhận dạng",
+              "Đọc hiểu TOPIK II · Nhóm 35–38 · 글의 주제. Cụm 주제로 가장 알맞은 yêu cầu chọn chủ đề được diễn đạt phù hợp nhất với toàn đoạn."
+            ],
+            [
+              2,
+              "Đề hỏi điều gì?",
+              "Hãy tìm điều tác giả muốn người đọc đồng ý. Bài có kiến nghị nên cần xác định cả đối tượng lẫn hành động được đề nghị. Một chi tiết có thật vẫn có thể trả lời sai câu hỏi."
+            ],
+            [
+              3,
+              "Chủ đề và bối cảnh",
+              "Từ đại diện các thế hệ trong Quốc hội, tác giả tập trung vào cơ hội tham chính của người trẻ. Chỉ cần hiểu vai trò của bầu cử. Đoạn văn không ấn định tỷ lệ hay mô tả một đạo luật cụ thể."
+            ],
+            [
+              4,
+              "Mạch lập luận",
+              "Nguyên tắc đại diện → hai lợi ích khi có người trẻ → rào cản bầu cử → kiến nghị bảo đảm cơ hội. Phương án ① nối được cả mở bài và kết bài."
+            ],
+            [
+              5,
+              "Điểm khó",
+              "Cần ghép hai câu cuối để hiểu một ý được diễn đạt lại. Cả ③ lẫn ④ đều dùng đúng từ trong đoạn nhưng thay quan hệ giữa các từ. Đây là nhận xét về thao tác đọc, chưa có số liệu về tỷ lệ thí sinh làm sai."
+            ]
+          ]
+        },
+        {
+          "title": "Đọc năm câu theo mạch lập luận",
+          "intro": "Đọc lần đầu để hiểu tác giả đi từ đại diện nhiều thế hệ đến một đề xuất cụ thể. Đọc lại lần hai để xác định vai trò của từng câu.",
+          "items": [
+            [
+              6,
+              "Nghĩa và vai trò từng câu",
+              ""
+            ],
+            [
+              7,
+              "Đâu là ý chính?",
+              "Cần mở đường cho người trẻ tham gia Quốc hội. Chỉ nói “thanh niên và chính trị” thì mới gọi tên đề tài, còn thiếu chủ trương của tác giả."
+            ],
+            [
+              8,
+              "Thông tin làm nền",
+              "Tiếp thu công nghệ và lên tiếng về việc làm giải thích vì sao cần tiếng nói của người trẻ. Thiếu nền tảng chính trị giải thích vì sao họ khó vào Quốc hội. Tỷ lệ đại biểu là một cách hỗ trợ."
+            ],
+            [
+              9,
+              "Từ khóa theo cụm",
+              "국회에 진출하다 = bước vào Quốc hội. 정치 활동을 보장하다 = bảo đảm hoạt động chính trị. Hai cụm liên hệ qua ngữ cảnh Quốc hội. Chúng không đồng nghĩa trong mọi tình huống."
+            ],
+            [
+              10,
+              "Tín hiệu lập luận",
+              "특히 khoanh đối tượng, 또 thêm lý do, 그런데 nêu khó khăn, 따라서 dẫn ra giải pháp. Đọc cả phần sau 등 để tránh biến ví dụ thành toàn bộ kết luận."
+            ]
+          ]
+        },
+        {
+          "title": "Đối chiếu cả bốn lựa chọn",
+          "intro": "Thử thay từng lựa chọn vào sau câu “người trẻ khó vào Quốc hội”. Lựa chọn nào xử lý đúng khó khăn ấy và vẫn giữ mục tiêu đa dạng thế hệ?",
+          "items": [
+            [
+              11,
+              "Đáp án đã đối chiếu",
+              "Bảng đáp án Đọc ghi câu 38 chọn ①, được 2 điểm. Mốc trực tiếp là 국회에 진출하기란 쉽지 않다 ở câu 4 và 정치 활동을 보장할 필요가 있다 ở câu 5."
+            ],
+            [
+              12,
+              "Cách ① diễn đạt lại ý của bài",
+              "Câu 4 cho biết việc gì đang khó. Câu 5 nói cần bảo đảm điều kiện tham gia. ① giữ đích đến 국회에 진출하다 và dùng –도록 해야 한다 để diễn đạt yêu cầu tạo điều kiện cho việc ấy xảy ra. Chủ thể tạo điều kiện không được gọi tên cụ thể."
+            ],
+            [
+              13,
+              "Ba phương án gây nhiễu",
+              ""
+            ],
+            [
+              14,
+              "So sát ① và ④",
+              "Cả hai đều đề nghị hành động. ① giữ mục tiêu người trẻ vào Quốc hội. ④ thu hẹp đối tượng thành chính trị gia trẻ và đặt nghĩa vụ tự xây dựng nền tảng lên họ. Nếu tác giả muốn nói ④, cần có lời khuyên dành trực tiếp cho nhóm này."
+            ],
+            [
+              15,
+              "Chứng cứ loại trừ",
+              "② không bao quát giải pháp trong câu 5. ③ cần bằng chứng về kết quả thông qua chính sách mà bài không cung cấp. ④ lấy nguyên nhân ở câu 4 để thay thế giải pháp tác giả thực sự nêu ở câu 5. Không cần chứng minh ba ý này sai trong đời thực."
+            ]
+          ]
+        },
+        {
+          "title": "Ba cách một đáp án có thể đánh lừa",
+          "intro": "Điều dễ bị bỏ qua là quan hệ giữa danh từ và động từ. Cùng xuất hiện một từ chưa đủ chứng minh hai câu đang nói cùng một việc.",
+          "items": [
+            [
+              16,
+              "Phân loại ngay trên văn bản",
+              "② đổi vai người lên tiếng. ③ ghép hai chi tiết có thật rồi thay đối tượng được tính tỷ lệ. ④ lấy trở ngại làm cơ sở cho một lời khuyên mới. Đây là nhãn phân tích của bài học, chưa phải danh mục bẫy chính thức."
+            ],
+            [
+              17,
+              "Cơ chế gây nhầm",
+              "Nếu chỉ đánh dấu 청년, 정책, 비율 thì ③ có vẻ rất sát. Hãy khôi phục cụm hoàn chỉnh. Trong bài, 비율 đứng sau 청년 국회 의원의. Trong ③, nó đứng sau 정책을 채택하는. Một bên đếm người, một bên đếm chính sách."
+            ],
+            [
+              18,
+              "Độ khó khi loại",
+              "③ dễ giữ lại nếu đọc theo từ giống nhau. ④ dễ giữ lại nếu tự nghĩ cách giải quyết thay tác giả. ② dễ loại hơn khi đã xác định ai lên tiếng. Đây là dự báo định tính, không phải thứ hạng lỗi thật của thí sinh."
+            ],
+            [
+              19,
+              "Ba câu hỏi tự kiểm tra",
+              "Với ②, ai là người phát biểu? Với ③, tỷ lệ của cái gì? Với ④, văn bản nói ai phải nỗ lực? Tìm cụm tiếng Hàn trả lời từng câu rồi mới giữ phương án."
+            ],
+            [
+              20,
+              "Điều kiện dùng phép thử",
+              "Dùng khi các phương án cùng nói về một chủ đề và có động từ gần nghĩa. Nếu bài thực sự giao nhiệm vụ cho cá nhân, phương án nêu trách nhiệm cá nhân có thể đúng. Không loại vì thấy từ 노력하다."
+            ]
+          ],
+          "callout": "Tự kiểm tra ③ · Giả sử mọi đề xuất của người trẻ đều được thông qua, nhưng không có đại biểu trẻ nào vào Quốc hội. Khi đó ③ có thể đã đạt, còn mục tiêu tác giả nêu vẫn chưa đạt."
+        },
+        {
+          "title": "Giải khi thời gian có hạn",
+          "intro": "Hãy chốt một câu tóm tắt trước khi xem đáp án. Câu tóm tắt càng rõ ai làm gì thì càng dễ phát hiện chỗ bị đánh tráo.",
+          "items": [
+            [
+              21,
+              "Quy trình đầy đủ",
+              "① Đọc lệnh, khoanh 주제. ② Đọc câu đầu để xác định phạm vi Quốc hội. ③ Xác định hai lý do ở giữa. ④ Ghép phần sau 그런데 với phần sau 따라서. ⑤ Tự tóm tắt rồi kiểm tra cả bốn đáp án."
+            ],
+            [
+              22,
+              "Đường đọc nhanh cho câu này",
+              "Bắt đầu từ hai câu cuối, sau đó đối chiếu câu đầu. Loại ③ bằng cách nhìn danh từ gắn với 비율. Loại ② vì chỉ đề nghị sự quan tâm. So ① với ④ bằng câu hỏi “Bài giao nghĩa vụ này cho ai?”. Nếu chưa thấy vì sao phải có đại biểu trẻ, đọc lại câu 2–3."
+            ],
+            [
+              23,
+              "Nếu thiếu từ vựng",
+              "Chưa biết 부합하다 vẫn có thể nhận ra đề xuất chính sách là một khả năng nhờ 수 있다. Nếu chưa hiểu 진출하다, 보장하다 hoặc không xác định được cụm bổ nghĩa cho 비율, cần đọc lại hoặc tra từ khi ôn. Chỉ dựa vào 따라서 chưa đủ để chọn."
+            ],
+            [
+              24,
+              "Đặt hai phương án cạnh nhau",
+              ""
+            ],
+            [
+              25,
+              "Lỗi cần tránh",
+              "Chọn ③ chỉ vì nhiều từ trùng. Chọn ④ vì thấy lời khuyên có ích. Chọn ② vì đúng chủ đề rộng. Một kiểm tra cuối là hỏi “Nếu thực hiện điều này, rào cản vào Quốc hội được xử lý thế nào?”. "
+            ]
+          ],
+          "comparison": [
+            [
+              "Chủ thể",
+              "Người trẻ là người vào Quốc hội. Bên tạo điều kiện được để ngỏ.",
+              "Chính trị gia trẻ phải tự nỗ lực."
+            ],
+            [
+              "Hành động",
+              "Tạo điều kiện để tham gia.",
+              "Tự xây dựng nền tảng."
+            ],
+            [
+              "Đối tượng",
+              "Cơ hội vào Quốc hội.",
+              "Nền tảng của cá nhân."
+            ],
+            [
+              "Phạm vi",
+              "Người trẻ nói chung trong bối cảnh Quốc hội.",
+              "Nhóm chính trị gia trẻ."
+            ],
+            [
+              "Mức độ",
+              "Cần thúc đẩy theo hướng đó.",
+              "Đặt nghĩa vụ nỗ lực lên nhóm cụ thể."
+            ],
+            [
+              "Mục đích",
+              "Tăng sự tham gia của thế hệ trẻ.",
+              "Có nền tảng chính trị."
+            ],
+            [
+              "Kết quả hướng đến",
+              "Người trẻ có mặt trong cơ quan đại diện.",
+              "Có nền tảng chưa bảo đảm vào được Quốc hội."
+            ]
+          ]
+        },
+        {
+          "title": "Đem cách đọc sang câu khác",
+          "intro": "Một câu hỏi đáng nhớ hơn số đáp án là “Tác giả đang muốn thay đổi điều gì, và ai được hưởng lợi từ thay đổi ấy?”.",
+          "items": [
+            [
+              26,
+              "Bài học cốt lõi",
+              "Nối rào cản với điều tác giả đề nghị thay đổi. Trong câu 38, rào cản là khó vào Quốc hội và biện pháp được nêu là bảo đảm sự tham gia của người trẻ."
+            ],
+            [
+              27,
+              "Quy tắc tái sử dụng",
+              "Với đoạn kiến nghị, ghi lại ba vế “Ai gặp vấn đề gì → tác giả đề nghị gì → để đạt điều gì”. Kiểm tra từ chỉ khả năng, nghĩa vụ và phạm vi trước khi chọn."
+            ],
+            [
+              28,
+              "Nhận ra đoạn tương tự",
+              "Dấu hiệu có thể gồm một nguyên tắc mở đầu, lý do, phần chuyển mạch rồi kiến nghị. Tìm các cụm như 그런데, 따라서 và 필요가 있다. Phương án đúng có thể lấy động từ ở câu trước và sắc thái kiến nghị ở câu sau."
+            ],
+            [
+              29,
+              "Khi cần đổi cách làm",
+              "Câu 35 đặt lời cảnh báo ở câu thứ hai, kết bằng một ví dụ. Câu 36 kết bằng đánh giá giới hạn. Không ép đoạn nào cũng thành kiến nghị rồi chọn câu có chữ “phải”."
+            ],
+            [
+              30,
+              "Hồ sơ tổng kết",
+              ""
+            ]
+          ],
+          "summary": [
+            [
+              "Mã câu",
+              "TOPIK II · 96 · Đọc 38 · B 홀수형 · 2 điểm"
+            ],
+            [
+              "Yêu cầu",
+              "글의 주제 · Chọn ý bao quát phù hợp nhất"
+            ],
+            [
+              "Đáp án",
+              "① · Tạo điều kiện để người trẻ vào Quốc hội"
+            ],
+            [
+              "Căn cứ",
+              "Câu 1 xác lập phạm vi. Câu 4 nêu trở ngại. Câu 5 đưa giải pháp."
+            ],
+            [
+              "Từ cần giữ",
+              "국회에 진출하다 · 정치 활동을 보장하다"
+            ],
+            [
+              "Lỗi cần phát hiện",
+              "② đổi vai · ③ đổi đối tượng tính tỷ lệ · ④ đổi trách nhiệm"
+            ],
+            [
+              "Cách tự kiểm",
+              "Ai được tạo điều kiện, để làm gì? Tỷ lệ nào được nói đến?"
+            ],
+            [
+              "Độ chắc chắn",
+              "Đáp án khớp bảng kèm đề. Độ khó và nguy cơ nhầm là đánh giá sư phạm."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dạng 글의 주제",
+      "sections": [
+        {
+          "title": "Bốn đoạn, bốn cách triển khai",
+          "intro": "Đối chiếu riêng các câu 35–38 của kỳ 96. Mỗi câu có một đoạn riêng. Bốn câu dùng chung yêu cầu tìm chủ đề phù hợp nhất.",
+          "items": [
+            [
+              1,
+              "Tên dạng và phạm vi",
+              "글의 주제 · Chủ đề, ý chính của đoạn văn. Mẫu đối chiếu gồm bốn đoạn thuộc cùng một nhóm lệnh ở phần Đọc."
+            ],
+            [
+              2,
+              "Nhiệm vụ",
+              "Tóm tắt điều tác giả khẳng định, đánh giá hoặc đề nghị về một đối tượng. Phải giữ được cả vấn đề đang bàn và hướng nhận định."
+            ],
+            [
+              3,
+              "Kỹ năng kiểm tra",
+              "Phân biệt lý do với kết luận, ý kiến được nhắc lại với quan điểm của tác giả, khả năng với nghĩa vụ và chủ đề rộng với khía cạnh đang được bàn."
+            ],
+            [
+              4,
+              "Dấu hiệu nhận diện",
+              "주제로 가장 알맞은 báo hiệu phải so độ bao quát giữa các phương án. Câu 34 bên cạnh dùng 내용과 같은, chỉ yêu cầu xác minh một chi tiết."
+            ],
+            [
+              5,
+              "Chủ đề trong mẫu",
+              ""
+            ],
+            [
+              6,
+              "Nhóm nội dung gần nhau",
+              "35 và 36 đều giới hạn một lợi ích theo hoàn cảnh cụ thể. 37 và 38 bàn về chính sách xã hội. 37 cân nhắc một biện pháp, còn 38 bàn về người có cơ hội tham gia chính trị."
+            ],
+            [
+              7,
+              "Mô hình mở, phát triển và kết",
+              "35 nêu ưu điểm rồi cảnh báo và minh họa. 36 trình bày mục tiêu thử nghiệm rồi chỉ ra hai giới hạn. 37 giải thích lợi ích, dẫn phản biện rồi nêu lập trường. 38 đi từ nguyên tắc qua rào cản đến kiến nghị."
+            ]
+          ],
+          "examples": [
+            [
+              "35 · ③",
+              "Trồng cây ven đường",
+              "장소에 유의해야 한다",
+              "Câu 2 cảnh báo về địa điểm trồng. Rễ làm nứt tường và tán che sáng là minh họa."
+            ],
+            [
+              "36 · ④",
+              "Mưa nhân tạo và bụi mịn",
+              "근본적인 대책이라고 보기는 어렵다",
+              "Kết luận công nghệ còn giới hạn. Đáp án rút gọn thành 한계가 있다."
+            ],
+            [
+              "37 · ③",
+              "Thuế sức khỏe",
+              "도입을 긍정적으로 검토해야 할 때다",
+              "Sau khi nhắc gánh nặng của người tiêu dùng, tác giả nghiêng về việc xem xét áp dụng thuế."
+            ],
+            [
+              "38 · ①",
+              "Người trẻ trong Quốc hội",
+              "국회에 진출하기란 쉽지 않다",
+              "Ghép trở ngại này với kiến nghị ở câu cuối để tìm hành động cần thúc đẩy."
+            ]
+          ]
+        },
+        {
+          "title": "Đâu là bằng chứng lặp lại?",
+          "intro": "Các con số dưới đây mô tả đúng bốn đoạn này. Chúng không cho biết xác suất xuất hiện ở kỳ thi khác hoặc tỷ lệ người học mắc lỗi.",
+          "items": [
+            [
+              8,
+              "Vị trí ý chính",
+              "36, 37 và 38 có đánh giá hoặc đề nghị rõ ở cuối, tức 3/4 đoạn. Câu 38 vẫn cần ý ở câu trước để hiểu đích đến. Câu 35 nêu cảnh báo sớm và kết bằng tác hại cụ thể."
+            ],
+            [
+              9,
+              "Từ nối và chức năng",
+              "35 dùng 그런데 để đưa cảnh báo, 36 dùng 그러나 để nêu giới hạn, 37 có 물론 và 하지만 để dẫn rồi vượt qua phản biện, 38 dùng 그런데 trước rào cản và 따라서 trước kiến nghị."
+            ],
+            [
+              10,
+              "Cách diễn đạt lại đáp án đúng",
+              "35 biến lời dặn chú ý nơi trồng thành hậu quả nếu trồng sai chỗ. 36 rút gọn đánh giá thành “có giới hạn”. 37 ghép lợi ích với hướng ủng hộ, không hàm ý đã ban hành. 38 nối hành động ở câu 4 với lập trường ở câu 5."
+            ],
+            [
+              11,
+              "Cách các phương án sai khác bài",
+              "35① đảo nhanh thành chậm. 36② thêm hợp tác quốc tế. 37① biến lời phê bình về chi phí thành điều kiện tác giả đề nghị. 38③ đổi đối tượng của tỷ lệ. Các trường hợp có bằng chứng khác nhau nên cần giải thích riêng."
+            ],
+            [
+              12,
+              "Đếm theo tiêu chí rõ ràng",
+              "Cả 4/4 đoạn có ít nhất một trong ba từ 그런데, 그러나, 하지만. Riêng câu 36, cả 3/3 phương án sai đều đề xuất hướng hành động mới (tiếp tục thử nghiệm để thương mại hóa, hợp tác quốc tế, hỗ trợ tài chính). Tác giả chỉ đánh giá giới hạn của kỹ thuật. Không dùng phép loại này cho 38 vì chính tác giả đưa kiến nghị."
+            ],
+            [
+              13,
+              "Phân biệt dạng gần nhau",
+              "Với 주제, hỏi phương án nào giải thích được cả đoạn. Với 내용과 같은, tìm một sự kiện khớp. Với 문장이 들어갈 곳, đối chiếu câu cho sẵn với cả câu trước và sau chỗ trống."
+            ],
+            [
+              14,
+              "Kiểm chứng sau khi giải nhanh",
+              "Đọc lệnh, xác định chủ thể, tìm chỗ chuyển ý, tóm tắt, rồi thử đối chiếu một chi tiết ở giữa và câu kết. Nếu phần cuối chỉ là ví dụ như 35, hãy lùi về nhận định mà ví dụ chứng minh."
+            ],
+            [
+              15,
+              "Kết luận cho dạng bài",
+              "Từ nối giúp khoanh vùng cần đọc. Vị trí và chức năng của ý quan trọng phải được xác nhận riêng. Cần thêm nhiều kỳ và dữ liệu lựa chọn của người học trước khi xếp hạng bẫy theo tần suất hoặc mức độ khó."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Đối chiếu giữa các dạng",
+      "sections": [
+        {
+          "title": "Đổi cách kiểm tra theo lệnh đề",
+          "intro": "Thử đối chiếu với hai câu lân cận thuộc dạng khác. Câu 34 và 39 dùng để phân biệt thao tác giải, chưa được tính vào mẫu bốn đoạn tìm chủ đề.",
+          "items": [
+            [
+              1,
+              "Lỗi có thể gặp ở nhiều dạng",
+              "34① gán lưỡi răng cưa của giày trượt nghệ thuật cho trượt tốc độ cự ly ngắn. 38③ gán tỷ lệ đại biểu cho chính sách. Cả hai đều cho thấy cần kiểm tra thuộc tính đang gắn với đối tượng nào."
+            ],
+            [
+              2,
+              "Thao tác dùng chung",
+              "Ghi nháp một cặp đối tượng và đặc điểm. Ở câu 34 là 피겨 스케이트 với 톱니 모양, ở câu 38 là 청년 국회 의원 với 비율. Đối chiếu theo cặp giúp tránh nhận lầm từ quen."
+            ],
+            [
+              3,
+              "Khác biệt về điều kiện chọn",
+              "34② đúng vì mô tả khớp tác dụng của phần trước lưỡi giày. 38① đúng vì tóm được hướng lập luận. 39① đúng vì câu chèn đặt tên cho dấu vết sau khi làm giấy và trước khi kể cách người ta chủ động tạo dấu."
+            ],
+            [
+              4,
+              "Cấu trúc cần theo dõi",
+              "34 so sánh hai môn. 35–38 có điểm chuyển ý. 39 đi theo trình tự thời gian. Không có bằng chứng rằng ba loại này dùng chung một vị trí chứa đáp án."
+            ],
+            [
+              5,
+              "Lỗi tư duy",
+              "Từ giống có thể nằm sai quan hệ. Một nhận định hợp lý có thể vượt khỏi văn bản. Một chi tiết đúng đôi khi chưa bao quát được ý chính."
+            ],
+            [
+              6,
+              "Kỹ năng nền",
+              "Nhận diện cụm bổ nghĩa, chủ thể bị lược và tín hiệu chuyển ý. Với câu chèn, tìm danh từ mà từ chỉ định quy chiếu về."
+            ],
+            [
+              7,
+              "Từ cấu trúc tới đáp án",
+              "Câu 38 kết hợp trở ngại và đề xuất. Câu 39 cần nối cách làm giấy với tên gọi 워터마크 trước khi cụm 이후 mở giai đoạn sau."
+            ],
+            [
+              8,
+              "Phương pháp theo yêu cầu",
+              "Xác minh chi tiết bằng một mệnh đề. Kiểm tra chủ đề bằng toàn bộ lập luận. Kiểm tra vị trí bằng hai mối nối liên tiếp."
+            ],
+            [
+              9,
+              "Dấu hiệu nhìn nhanh",
+              "내용과 같은 → tìm điều trùng khớp. 글의 주제 → tóm ý. 문장이 들어갈 곳 → thử chèn rồi đọc liền mạch."
+            ],
+            [
+              10,
+              "Kết luận tạm thời",
+              "Bốn câu được so sánh cùng dạng, hai câu chỉ dùng làm đối chứng. Mới có câu 38 được phân tích đủ 30 mục. Chưa thể suy ra tần suất cho toàn TOPIK II hay khẳng định phương án nào khiến nhiều người sai nhất."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "option": 2,
+      "attraction": "Câu 3 có 취업 và 청년 정책, nên hướng quan tâm đến thanh niên nghe hợp lý.",
+      "error": "청년 자신이다 đặt chính người trẻ vào vai lên tiếng. ② chuyển sang 정치권의 관심, tức sự quan tâm của giới chính trị.",
+      "verdict": "Liên quan đề tài nhưng bỏ mất yêu cầu mở đường vào Quốc hội."
+    },
+    {
+      "option": 3,
+      "attraction": "Câu 2 có 정책을 제안할 수 있다 và câu 5 có 비율.",
+      "error": "Đề xuất một chính sách khác với thông qua nó. 청년 국회 의원의 비율 tính tỷ lệ đại biểu trẻ. 정책을 채택하는 비율 tính tỷ lệ chính sách được thông qua.",
+      "verdict": "Ghép nhầm hai chi tiết. Bài không đặt mục tiêu thứ hai."
+    },
+    {
+      "option": 4,
+      "attraction": "Câu 4 nêu đúng trở ngại 정치적 기반이 부족한, thiếu nền tảng chính trị.",
+      "error": "Từ “gặp khó khăn” không suy ra “phải tự nỗ lực”. Câu 5 dùng 확보해 주는 và 보장할 필요가 있다 để đề nghị bảo đảm cơ hội.",
+      "verdict": "Đổi người chịu trách nhiệm. Lời khuyên này do phương án thêm vào."
+    }
+  ],
+  "observations": [
+    {
+      "criterion": "Đoạn có 그런데, 그러나 hoặc 하지만",
+      "unit": "đoạn",
+      "ids": [
+        35,
+        36,
+        37,
+        38
+      ],
+      "denominator": 4
+    },
+    {
+      "criterion": "Nhận định hoặc đề nghị rõ trong câu kết",
+      "unit": "đoạn",
+      "ids": [
+        36,
+        37,
+        38
+      ],
+      "denominator": 4,
+      "exception": 35
+    },
+    {
+      "criterion": "Phương án đề xuất hành động vắng trong lập luận đánh giá giới hạn của câu 36",
+      "unit": "phương án sai của câu 36",
+      "ids": [
+        "36-1",
+        "36-2",
+        "36-3"
+      ],
+      "denominator": 3
+    }
+  ]
+}

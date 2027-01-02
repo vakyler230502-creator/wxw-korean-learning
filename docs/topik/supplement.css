@@ -1,0 +1,9 @@
+.reading-practice {position:absolute;container-type:inline-size;pointer-events:none;color:#132d40}
+.reading-practice.open {background:white;pointer-events:auto;overflow:auto;overscroll-behavior:auto}
+.reading-practice header {display:flex;align-items:center;justify-content:space-between;padding:1cqw 2cqw;gap:1cqw;background:#e6f6f3;color:#10594f;line-height:1.3;font-size:clamp(10px,2.65cqw,20px)}
+.reading-practice button {pointer-events:auto;flex:none;min-height:0;height:auto;background:#105e57;color:white;border:0;border-radius:1cqw;font-size:clamp(10px,2.75cqw,21px);line-height:1.4;padding:1.2cqw 2cqw}
+.reading-practice button:hover {background:#07443c}
+.reading-practice div {color:#181e24;white-space:pre-line;font:clamp(13px,3.38cqw,42px)/1.58 "Malgun Gothic","Noto Sans KR",sans-serif;padding:1.5cqw 2cqw;letter-spacing:-.015em;word-break:normal}
+.reading-practice u {text-underline-offset:.17em}
+@container(max-width:320px){.reading-practice header {font-size:9px}.reading-practice button {white-space:normal;max-width:51%}}
+
