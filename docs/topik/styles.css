@@ -180,3 +180,63 @@ dialog h2 { margin: 0; font-size: 18px; }
   #startTimer { grid-column: 2 / 4; }
   .exam-focus .topbar { display: none; }
 }
+
+.submit-notice {
+  position: fixed;
+  z-index: 30;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(620px, calc(100vw - 28px));
+  padding: 13px 18px;
+  border: 1px solid #f1c56d;
+  border-radius: 14px;
+  background: #fff7df;
+  color: #704a05;
+  box-shadow: 0 12px 34px #132e4526;
+  font-weight: 650;
+  text-align: center;
+}
+.submit-notice[data-kind="success"] { border-color: #65c9ad; background: #e9fbf5; color: #075c4f; }
+dialog {
+  box-shadow: 0 24px 70px #07101d55;
+  background: #f7fafc;
+}
+dialog header { border-radius: 14px 14px 0 0; }
+#resultBody { padding: 0 22px 24px; }
+.score {
+  display: block;
+  margin: 18px 0;
+  padding: 18px 20px;
+  border: 1px solid #a9e7d8;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #e9fbf5, #f4fbff);
+  color: #075c4f;
+  font-size: 21px;
+  line-height: 1.35;
+  box-shadow: 0 8px 24px #0a806f14;
+}
+.score::before {
+  content: 'KẾT QUẢ SAU KHI NỘP BÀI';
+  display: block;
+  margin-bottom: 5px;
+  color: #438176;
+  font-size: 11px;
+  letter-spacing: .12em;
+  font-weight: 800;
+}
+.dialog-item {
+  margin: 10px 0;
+  padding: 15px 16px;
+  border: 1px solid #d8e3ec;
+  border-top: 1px solid #d8e3ec;
+  border-radius: 13px;
+  background: #fff;
+}
+.dialog-item strong { display: block; margin-bottom: 7px; }
+.review-tabs { margin: 12px 0 8px; }
+@media (max-width: 620px) {
+  .submit-notice { top: 112px; font-size: 13px; }
+  #resultBody { padding-inline: 12px; }
+  .score { font-size: 18px; }
+}

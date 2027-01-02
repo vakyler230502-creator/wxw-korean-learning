@@ -70,6 +70,38 @@ function updateProgress() {
     $('#saveStatus').textContent = storageOK ? 'Tự lưu trên máy' : 'Không lưu được trong trình duyệt';
   }
 }
+
+function answeredCount(section = state.section) {
+  if (section === 'writing') {
+    return [51, 52, 53, 54].filter(n => String(state.writing[n] || '').trim()).length;
+  }
+  return Object.keys(state.answers[section] || {}).filter(n => Number(n) >= 1 && Number(n) <= 50).length;
+}
+function requiredCount(section = state.section) {
+  return section === 'writing' ? 4 : 50;
+}
+function setSubmitNotice(message, kind = 'warning') {
+  const node = $('#submitNotice');
+  if (!node) return;
+  clearTimeout(setSubmitNotice.timer);
+  node.hidden = !message;
+  node.dataset.kind = kind;
+  node.textContent = message;
+  if (message) setSubmitNotice.timer = setTimeout(() => { node.hidden = true; }, 5000);
+}
+function requireCompleteSubmission(force = false) {
+  if (force) return true;
+  const done = answeredCount();
+  const total = requiredCount();
+  if (done < total) {
+    const unit = state.section === 'writing' ? 'câu viết' : 'câu';
+    setSubmitNotice('Chưa thể nộp bài. Bạn còn ' + (total - done) + ' ' + unit + '. Hoàn thành đủ ' + total + ' câu để xem điểm, kết quả và lời giải.');
+    return false;
+  }
+  setSubmitNotice('');
+  return true;
+}
+
 function pauseTimer() {
   clearInterval(state.timer);
   state.timer = null;
@@ -83,7 +115,7 @@ function toggleTimer() {
     state.remaining[section] = Math.max(0, Math.ceil((end - Date.now()) / 1000));
     updateClock();
     save();
-    if (!state.remaining[section]) result();
+    if (!state.remaining[section]) result(true);
   }, 1000);
   updateClock();
 }
@@ -378,7 +410,8 @@ function setSection(section) {
 }
 
 import {review} from './review.js?v=12';
-async function result() {
+async function result(force = false) {
+  if (!requireCompleteSubmission(force)) return;
   pauseTimer();
   audio.pause();
   const s=state.section, dialog=$('#resultDialog'),body=$('#resultBody');
